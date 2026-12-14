@@ -1064,8 +1064,7 @@ const CATS=['의대','치대','한의대','약대','수의대','교대','과기�
 const KIST=['한국과학기술원','광주과학기술원','대구경북과학기술원','울산과학기술원'];
 const UNIV_GROUPS=[
   {label:'의치한약수', cats:['의대','치대','한의대','약대','수의대']},
-  {label:'간호', cats:['간호'], nursing:true, virt:true},
-  {label:'보건계열', cats:['보건계열'], health:true, virt:true},
+  {label:'간호·보건', cats:['간호','보건계열'], virt:true},
   {label:'서연고', unis:['서울대학교','연세대학교','고려대학교']},
   {label:'서성한', unis:['서강대학교','성균관대학교','한양대학교']},
   {label:'중경외시', unis:['중앙대학교','경희대학교','한국외국어대학교','서울시립대학교','이화여자대학교']},
@@ -1641,6 +1640,7 @@ const HEALTH_CAT='보건계열';
 const HEALTH_KEYS=[['물리치료',/물리치료/],['치위생',/치위생/],['임상병리',/임상병리/],['방사선',/방사선/],['작업치료',/작업치료/],['응급구조',/응급구조/],['안경광학',/안경광학/],['치기공',/치기공/],['언어·청각치료',/언어치료|언어재활|언어청각|청각/]];
 const HEALTH_MAIN=['물리치료','치위생','임상병리'];
 const healthOf=u=>{for(const [k,r] of HEALTH_KEYS) if(r.test(u[1])) return k; return null};
+const catHit=(u,c)=>c===NURSE_CAT?isNurse(u):c===HEALTH_CAT?!!healthOf(u):catOf(u)===c;
 function unitsOf(t){const out=[];U.forEach((u,i)=>{if(t.univ?u[0]===t.univ:t.cat===NURSE_CAT?isNurse(u):t.cat===HEALTH_CAT?(healthOf(u)&&(BR.hpro||!isPro(u))):catOf(u)===t.cat)out.push(i)});return out}
 function miniDist(list){const c=[0,0,0,0,0];list.forEach(i=>c[B[basis][i][0]]++);const n=list.length||1;return [4,3,2,1,0].map(j=>c[j]?`<span style="flex:${c[j]};background:var(--j${j})"></span>`:'').join('')}
 function rBrowse(){
@@ -1674,7 +1674,7 @@ function rBrowse(){
   <div class="legend">카드의 왼쪽 띠는 이 학생에게 가장 유리한 판정 색, 가운데 막대는 모집단위의 판정 분포예요 <span><i style="color:var(--j4)">●</i>적정</span><span><i style="color:var(--j3)">●</i>예상</span><span><i style="color:var(--j2)">●</i>소신</span><span><i style="color:var(--j1)">●</i>위험</span></div>
   ${UNIV_GROUPS.map(g=>{
     if(g.cats){ const avU=(g.unis||[]).filter(n=>byU.has(n));
-      return grp(g.label,`<small>${g.health?'물리치료·치위생·임상병리 등 보건의료기사 학과를 모아봐요 (전문대는 안에서 옵션으로 켜요)':g.nursing?'전국 대학의 간호학과·간호학부·간호대학을 한 번에 모아봐요':avU.length?'교대 전체(이화여대·제주대 초등교육과 포함)와 교육대학교별로 볼 수 있어요':'계열별로 전국 모집단위를 모아봐요'}</small>`,g.cats.map(c=>card(c+' 전체',unitsOf({cat:c}),c)).join('')+avU.map(n=>card(n,byU.get(n))).join(''),g.cats.flatMap(c=>unitsOf({cat:c}))) }
+      return grp(g.label,`<small>${g.virt?'전국 간호학과와 물리치료·치위생·임상병리 등 보건의료기사 학과를 학과 이름으로 모아봐요 (보건계열의 전문대는 안에서 옵션으로 켜요)':avU.length?'교대 전체(이화여대·제주대 초등교육과 포함)와 교육대학교별로 볼 수 있어요':'계열별로 전국 모집단위를 모아봐요'}</small>`,g.cats.map(c=>card(c+' 전체',unitsOf({cat:c}),c)).join('')+avU.map(n=>card(n,byU.get(n))).join(''),g.cats.flatMap(c=>unitsOf({cat:c}))) }
     const av=g.unis.filter(n=>byU.has(n));
     return grp(g.label,av.length<g.unis.length?`<small>(데이터 있는 ${av.length}/${g.unis.length}개교)</small>`:'',av.map(n=>card(n,byU.get(n))).join(''),av.flatMap(n=>byU.get(n)))}).join('')}
   <div class="gsec allsec"><div class="gtitle">전체 대학 <small>${all.length}개교</small>
@@ -1956,7 +1956,7 @@ function rChart(){
   const body=[];const inGrp=new Set();
   for(const g of UNIV_GROUPS){
     const rows=[];
-    if(g.cats&&!g.virt){for(const c of g.cats){const ids=sel.filter(i=>catOf(U[i])===c);if(ids.length&&nearOk(ids)){const r=chRow(c,ids,'c:'+c,'',1);if(r)rows.push({r,m:chStats(ids)})}}}
+    if(g.cats){for(const c of g.cats){const ids=sel.filter(i=>catHit(U[i],c));if(ids.length&&nearOk(ids)){const r=chRow(c,ids,'c:'+c,'',1);if(r)rows.push({r,m:chStats(ids)})}}}
     for(const n of (g.unis||[])){inGrp.add(n);
       let ids=byU.get(n)||[];
       if(g.label==='교대')ids=ids.filter(i=>catOf(U[i])==='교대');
