@@ -1064,7 +1064,8 @@ const CATS=['의대','치대','한의대','약대','수의대','교대','과기�
 const KIST=['한국과학기술원','광주과학기술원','대구경북과학기술원','울산과학기술원'];
 const UNIV_GROUPS=[
   {label:'의치한약수', cats:['의대','치대','한의대','약대','수의대']},
-  {label:'간호', cats:['간호'], nursing:true},
+  {label:'간호', cats:['간호'], nursing:true, virt:true},
+  {label:'보건계열', cats:['보건계열'], health:true, virt:true},
   {label:'서연고', unis:['서울대학교','연세대학교','고려대학교']},
   {label:'서성한', unis:['서강대학교','성균관대학교','한양대학교']},
   {label:'중경외시', unis:['중앙대학교','경희대학교','한국외국어대학교','서울시립대학교','이화여자대학교']},
@@ -1635,7 +1636,12 @@ const TB=makeTable('browse',{sortKey:'margin',dir:-1,fixed:['univ','cat'],hide:l
 const TBC=makeTable('browseCat',{sortKey:'margin',dir:-1,fixed:['cat'],hide:loadHide('browseCat',COL_DEFAULT_HIDE)});
 const NURSE_CAT='간호'; /* 계열이 아니라 학과 이름(간호)으로 모으는 가상 구분 */
 const isNurse=u=>/간호/.test(u[1]);
-function unitsOf(t){const out=[];U.forEach((u,i)=>{if(t.univ?u[0]===t.univ:(t.cat===NURSE_CAT?isNurse(u):catOf(u)===t.cat))out.push(i)});return out}
+/* 보건계열(가상 구분): 학과명으로 모으되 물리치료·치위생·임상병리 등 보건의료기사 학과만 (보건행정·의료공학·식품영양·'보건' 글자만 든 학과는 제외). 전문대는 옵션 */
+const HEALTH_CAT='보건계열';
+const HEALTH_KEYS=[['물리치료',/물리치료/],['치위생',/치위생/],['임상병리',/임상병리/],['방사선',/방사선/],['작업치료',/작업치료/],['응급구조',/응급구조/],['안경광학',/안경광학/],['치기공',/치기공/],['언어·청각치료',/언어치료|언어재활|언어청각|청각/]];
+const HEALTH_MAIN=['물리치료','치위생','임상병리'];
+const healthOf=u=>{for(const [k,r] of HEALTH_KEYS) if(r.test(u[1])) return k; return null};
+function unitsOf(t){const out=[];U.forEach((u,i)=>{if(t.univ?u[0]===t.univ:t.cat===NURSE_CAT?isNurse(u):t.cat===HEALTH_CAT?(healthOf(u)&&(BR.hpro||!isPro(u))):catOf(u)===t.cat)out.push(i)});return out}
 function miniDist(list){const c=[0,0,0,0,0];list.forEach(i=>c[B[basis][i][0]]++);const n=list.length||1;return [4,3,2,1,0].map(j=>c[j]?`<span style="flex:${c[j]};background:var(--j${j})"></span>`:'').join('')}
 function rBrowse(){
   const w=$('browseWrap');
@@ -1668,7 +1674,7 @@ function rBrowse(){
   <div class="legend">카드의 왼쪽 띠는 이 학생에게 가장 유리한 판정 색, 가운데 막대는 모집단위의 판정 분포예요 <span><i style="color:var(--j4)">●</i>적정</span><span><i style="color:var(--j3)">●</i>예상</span><span><i style="color:var(--j2)">●</i>소신</span><span><i style="color:var(--j1)">●</i>위험</span></div>
   ${UNIV_GROUPS.map(g=>{
     if(g.cats){ const avU=(g.unis||[]).filter(n=>byU.has(n));
-      return grp(g.label,`<small>${g.nursing?'전국 대학의 간호학과·간호학부·간호대학을 한 번에 모아봐요':avU.length?'교대 전체(이화여대·제주대 초등교육과 포함)와 교육대학교별로 볼 수 있어요':'계열별로 전국 모집단위를 모아봐요'}</small>`,g.cats.map(c=>card(c+' 전체',unitsOf({cat:c}),c)).join('')+avU.map(n=>card(n,byU.get(n))).join(''),g.cats.flatMap(c=>unitsOf({cat:c}))) }
+      return grp(g.label,`<small>${g.health?'물리치료·치위생·임상병리 등 보건의료기사 학과를 모아봐요 (전문대는 안에서 옵션으로 켜요)':g.nursing?'전국 대학의 간호학과·간호학부·간호대학을 한 번에 모아봐요':avU.length?'교대 전체(이화여대·제주대 초등교육과 포함)와 교육대학교별로 볼 수 있어요':'계열별로 전국 모집단위를 모아봐요'}</small>`,g.cats.map(c=>card(c+' 전체',unitsOf({cat:c}),c)).join('')+avU.map(n=>card(n,byU.get(n))).join(''),g.cats.flatMap(c=>unitsOf({cat:c}))) }
     const av=g.unis.filter(n=>byU.has(n));
     return grp(g.label,av.length<g.unis.length?`<small>(데이터 있는 ${av.length}/${g.unis.length}개교)</small>`:'',av.map(n=>card(n,byU.get(n))).join(''),av.flatMap(n=>byU.get(n)))}).join('')}
   <div class="gsec allsec"><div class="gtitle">전체 대학 <small>${all.length}개교</small>
@@ -1682,7 +1688,7 @@ function rBrowse(){
   w.querySelectorAll('[data-gcol]').forEach(el=>{const f=()=>{const y=scrollY,k=el.dataset.gcol;BR.col.has(k)?BR.col.delete(k):BR.col.add(k);rBrowse();scrollTo(0,y)};el.onclick=f;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
   $('gAll').onclick=()=>{if(BR.col.size>=UNIV_GROUPS.length)BR.col.clear();else UNIV_GROUPS.forEach(g=>BR.col.add(g.label));rBrowse()};
 }
-function openUniv(t,focusIdx){BR.mode='detail';BR.target=t;BR.gun='all';BR.q2='';BR.funk=false;TB.cf={};TBC.cf={};TB.limit=TBC.limit=200;if(tab!=='browse')go('browse');else rBrowse();if(focusIdx!=null)setTimeout(()=>openDetail(focusIdx),50)}
+function openUniv(t,focusIdx){BR.mode='detail';BR.target=t;BR.gun='all';BR.hk='all';BR.q2='';BR.funk=false;TB.cf={};TBC.cf={};TB.limit=TBC.limit=200;if(tab!=='browse')go('browse');else rBrowse();if(focusIdx!=null)setTimeout(()=>openDetail(focusIdx),50)}
 function overFilter(list){
   return list.filter(i=>{const b=B[basis][i];
     if(BR.down&&b[1]!=null&&b[3]!=null&&b[1]>0&&b[3]>=b[1]*BR.downK&&b[0]===4) return false;
@@ -1691,6 +1697,13 @@ function overFilter(list){
 function rUnivDetail(){
   const w=$('browseWrap'), t=BR.target, T=t.univ?TB:TBC;
   let list=unitsOf(t);
+  const hl=t.cat===HEALTH_CAT; let hchips='';
+  if(hl){
+    const cnt={};list.forEach(i=>{const k=healthOf(U[i]);cnt[k]=(cnt[k]||0)+1});
+    const hk=BR.hk||'all', mk=k=>`<button class="chip" aria-pressed="${hk===k}" data-hk="${k}">${k==='all'?'전체':esc(k)} <small>${k==='all'?list.length:(cnt[k]||0)}</small></button>`;
+    hchips=`<div class="bar" style="margin-bottom:8px"><span class="lbl">이 학과만 보기</span><div class="chips">${mk('all')}${HEALTH_MAIN.map(mk).join('')}</div><span class="sep"></span><span class="lbl">그 외</span><div class="chips">${HEALTH_KEYS.map(x=>x[0]).filter(k=>!HEALTH_MAIN.includes(k)).map(mk).join('')}</div><span class="sep"></span><label class="chk"><input type="checkbox" id="hPro" ${BR.hpro?'checked':''}> 전문대 포함</label></div>`;
+    if(hk!=='all') list=list.filter(i=>healthOf(U[i])===hk);
+  }
   const guns=['all',...['가','나','다','이월','군외','전문'].filter(g=>list.some(i=>gunOf(U[i])===g))];
   if(BR.gun!=='all') list=list.filter(i=>gunOf(U[i])===BR.gun);
   if(BR.q2){const ws=BR.q2.split(/[,\s]+/).filter(Boolean);list=list.filter(i=>ws.some(x=>(U[i][1]+(t.cat?U[i][0]:'')).includes(x)))}
@@ -1700,7 +1713,7 @@ function rUnivDetail(){
     <span class="seg">${guns.map(g=>`<button aria-pressed="${BR.gun===g}" data-gun="${g}" class="${GUNS.includes(g)?gunCls(g).replace('gunc ','gt '):''}">${g==='all'?'전체':gunLabel(g)}</button>`).join('')}</span>
     <span class="status" id="cntLine"></span>
     <input id="q2" placeholder="${t.cat?'대학·학과명 검색':'학과명 검색'}" value="${esc(BR.q2||'')}" style="margin-left:auto;width:220px"></div>
-  <div class="bar" style="margin-bottom:12px">${basisSeg()}<span class="sep"></span>
+  ${hchips}<div class="bar" style="margin-bottom:12px">${basisSeg()}<span class="sep"></span>
     <label class="chk"><input type="checkbox" id="cDown" ${BR.down?'checked':''}> 과도한 하향 제외</label><input type="number" id="nDown" value="${BR.downK}" step="0.5" min="1.5" style="width:58px" aria-label="하향 기준 배수"><span class="status">배</span>
     <label class="chk"><input type="checkbox" id="cUp" ${BR.up?'checked':''}> 과도한 상향 제외</label><input type="number" id="nUp" value="${BR.upK}" step="0.5" min="1.2" style="width:58px" aria-label="상향 기준 배수"><span class="status">배</span>
     <span class="sep"></span><button class="btn sm" id="colBtn">열 설정</button><button class="btn pri" id="funkBtn">펑크 예측 실행</button></div>
@@ -1710,6 +1723,8 @@ function rUnivDetail(){
   if(BR.funk) drawFunk(rows);
   bindBasis(w,rBrowse);
   $('bback').onclick=()=>{BR.mode='groups';rBrowse()};
+  w.querySelectorAll('[data-hk]').forEach(b=>b.onclick=()=>{BR.hk=b.dataset.hk;BR.gun='all';T.limit=200;rBrowse()});
+  if($('hPro'))$('hPro').onchange=e=>{BR.hpro=e.target.checked;BR.gun='all';rBrowse()};
   w.querySelectorAll('[data-gun]').forEach(b=>b.onclick=()=>{BR.gun=b.dataset.gun;T.limit=200;rBrowse()});
   let tm;$('q2').oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{BR.q2=e.target.value.trim();rBrowse();const q=$('q2');q.focus();q.setSelectionRange(q.value.length,q.value.length)},200)};
   $('cDown').onchange=e=>{BR.down=e.target.checked;rBrowse()};$('cUp').onchange=e=>{BR.up=e.target.checked;rBrowse()};
@@ -1941,7 +1956,7 @@ function rChart(){
   const body=[];const inGrp=new Set();
   for(const g of UNIV_GROUPS){
     const rows=[];
-    if(g.cats&&!g.nursing){for(const c of g.cats){const ids=sel.filter(i=>catOf(U[i])===c);if(ids.length&&nearOk(ids)){const r=chRow(c,ids,'c:'+c,'',1);if(r)rows.push({r,m:chStats(ids)})}}}
+    if(g.cats&&!g.virt){for(const c of g.cats){const ids=sel.filter(i=>catOf(U[i])===c);if(ids.length&&nearOk(ids)){const r=chRow(c,ids,'c:'+c,'',1);if(r)rows.push({r,m:chStats(ids)})}}}
     for(const n of (g.unis||[])){inGrp.add(n);
       let ids=byU.get(n)||[];
       if(g.label==='교대')ids=ids.filter(i=>catOf(U[i])==='교대');
