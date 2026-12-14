@@ -28,7 +28,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);f
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-input[type=text],input[type=number],input:not([type]),select,textarea{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:6px 9px;font-size:13px}
+input[type=text],input[type=number],input[type=search],input:not([type]),select,textarea{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:6px 9px;font-size:13px}
 textarea{width:100%;resize:vertical}
 /* header */
 header{background:linear-gradient(135deg,#132a4c,#1f3f6e);color:#fff;padding:9px 24px 9px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
@@ -1064,6 +1064,7 @@ const CATS=['의대','치대','한의대','약대','수의대','교대','과기�
 const KIST=['한국과학기술원','광주과학기술원','대구경북과학기술원','울산과학기술원'];
 const UNIV_GROUPS=[
   {label:'의치한약수', cats:['의대','치대','한의대','약대','수의대']},
+  {label:'간호', cats:['간호'], nursing:true},
   {label:'서연고', unis:['서울대학교','연세대학교','고려대학교']},
   {label:'서성한', unis:['서강대학교','성균관대학교','한양대학교']},
   {label:'중경외시', unis:['중앙대학교','경희대학교','한국외국어대학교','서울시립대학교','이화여자대학교']},
@@ -1632,7 +1633,9 @@ function rStudentStats(){
 let BR={mode:'groups',target:null,gun:'all',q:'',down:true,downK:2.5,up:false,upK:2,funk:false};
 const TB=makeTable('browse',{sortKey:'margin',dir:-1,fixed:['univ','cat'],hide:loadHide('browse',COL_DEFAULT_HIDE)});
 const TBC=makeTable('browseCat',{sortKey:'margin',dir:-1,fixed:['cat'],hide:loadHide('browseCat',COL_DEFAULT_HIDE)});
-function unitsOf(t){const out=[];U.forEach((u,i)=>{if(t.univ?u[0]===t.univ:catOf(u)===t.cat)out.push(i)});return out}
+const NURSE_CAT='간호'; /* 계열이 아니라 학과 이름(간호)으로 모으는 가상 구분 */
+const isNurse=u=>/간호/.test(u[1]);
+function unitsOf(t){const out=[];U.forEach((u,i)=>{if(t.univ?u[0]===t.univ:(t.cat===NURSE_CAT?isNurse(u):catOf(u)===t.cat))out.push(i)});return out}
 function miniDist(list){const c=[0,0,0,0,0];list.forEach(i=>c[B[basis][i][0]]++);const n=list.length||1;return [4,3,2,1,0].map(j=>c[j]?`<span style="flex:${c[j]};background:var(--j${j})"></span>`:'').join('')}
 function rBrowse(){
   const w=$('browseWrap');
@@ -1665,7 +1668,7 @@ function rBrowse(){
   <div class="legend">카드의 왼쪽 띠는 이 학생에게 가장 유리한 판정 색, 가운데 막대는 모집단위의 판정 분포예요 <span><i style="color:var(--j4)">●</i>적정</span><span><i style="color:var(--j3)">●</i>예상</span><span><i style="color:var(--j2)">●</i>소신</span><span><i style="color:var(--j1)">●</i>위험</span></div>
   ${UNIV_GROUPS.map(g=>{
     if(g.cats){ const avU=(g.unis||[]).filter(n=>byU.has(n));
-      return grp(g.label,`<small>${avU.length?'교대 전체(이화여대·제주대 초등교육과 포함)와 교육대학교별로 볼 수 있어요':'계열별로 전국 모집단위를 모아봐요'}</small>`,g.cats.map(c=>card(c+' 전체',unitsOf({cat:c}),c)).join('')+avU.map(n=>card(n,byU.get(n))).join(''),g.cats.flatMap(c=>unitsOf({cat:c}))) }
+      return grp(g.label,`<small>${g.nursing?'전국 대학의 간호학과·간호학부·간호대학을 한 번에 모아봐요':avU.length?'교대 전체(이화여대·제주대 초등교육과 포함)와 교육대학교별로 볼 수 있어요':'계열별로 전국 모집단위를 모아봐요'}</small>`,g.cats.map(c=>card(c+' 전체',unitsOf({cat:c}),c)).join('')+avU.map(n=>card(n,byU.get(n))).join(''),g.cats.flatMap(c=>unitsOf({cat:c}))) }
     const av=g.unis.filter(n=>byU.has(n));
     return grp(g.label,av.length<g.unis.length?`<small>(데이터 있는 ${av.length}/${g.unis.length}개교)</small>`:'',av.map(n=>card(n,byU.get(n))).join(''),av.flatMap(n=>byU.get(n)))}).join('')}
   <div class="gsec allsec"><div class="gtitle">전체 대학 <small>${all.length}개교</small>
@@ -1938,7 +1941,7 @@ function rChart(){
   const body=[];const inGrp=new Set();
   for(const g of UNIV_GROUPS){
     const rows=[];
-    if(g.cats){for(const c of g.cats){const ids=sel.filter(i=>catOf(U[i])===c);if(ids.length&&nearOk(ids)){const r=chRow(c,ids,'c:'+c,'',1);if(r)rows.push({r,m:chStats(ids)})}}}
+    if(g.cats&&!g.nursing){for(const c of g.cats){const ids=sel.filter(i=>catOf(U[i])===c);if(ids.length&&nearOk(ids)){const r=chRow(c,ids,'c:'+c,'',1);if(r)rows.push({r,m:chStats(ids)})}}}
     for(const n of (g.unis||[])){inGrp.add(n);
       let ids=byU.get(n)||[];
       if(g.label==='교대')ids=ids.filter(i=>catOf(U[i])==='교대');
