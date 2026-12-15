@@ -315,9 +315,10 @@ table.dt{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}
 /* drawer & report */
 .scrim{position:fixed;inset:0;background:rgba(10,14,24,.5);opacity:0;pointer-events:none;transition:opacity .18s;z-index:90}
 .scrim.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);background:var(--panel);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .22s ease;overflow-y:auto;z-index:95;padding:calc(18px + env(safe-area-inset-top,0px)) 24px calc(30px + env(safe-area-inset-bottom,0px))}
+.drawer{position:fixed;top:0;right:0;bottom:0;zoom:1.22;width:min(calc(50vw / 1.22),760px);min-width:min(580px,100%);background:var(--panel);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .22s ease;overflow-y:auto;z-index:95;padding:calc(18px + env(safe-area-inset-top,0px)) 24px calc(30px + env(safe-area-inset-bottom,0px))}
 .drawer.open{transform:none}
-.drawer.wide{width:min(920px,100%)}
+.drawer.wide{width:min(calc(58vw / 1.22),860px);min-width:min(720px,100%)}
+@media(max-width:900px){.drawer,.drawer.wide{zoom:1;width:100%;min-width:0}}
 @media (prefers-reduced-motion:reduce){.drawer,.scrim{transition:none}}
 .rhd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .rhd h2{margin:0;font-size:21px}
