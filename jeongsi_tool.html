@@ -2091,6 +2091,7 @@ const RP_SECS=[
   {id:'s4',n:'4',t:'지원희망 모집단위 분석',lead:'지원희망 모집단위를 군별로 비교해요.'},
   {id:'s5',n:'5',t:'원서 전략',lead:'가·나·다군 최종 지원 조합과 전략이에요.'},
   {id:'s6',n:'6',t:'최종 지원 상세 리포트',lead:'최종 지원 모집단위별 상세 분석이에요. 군마다 한 장씩 수록했어요.'},
+  {id:'s7',n:'7',t:'지원 후보 모집단위',lead:'최종 지원 외에 지원희망에 담은 후보 모집단위의 상세 분석이에요. 군별로 정리했어요.'},
 ];
 const rpR=()=>{S.report=S.report||{};S.report.c=S.report.c||{};S.report.off=S.report.off||{};S.report.img=S.report.img||{};return S.report};
 /* ===== 소견 사진 첨부 =====
@@ -2151,7 +2152,7 @@ function rpScores(){
 function rpS0(P){
   const sm=rpSums(),fin=rpFinals(),rec=P.tiers[2][1].slice(0,6).map(x=>x.n.replace(/대학교$/,'대')).join(' · ');
   const cards=fin.map(([g,i])=>{if(i==null)return `<div class="rp-fin empty"><div class="gh">${g}군</div><small>최종 지원 미지정</small></div>`;
-    const u=U[i],b=B[basis][i];return `<div class="rp-fin"><div class="gh">${g}군</div><b>${esc(u[0])}</b><div>${esc(u[1])}${trkTag(u)}</div><div class="m"><span class="jb j${b[0]}">${JL[b[0]]}</span> <small>학생 ${pct(b[1])}% · 적정 ${pct(b[3])}%</small></div></div>`}).join('');
+    const u=U[i],b=B[basis][i];return `<div class="rp-fin"><div class="gh">${g}군</div><b>${esc(u[0])}</b><div>${esc(u[1])}${trkTag(u)}</div><div class="m"><span class="jb j${b[0]}">${JL[b[0]]}</span> <small>학생 ${fmt(u[15],1)}점 · 적정 ${fmt(u[17],1)}점</small></div></div>`}).join('');
   return rpFigs([rpFig('전국 등수 (추정)',P.rank!=null?'약 '+P.rank.toLocaleString()+'등':'–',P.total?P.total.toLocaleString()+'명 중':''),rpFig('대표 누백',P.mid!=null?'상위 '+fmt(P.mid,2)+'%':'–',P.lo!=null?'범위 '+fmt(P.lo,2)+'~'+fmt(P.hi,2)+'%':''),rpFig('국수탐 백분위 합',sm.ps??'–','국·수·탐 4과목'),rpFig('국수탐 표준점수 합',sm.ss??'–',rpTrack().split(' ')[0]+' · '+BASIS[basis]+' 응시자')])
    +rpSub('최종 지원 조합')+`<div class="rp-fins">${cards}</div>`
    +(rec?`<p class="rp-line"><b>적정 추천 대학</b> ${esc(rec)}</p>`:'')
@@ -2188,22 +2189,22 @@ function rpS3(){
 function rpUnitRow(i){
   const u=U[i],b=B[basis][i],k=keyOf(i),n=S.notes[k]||{},f=funkOf(i),g=gunOf(u),fin=S.finals[g]===k;
   const memo=[n.memo,n.comment].filter(x=>x&&String(x).trim()).map(rpPara).join('<br>');
-  return `<tr${fin?' class="fin"':''}><td class="l"><b>${esc(u[0])}</b> ${esc(u[1])}${fin?' <span class="jb inf">최종</span>':''}<br><small>${trkTag(u)}</small></td><td class="num">${cap(u[4])}</td><td><span class="jb j${b[0]}">${JL[b[0]]}</span></td><td class="num">${pct(b[1])}${posBadge(i)}</td><td class="num">${pct(b[3])}</td><td class="num">${pct(b[5])}</td><td>${funkHtml(f)}</td><td>${hbLab(haksaengOf(u))}</td><td class="l">${memo?`<span class="rp-user">${memo}</span>`:'<small class="dim">–</small>'}</td></tr>`;
+  return `<tr${fin?' class="fin"':''}><td class="l"><b>${esc(u[0])}</b> ${esc(u[1])}${fin?' <span class="jb inf">최종</span>':''}<br><small>${trkTag(u)}</small></td><td class="num">${cap(u[4])}</td><td><span class="jb j${b[0]}">${JL[b[0]]}</span></td><td class="num">${fmt(u[15],1)}${posBadge(i)}</td><td class="num">${fmt(u[17],1)}</td><td class="num">${fmt(u[19],1)}</td><td>${funkHtml(f)}</td><td>${hbLab(haksaengOf(u))}</td><td class="l">${memo?`<span class="rp-user">${memo}</span>`:'<small class="dim">–</small>'}</td></tr>`;
 }
 function rpS4(){
   const ids=rpIds();if(!ids.length)return '<p class="rp-hint">지원희망 목록이 비어 있어요. "대학 둘러보기"·"정밀 매칭 도구"에서 모집단위를 담으면 여기 자동으로 들어와요.</p>';
   const by={가:[],나:[],다:[],etc:[]};ids.forEach(i=>{const g=gunOf(U[i]);(by[g]||by.etc).push(i)});
-  const tbl=l=>`<table class="rp-t rp-wide"><thead><tr><th>대학 / 학과</th><th>정원</th><th>판정</th><th>학생 누백</th><th>적정</th><th>소신</th><th>펑크예측</th><th>학생부</th><th>메모·코멘트</th></tr></thead><tbody>${l.map(rpUnitRow).join('')}</tbody></table>`;
+  const tbl=l=>`<table class="rp-t rp-wide"><thead><tr><th>대학 / 학과</th><th>정원</th><th>판정</th><th>학생 점수</th><th>적정</th><th>소신</th><th>펑크예측</th><th>학생부</th><th>메모·코멘트</th></tr></thead><tbody>${l.map(rpUnitRow).join('')}</tbody></table>`;
   const mix=l=>{const c={};l.forEach(i=>{const j=B[basis][i][0];c[j]=(c[j]||0)+1});return [4,3,2,1].filter(j=>c[j]).map(j=>`<span class="jb j${j}">${JL[j]} ${c[j]}</span>`).join(' ')};
   const anyPos=ids.some(i=>posFlag(i));
   return [...GUNS.map(g=>[g+'군',by[g]]),['그 외 (수시이월·군외·전문대)',by.etc]].filter(x=>x[1].length).map(([lab,l])=>`<div class="rp-gun">${rpSub(lab,l.length+'개')}<div class="rp-mix">${mix(l)}</div>${tbl(l)}</div>`).join('')
-   +`<p class="rp-hint">누백은 숫자가 작을수록 상위권이에요. 학생 누백이 적정·소신 누백보다 작으면 그 선을 넘은 거예요. 펑크예측은 최근 입결 변화와 정원으로 본 참고 지표예요.${anyPos?' <b>환산 불리/유리</b>는 그 대학 환산 공식에서 학생 누백이 학생의 대표 누백보다 2.5배 이상 낮게/높게 계산되는 모집단위예요. 판정은 그 공식 기준으로 계산한 결과예요.':''}</p>`
+   +`<p class="rp-hint">점수는 대학별 환산 점수예요. 학생 점수가 적정·소신 점수보다 높으면 그 선을 넘은 거예요. 펑크예측은 최근 입결 변화와 정원으로 본 참고 지표예요.${anyPos?' <b>환산 불리/유리</b>는 그 대학 환산 공식에서 학생 누백이 학생의 대표 누백보다 2.5배 이상 낮게/높게 계산되는 모집단위예요. 판정은 그 공식 기준으로 계산한 결과예요.':''}</p>`
    +rpCm('s4','모집단위 종합 소견','지원희망 모집단위 전체에 대한 종합 판단을 적어주세요',5);
 }
 function rpS5(){
   const fin=rpFinals();
   const cards=fin.map(([g,i])=>{if(i==null)return `<div class="rp-fin big empty"><div class="gh">${g}군</div><small>최종 지원 미지정</small></div>`;
-    const u=U[i],b=B[basis][i];return `<div class="rp-fin big"><div class="gh">${g}군</div><b>${esc(u[0])}</b><div>${esc(u[1])}${trkTag(u)}</div><div class="m"><span class="jb j${b[0]}">${JL[b[0]]}</span></div><small>학생 ${pct(b[1])}% · 적정 ${pct(b[3])}% · 소신 ${pct(b[5])}%</small></div>`}).join('');
+    const u=U[i],b=B[basis][i];return `<div class="rp-fin big"><div class="gh">${g}군</div><b>${esc(u[0])}</b><div>${esc(u[1])}${trkTag(u)}</div><div class="m"><span class="jb j${b[0]}">${JL[b[0]]}</span></div><small>학생 ${fmt(u[15],1)}점 · 적정 ${fmt(u[17],1)}점 · 소신 ${fmt(u[19],1)}점</small></div>`}).join('');
   const picked=fin.filter(x=>x[1]!=null).map(x=>B[basis][x[1]][0]),cs={};picked.forEach(j=>cs[j]=(cs[j]||0)+1);
   return `<div class="rp-fins">${cards}</div>
    ${picked.length?`<p class="rp-line"><b>구성</b> ${[4,3,2,1].filter(j=>cs[j]).map(j=>`<span class="jb j${j}">${JL[j]} ${cs[j]}</span>`).join(' ')}</p>`:'<p class="rp-hint">"지원희망 모집단위" 탭의 가·나·다 보드에서 군별 최종 지원을 지정하면 여기 자동으로 들어와요.</p>'}
@@ -2213,12 +2214,12 @@ function rpS5(){
 /* 최종 지원 상세: 군마다 한 장. 펑크 예측(근거·리스크)은 뺀다 */
 function posNoteHtml(i){const f=posFlag(i);if(!f)return '';
   return `<div class="rp-pos ${f.k}"><b>${f.k==='low'?'환산 불리':'환산 유리'}</b> ${esc(posTip(i,f,true)).replace(/\n/g,'<br>')}</div>`}
-function rpApp(i,g,n,head){
-  const u=U[i],b=B[basis][i],k=keyOf(i),P=bodyParts(i),h=hitOf(i),c=(S.notes[k]||{}).comment;
-  return `<div class="rp-page rp-apppage" data-g="${g}">${head||''}
-    <div class="rp-appbar g${g}"><div class="gl">최종 지원 ${'①②③'[n]||''} · ${g}군</div><div class="nm"><b>${esc(u[0])}</b> ${esc(u[1])}${trkTag(u)}</div>
+function rpApp(i,g,n,head,cand){
+  const u=U[i],b=B[basis][i],k=keyOf(i),P=bodyParts(i,true),h=hitOf(i),c=(S.notes[k]||{}).comment;
+  return `<div class="rp-page rp-apppage" data-g="${g}"${cand&&head?' id="rps-s7"':''}>${head||''}
+    <div class="rp-appbar g${g}"><div class="gl">${cand?'지원 후보':'최종 지원 '+('①②③'[n]||'')} · ${g}군</div><div class="nm"><b>${esc(u[0])}</b> ${esc(u[1])}${trkTag(u)}</div>
       <div class="mt">${gunLabel(gunOf(u))} · 정원 ${cap(u[4])} · ${esc(u[5])} · ${esc(u[7])} · ${BASIS[basis]} 응시자 기준</div><div class="jd"><span class="jb j${b[0]}">${JL[b[0]]}</span></div></div>
-    ${rpFigs([rpFig('학생 누백',pct(b[1])+'%'+posBadge(i)),rpFig('적정 누백',pct(b[3])+'%'),rpFig('소신 누백',pct(b[5])+'%'),rpFig('과거 합격권',h.d?h.n+'/'+h.d+'년':'–','학생이 합격권 안이었던 해')])}
+    ${rpFigs([rpFig('학생 점수',fmt(u[15],1)+'점'+posBadge(i)),rpFig('적정 점수',fmt(u[17],1)+'점'),rpFig('소신 점수',fmt(u[19],1)+'점'),rpFig('과거 합격권',h.d?h.n+'/'+h.d+'년':'–','학생이 합격권 안이었던 해')])}
     ${posNoteHtml(i)}
     <div class="rp-cm key${imgList('n:'+k).length?' has-img':''}"><div class="rp-cmh">✎ 컨설턴트 코멘트</div>${rpTa(`data-rpn="${esc(k)}"`,c,'이 모집단위에 대한 판단과 전략을 적어주세요',3)}${rpTw(`data-rpnt="${esc(k)}"`,c)}${rpImgs('n:'+k)}</div>
     <div class="rp-two">${P.ladder}<div>${P.ratio}${P.eng}</div></div>
@@ -2228,6 +2229,13 @@ function rpApp(i,g,n,head){
 function rpS6(){
   const fin=rpFinals().filter(x=>x[1]!=null);
   return fin.map(([g,i],n)=>rpApp(i,g,n,n===0?rpHead(RP_SECS[6]):''));
+}
+function rpS7(){
+  const fin=new Set(rpFinals().filter(x=>x[1]!=null).map(x=>x[1]));
+  const by={가:[],나:[],다:[]};rpIds().forEach(i=>{if(fin.has(i))return;const g=gunOf(U[i]);if(by[g])by[g].push(i)});
+  const out=[];let first=true;
+  GUNS.forEach(g=>by[g].forEach(i=>{out.push(rpApp(i,g,0,first?rpHead(RP_SECS[7]):'',true));first=false}));
+  return out;
 }
 const rpHead=s=>`<div class="rp-sh"><div class="n">${s.n||'★'}</div><div><div class="e">${s.n?'SECTION 0'+s.n:'SUMMARY'}</div><h3>${esc(s.t)}</h3><p>${esc(s.lead)}</p></div></div>`;
 /* 인쇄(PDF) 쪽 번호: 크롬의 @page 여백 상자(@bottom-*)를 쓴다. 학생 이름은 보고서를 그릴 때 문서에 넣는다 */
@@ -2249,6 +2257,7 @@ function rReport(){
         <div class="rp-meta"><span><b>발행일</b> ${date}</span><span><b>작성</b> MEDSKY 입시연구소</span><span><b>기준</b> ${BASIS[basis]} 응시자</span></div></div>`;
   let pages='',first=true;
   secs.forEach(s=>{
+    if(s.id==='s7'){const a=rpS7();if(!a.length)pages+=`<div class="rp-page">${rpHead(s)}<p class="rp-hint">최종 지원으로 지정하지 않은 지원희망 모집단위가 없어요. 지원희망 목록에 후보를 담으면 군별로 한 장씩 수록돼요.</p></div>`;else pages+=a.join('');return}
     if(s.id==='s6'){const a=rpS6();if(!a.length)pages+=`<div class="rp-page">${rpHead(s)}<p class="rp-hint">최종 지원을 지정하면 모집단위별 상세 리포트(합격선 사다리·입결·학생부 반영)가 한 장씩 수록돼요.</p></div>`;else pages+=a.join('');return}
     pages+=`<section class="rp-page${first&&s.id==='s0'?' firstp':''}" id="rps-${s.id}">${first&&s.id==='s0'?cover:''}${rpHead(s)}${body[s.id]()}</section>`;first=false;
   });
@@ -2342,7 +2351,16 @@ function rWish(){
 }
 
 /* ===== detail & report ===== */
-function histChart(i){
+/* 보고서용: 누백→환산점수 추정. 모집단위의 (소신·예상·적정·학생) 점수-누백 네 점을 ln(누백) 축에서 이어 계산하고, 바깥은 끝 구간 기울기로 늘린다 */
+function scoreFn(i){
+  const u=U[i],b=B[basis][i],m=new Map();
+  [[b[5],u[19]],[b[4],u[18]],[b[3],u[17]],[b[1],u[15]]].forEach(([c,v])=>{if(c>0&&v!=null&&!isNaN(v))m.set(Math.log(c),+v)});
+  const P=[...m].sort((a,c)=>a[0]-c[0]);if(P.length<2)return null;
+  return c=>{if(!(c>0))return null;const x=Math.log(c);let k=0;while(k<P.length-2&&x>P[k+1][0])k++;
+    const [x0,y0]=P[k],[x1,y1]=P[k+1];return x1===x0?y0:y0+(y1-y0)*(x-x0)/(x1-x0)};
+}
+function histChart(i,rp){
+  if(rp){const sf=scoreFn(i);if(sf)return histChartScore(i,sf)}
   const b=B[basis][i]; const h=[...b[6]].reverse(),h7=[...b[7]].reverse(),my=b[1];
   if(!h.some(v=>v!=null)) return '<p class="status">과거 입결 자료가 없어요.</p>';
   const vals=[...h,...h7,my,b[3]].filter(v=>v!=null);
@@ -2356,6 +2374,22 @@ function histChart(i){
     <path d="${path(h)}" fill="none" stroke="#2a5a9c" stroke-width="2.2"/>${dots(h,'#2a5a9c')}
     ${['22','23','24','25','26'].map((y,k)=>`<text x="${X(k)}" y="${H-8}" text-anchor="middle" font-size="11.5" fill="var(--ink2)">${y}학년도</text>`).join('')}</svg>
     <div class="legend"><span><i style="background:#2a5a9c"></i>합격권 누백</span><span><i style="background:var(--muted)"></i>상위 70% 누백</span><span>위로 갈수록 상위권</span></div>`;
+}
+function histChartScore(i,sf){
+  const b=B[basis][i],u=U[i],cv=a=>[...a].reverse().map(v=>v==null?null:sf(v)),h=cv(b[6]),h7=cv(b[7]),my=+u[15];
+  if(!h.some(v=>v!=null)) return '<p class="status">과거 입결 자료가 없어요.</p>';
+  const vals=[...h,...h7,my].filter(v=>v!=null&&!isNaN(v));
+  const lo0=Math.min(...vals),hi0=Math.max(...vals),pad=Math.max((hi0-lo0)*0.12,2),lo=lo0-pad,hi=hi0+pad;
+  const W=520,H=200,P={l:46,r:34,t:16,b:30};
+  const X=k=>P.l+k*(W-P.l-P.r)/4, Y=v=>P.t+(hi-v)/(hi-lo)*(H-P.t-P.b);
+  const path=a=>{let d='',p=false;a.forEach((v,k)=>{if(v==null){p=false;return}d+=(p?'L':'M')+X(k)+','+Y(v);p=true});return d};
+  const dots=(a,c)=>a.map((v,k)=>v==null?'':`<circle cx="${X(k)}" cy="${Y(v)}" r="3.5" fill="${c}"/>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="5개년 입결 환산 점수 추이">${[lo,(lo+hi)/2,hi].map(v=>`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line2)"/><text x="${P.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${fmt(v,0)}</text>`).join('')}
+    <line x1="${P.l}" x2="${W-P.r}" y1="${Y(my)}" y2="${Y(my)}" stroke="var(--accent)" stroke-dasharray="5 4" stroke-width="1.5"/><text x="${W-P.r}" y="${Y(my)-6}" text-anchor="end" font-size="11.5" fill="var(--accent)" font-weight="700">학생 ${fmt(my,1)}점</text>
+    <path d="${path(h7)}" fill="none" stroke="var(--muted)" stroke-width="1.5"/>${dots(h7,'var(--muted)')}
+    <path d="${path(h)}" fill="none" stroke="#2a5a9c" stroke-width="2.2"/>${dots(h,'#2a5a9c')}
+    ${['22','23','24','25','26'].map((y,k)=>`<text x="${X(k)}" y="${H-8}" text-anchor="middle" font-size="11.5" fill="var(--ink2)">${y}학년도</text>`).join('')}</svg>
+    <div class="legend"><span><i style="background:#2a5a9c"></i>합격권 환산 점수</span><span><i style="background:var(--muted)"></i>상위 70% 환산 점수</span><span>위로 갈수록 높은 점수</span></div>`;
 }
 function trkBox(u){
   const k=trkOf(u),f=trkInfo(u);
@@ -2378,20 +2412,25 @@ function hbBox(u,i){
     <p class="status src" style="margin:8px 0 0">근거: ${esc(h.lvl||'')}${h.basis?' · '+esc(h.basis):''}${h.src.length?'<br>'+h.src.map(x=>`${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.t)}</a>`:esc(x.t)}${x.k?' <span>('+esc(x.k)+')</span>':''}`).join('<br>'):''}</p>
     <p class="status" style="margin:4px 0 0">2027 정시모집요강(8~9월 공개본) 기준, ${esc(HB_DATA.asOf)} 조사예요. 12월 확정 요강에서 달라질 수 있으니 확정 후 다시 확인하세요.</p></div>`;
 }
-function bodyParts(i){
+function bodyParts(i,rp){
   const u=U[i],b=B[basis][i],f=funkOf(i),r=u[13],engG=+S.eng||0,h=hitOf(i);
   const lv=[['적정',u[17],b[3],4],['예상',u[18],b[4],3],['소신',u[19],b[5],2]], mx=Math.max(b[1]||0,...lv.map(x=>x[2]||0))||1;
   const li=a=>a.length?`<ul class="rl">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="status" style="margin:2px 0">해당 없음</p>';
   return {
   strip:`<div class="rs"><div><small>판정 (${BASIS[basis]} 기준)</small><b><span class="jb j${b[0]}" style="font-size:14px">${JL[b[0]]}</span></b></div><div><small>학생 누백</small><b>${pct(b[1])}%</b>${posBadge(i)}</div><div><small>환산점수</small><b>${fmt(u[15],2)}</b></div><div><small>${b[2]?'전국 등수':'과거 합격권'}</small><b style="font-size:14px">${b[2]?esc(b[2]):(h.d?h.n+'/'+h.d+'년':'–')}</b></div></div>`,
   ladder:`<div class="rsec"><h4>합격선 사다리</h4>
-    ${lv.map(([n,s,p,j])=>`<div class="lad"><span>${n} ${fmt(s,1)}점</span><div class="b" style="width:${Math.max(3,(p||0)/mx*100)}%;background:var(--j${j})"></div><span style="text-align:right">${pct(p)}%</span></div>`).join('')}
+    ${rp?(()=>{const sv=[...lv.map(x=>+x[1]),+u[15]].filter(v=>!isNaN(v)),lo=Math.min(...sv),hi=Math.max(...sv),w=v=>Math.round(28+72*((hi>lo)?(v-lo)/(hi-lo):1));
+      return lv.map(([n,s,p,j])=>`<div class="lad"><span>${n}</span><div class="b" style="width:${w(+s)}%;background:var(--j${j})"></div><span style="text-align:right">${fmt(s,1)}점</span></div>`).join('')
+      +`<div class="lad"><b style="color:var(--accent)">학생</b><div class="b" style="width:${w(+u[15])}%;background:var(--accent)"></div><b style="text-align:right;color:var(--accent)">${fmt(u[15],1)}점</b></div>
+    <p class="status" style="margin:6px 0 0">막대는 환산 점수예요. 학생 막대가 위 막대보다 길면 그 선을 넘은 거예요.</p></div>`})()
+    :`${lv.map(([n,s,p,j])=>`<div class="lad"><span>${n} ${fmt(s,1)}점</span><div class="b" style="width:${Math.max(3,(p||0)/mx*100)}%;background:var(--j${j})"></div><span style="text-align:right">${pct(p)}%</span></div>`).join('')}
     <div class="lad"><b style="color:var(--accent)">학생 ${fmt(u[15],1)}점</b><div class="b" style="width:${Math.max(3,(b[1]||0)/mx*100)}%;background:var(--accent)"></div><b style="text-align:right;color:var(--accent)">${pct(b[1])}%</b></div>
-    <p class="status" style="margin:6px 0 0">막대는 누백이에요. 학생 막대가 위 막대보다 짧으면 그 선을 넘은 거예요.</p></div>`,
+    <p class="status" style="margin:6px 0 0">막대는 누백이에요. 학생 막대가 위 막대보다 짧으면 그 선을 넘은 거예요.</p></div>`}`,
   funk:(()=>{const bl=[['펑크 근거','#9c1f1f',f.reasons],['반대 근거 / 리스크','#1a4a7a',f.risks],['참고','',f.notes]].filter(x=>x[2].length);
     return `<div class="rsec"><h4>펑크 예측 ${funkHtml(f)}</h4>${bl.length?bl.map(([n,c,l],k)=>`<div class="status" style="font-weight:700;${c?'color:'+c+';':''}${k?'margin-top:6px':''}">${n}</div>${li(l)}`).join(''):'<p class="status" style="margin:2px 0">근거·리스크로 볼 만한 특이 사항이 없어요.</p>'}</div>`})(),
-  chart:`<div class="rsec chart"><h4>5개년 입결 추이</h4>${histChart(i)}
-    <table class="yt"><thead><tr><th>학년도</th>${['26','25','24','23','22'].map(y=>`<th>${y}</th>`).join('')}</tr></thead><tbody><tr><th>합격권</th>${b[6].map(v=>`<td>${pct(v)}</td>`).join('')}</tr><tr><th>상위 70%</th>${b[7].map(v=>`<td>${pct(v)}</td>`).join('')}</tr></tbody></table></div>`,
+  chart:(()=>{const sf=rp?scoreFn(i):null,cell=v=>sf?(v==null?'–':fmt(sf(v),1)):pct(v);
+    return `<div class="rsec chart"><h4>5개년 입결 추이${sf?' <small style="font-weight:400;color:var(--muted)">환산 점수</small>':''}</h4>${histChart(i,rp)}
+    <table class="yt"><thead><tr><th>학년도</th>${['26','25','24','23','22'].map(y=>`<th>${y}</th>`).join('')}</tr></thead><tbody><tr><th>합격권</th>${b[6].map(v=>`<td>${cell(v)}</td>`).join('')}</tr><tr><th>상위 70%</th>${b[7].map(v=>`<td>${cell(v)}</td>`).join('')}</tr></tbody></table>${sf?'<p class="status" style="margin:6px 0 0">과거 입결은 올해 이 모집단위의 환산 기준으로 옮겨 계산한 추정 점수예요.</p>':''}</div>`})(),
   trk:trkBox(u),
   hb:hbBox(u,i),
   ratio:`<div class="rsec"><h4>수능 반영</h4>
