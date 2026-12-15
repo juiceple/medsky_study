@@ -230,6 +230,11 @@ td.addc{white-space:nowrap}.addc .sk{margin-right:6px;vertical-align:middle;acce
 .hint{font-size:11px;color:var(--muted);margin-top:3px}
 .adv{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
 .adv .chk{margin:6px 0 2px}
+:root{--cn:#164a94;--cg:#2a6410;--co:#b04f00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cn:#8db5ee;--cg:#a6d98a;--co:#f2a65a}}
+:root[data-theme="dark"]{--cn:#8db5ee;--cg:#a6d98a;--co:#f2a65a}
+.dt td.c4{color:var(--cn);font-weight:700}.dt td.c3{color:var(--cg);font-weight:700}.dt td.c2{color:var(--co);font-weight:700}
+.dt th.gs{border-left:3px solid rgba(255,255,255,.75)}.dt td.gs{border-left:3px solid #8f9bb0}
 .btn#colBtn,.btn#mCols{font-size:14.5px;font-weight:700;padding:9px 18px;min-height:40px}
 .colmenu{position:absolute;z-index:70;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.22);padding:10px 14px;min-width:210px;max-height:70vh;overflow:auto}
 .colmenu .cmh{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}.colmenu .chk{display:flex;padding:3px 0}.colmenu .cmf{margin-top:8px;text-align:right}
@@ -1318,9 +1323,11 @@ function busy(on,msg){$('loading').classList.toggle('on',on);if(msg)$('loadingMs
 /* ===== table component (수시 정밀매칭 표 스타일) ===== */
 /* ===== 열 설정: 표에서 보일 열을 고르고 브라우저에 기억한다 ===== */
 /* 과거 5개년 합격권 누백('h')은 컨설턴트가 직접 확인하는 핵심 정보라 기본으로 보이게 한다 */
-const COLSET_KEY='medsky_cols_v2', COL_DEFAULT_HIDE=['region','trait','cat','yn','yns','ratio','eng'];
+const COLSET_KEY='medsky_cols_v3', COL_DEFAULT_HIDE=['region','trait','cat','yns','ratio','eng'];
 function loadHide(id,def){try{const o=JSON.parse(localStorage.getItem(COLSET_KEY)||'{}');if(Array.isArray(o[id]))return o[id]}catch(e){}return [...def]}
 function saveHide(id,h){try{const o=JSON.parse(localStorage.getItem(COLSET_KEY)||'{}');o[id]=h;localStorage.setItem(COLSET_KEY,JSON.stringify(o))}catch(e){}}
+const COL_GROUP={my:'q',margin:'q',jn:'q',yn:'q',sn:'q',ms:'p',jns:'p',yns:'p',sns:'p',h:'h',hit:'h',ratio:'e',eng:'e',funk:'e'};
+const gsMark=(html,on)=>on?html.replace(/^<(td|th)( class="([^"]*)")?/,(m,t,_,c)=>`<${t} class="${c?c+' ':''}gs"`):html;
 let CM=null;
 function closeColMenu(){if(CM){CM.remove();CM=null}}
 function colMenu(T,anchor,rerender){
@@ -1348,13 +1355,13 @@ const COLS=[
   {k:'hb',t:'학생부',f:i=>haksaengOf(U[i]).cls,filter:true,sort:i=>HB_CLS.indexOf(haksaengOf(U[i]).cls)},
   {k:'judge',t:'판정',f:i=>JL[B[basis][i][0]],filter:true,sort:i=>-B[basis][i][0]},
   {k:'my',t:'학생 누백(%)',sort:i=>B[basis][i][1]??999},
-  {k:'ms',t:'학생 환산점수',sort:i=>-(+U[i][15]||0)},
   {k:'margin',t:'여유(%p)',sort:i=>marginOf(i)},
   {k:'jn',t:'적정(%)',sort:i=>B[basis][i][3]??999},
-  {k:'jns',t:'적정 점수',sort:i=>-(+U[i][17]||0)},
   {k:'yn',t:'예상(%)',sort:i=>B[basis][i][4]??999},
-  {k:'yns',t:'예상 점수',sort:i=>-(+U[i][18]||0)},
   {k:'sn',t:'소신(%)',sort:i=>B[basis][i][5]??999},
+  {k:'ms',t:'학생 환산점수',sort:i=>-(+U[i][15]||0)},
+  {k:'jns',t:'적정 점수',sort:i=>-(+U[i][17]||0)},
+  {k:'yns',t:'예상 점수',sort:i=>-(+U[i][18]||0)},
   {k:'sns',t:'소신 점수',sort:i=>-(+U[i][19]||0)},
   {k:'h',t:'과거 합격권 누백 (25→21)',span:5},
   {k:'hit',t:'합격권',sort:i=>hitOf(i).n/(hitOf(i).d||1)},
@@ -1403,9 +1410,9 @@ function cellHtml(k,i){
     case 'jns':return `<td class="num">${fmt(u[17],1)}</td>`;
     case 'yns':return `<td class="num">${fmt(u[18],1)}</td>`;
     case 'sns':return `<td class="num">${fmt(u[19],1)}</td>`;
-    case 'jn':return `<td class="num">${pct(b[3])}</td>`;
-    case 'yn':return `<td class="num">${pct(b[4])}</td>`;
-    case 'sn':return `<td class="num">${pct(b[5])}</td>`;
+    case 'jn':return `<td class="num c4">${pct(b[3])}</td>`;
+    case 'yn':return `<td class="num c3">${pct(b[4])}</td>`;
+    case 'sn':return `<td class="num c2">${pct(b[5])}</td>`;
     case 'h':return b[6].map(v=>v==null?'<td class="h dim">–</td>':`<td class="h ${b[1]!=null&&b[1]<=v?'hit':'miss'}">${pct(v)}</td>`).join('');
     case 'hit':{const h=hitOf(i);return `<td class="num">${h.d?h.n+'/'+h.d:'–'}</td>`}
     case 'ratio':return `<td>${ratioTxt(u)}</td>`;
@@ -1429,15 +1436,17 @@ function renderTable(T,list,host){
   const cols=COLS.filter(c=>!T.hide.includes(c.k)&&!T.fixed.includes(c.k));
   const rows=sortList(T,applyColFilters(T,list));
   T.last=rows;
-  const th=c=>{
+  const gsOf=new Set();cols.forEach((c,n)=>{const g=COL_GROUP[c.k]||'b';if(n&&g!==(COL_GROUP[cols[n-1].k]||'b'))gsOf.add(c.k)});
+  const th=c=>gsMark(th0(c),gsOf.has(c.k));
+  const th0=c=>{
     const sorted=T.sortKey===c.k, arr=sorted?(T.dir>0?'▲':'▼'):'';
     const fb=c.filter?`<button class="fb ${T.cf[c.k]?.size?'on':''}" data-fcol="${c.k}" aria-label="${c.t} 필터">▾</button>`:'';
     if(c.k==='h') return `<th colspan="5" style="text-align:center">${c.t}</th>`;
     return `<th rowspan="2" class="${c.sort?'sortable':''}${c.k==='my'?' mycol':''}" data-sort="${c.sort?c.k:''}">${c.t}${arr?`<span class="arr">${arr}</span>`:''}${fb}</th>`;
   };
   host.innerHTML=`<div class="twrap"><table class="dt"><thead><tr>${cols.map(th).join('')}</tr>
-    <tr class="sub">${cols.some(c=>c.k==='h')?['26','25','24','23','22'].map(y=>`<th>${y}</th>`).join(''):''}</tr></thead>
-    <tbody>${rows.length?rows.slice(0,T.limit).map(i=>`<tr data-i="${i}">${cols.map(c=>cellHtml(c.k,i)).join('')}</tr>`).join(''):`<tr><td colspan="${cols.length+4}" class="empty">조건에 맞는 모집단위가 없어요. 필터를 하나씩 풀어보세요.</td></tr>`}</tbody></table></div>
+    <tr class="sub">${cols.some(c=>c.k==='h')?['26','25','24','23','22'].map((y,n)=>`<th${n===0&&gsOf.has('h')?' class="gs"':''}>${y}</th>`).join(''):''}</tr></thead>
+    <tbody>${rows.length?rows.slice(0,T.limit).map(i=>`<tr data-i="${i}">${cols.map(c=>gsMark(cellHtml(c.k,i),gsOf.has(c.k))).join('')}</tr>`).join(''):`<tr><td colspan="${cols.length+4}" class="empty">조건에 맞는 모집단위가 없어요. 필터를 하나씩 풀어보세요.</td></tr>`}</tbody></table></div>
     ${rows.length>T.limit?`<button class="btn more" data-more>${Math.min(200,rows.length-T.limit)}개 더 보기 · 남은 ${(rows.length-T.limit).toLocaleString()}개</button>`:''}`;
   host.onclick=e=>{
     const sk=e.target.closest('[data-sel]'); if(sk){e.stopPropagation();const i=+sk.dataset.sel;sk.checked?SEL.add(i):SEL.delete(i);updateSelBar();return}
