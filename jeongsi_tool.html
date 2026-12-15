@@ -566,6 +566,11 @@ table.dt{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}
 @media(max-width:760px){.chr{grid-template-columns:100px 1fr}.chr>.chd{grid-column:1/-1}}
 </style></head><body>
 <header>
+  <nav class="medsky-back" id="medskyBack" hidden aria-label="메드스카이 화면으로 돌아가기" style="display:none;gap:6px;flex-wrap:wrap">
+    <a id="backList" href="/consultant/jungsi" style="display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.35);color:#fff;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap">← 정시 담당 목록</a>
+    <a id="backStudent" href="#" hidden style="display:none;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.35);color:#fff;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap">학생 상세</a>
+  </nav>
+  <script>(function(){var nv=document.getElementById('medskyBack');if(nv&&(window.MEDSKY_UID||window.MEDSKY_ONBOARDING_ID)){nv.hidden=false;nv.style.display='flex';}var id=window.MEDSKY_ONBOARDING_ID;var a=document.getElementById('backStudent');if(id&&a){a.href='/consultant/jungsi/'+encodeURIComponent(id);a.hidden=false;a.style.display='inline-flex';}})();</script>
   <div style="display:flex;align-items:baseline;flex-wrap:wrap;row-gap:2px">
     <h1>정시 합격 분석 도구</h1><span class="owner">MEDSKY 내부 자료 · 외부 공유 및 유출 금지</span>
   </div>
@@ -1023,7 +1028,8 @@ function inputMap(st){
   put(st.t1.sub,st.t1.s); if(st.t2.sub!==st.t1.sub) put(st.t2.sub,st.t2.s); if(st.lang.sub) put(st.lang.sub,st.lang.g);
   return m;
 }
-const LS_AUTH='medsky_analyzer_auth';
+const MUID=(typeof window!=='undefined'&&window.MEDSKY_UID)?'_'+window.MEDSKY_UID:'';
+const LS_AUTH='medsky_analyzer_auth'+MUID;
 function loadAuth(){try{const o=JSON.parse(localStorage.getItem(LS_AUTH)||'{}');return {email:String(o.email||''),code:String(o.code||'')}}catch(e){return {email:'',code:''}}}
 function authState(){ // 분석기 인증(이메일·인증숫자) 상태: null=인증 불필요한 파일, true/false
   try{if(!EN||!EN.m.sheets['INFO']||!EN.m.sheets['INDEX'])return null;const v=EN.cell('INFO',16,1);return typeof v==='string'&&v.includes('정상적으로')}catch(e){return null}}
@@ -1565,13 +1571,14 @@ function rOmr(){
     ${line('제2외국어',`<select data-k="lang.sub"><option value="">미응시</option>${opt(LANG,S.lang.sub)}</select>`,'lang.g',I.lang,true)}
   </tbody></table></div>
   <div class="stats"><div><small>국수탐 백분위 합</small><b>${ps?fmt(ps,0):'–'}</b></div><div><small>국수탐 표준점수 합</small><b>${ss||'–'}</b></div><div><small>응시 유형</small><b style="font-size:16px">${track}</b></div></div>`;
-  $('omrBox').innerHTML=(warns.length?`<div class="notice warn" role="alert"><b>입력 확인이 필요해요</b><br>${warns.map(esc).join('<br>')}<br><span class="status">이 값은 점수 계산에서 빠지거나 부정확할 수 있어요.</span></div>`:'')+body;
-  $('omrBox').querySelectorAll('[data-k]').forEach(el=>el.onchange=()=>{const [a,b]=el.dataset.k.split('.');let v=el.value;if(el.tagName==='INPUT')v=v===''?null:+v;if(b)S[a][b]=v;else S[a]=v;if(a==='lang'&&b==='sub'&&!v)S.lang.g=null;rStudent();scheduleCalc();autosave()});
+  const scoreNotice=(S.scoreStatus==='확인 필요')?`<div class="notice warn" role="alert"><b>온보딩 성적표 자동 인식 — 원본과 대조가 필요해요</b><br>${esc(S.scoreNote||'')}<br><span class="status">값을 고치면 이 안내는 사라져요.</span></div>`:'';
+  $('omrBox').innerHTML=scoreNotice+(warns.length?`<div class="notice warn" role="alert"><b>입력 확인이 필요해요</b><br>${warns.map(esc).join('<br>')}<br><span class="status">이 값은 점수 계산에서 빠지거나 부정확할 수 있어요.</span></div>`:'')+body;
+  $('omrBox').querySelectorAll('[data-k]').forEach(el=>el.onchange=()=>{const [a,b]=el.dataset.k.split('.');let v=el.value;if(el.tagName==='INPUT')v=v===''?null:+v;if(b)S[a][b]=v;else S[a]=v;if(a==='lang'&&b==='sub'&&!v)S.lang.g=null;if(S.scoreStatus==='확인 필요')S.scoreStatus='확인함';rStudent();scheduleCalc();autosave()});
 }
 $('stuName').oninput=e=>{S.name=e.target.value;header();paintSave()};
 $('memoReq').oninput=e=>{S.memoReq=e.target.value};
 $('memoCon').oninput=e=>{S.memoCon=e.target.value};
-$('stuSel').onchange=e=>{const id=e.target.value; if(!id){S=BLANK();S.picks={};rStudent();header();return} loadStudent(id)};
+$('stuSel').onchange=async e=>{const id=e.target.value; await flushSave(); if(!id){S=BLANK();S.picks={};rStudent();header();return} loadStudent(id)};
 $('stuSave').onclick=()=>saveStudent(true);
 $('stuDel').onclick=async()=>{ if(!S.id){S=BLANK();rStudent();header();return}
   if(!confirm(`${S.name||'이 학생'}을(를) 삭제할까요?`))return;
@@ -1594,8 +1601,10 @@ async function saveStudent(manual){
     if(manual) toast(`${S.name} 저장했어요`); header(); if(tab==='student'){ if(isNew||manual) rStudent(); else paintSave() }
   }catch(e){ console.error(e); if(manual) toast('저장하지 못했어요'+(e&&e.code?` (${e.code})`:'')+'. 잠시 후 다시 시도하세요') }
 }
-let asT; function autosave(){ if(db&&S.id){SAVE.s='dirty';if(tab==='student')paintSave();clearTimeout(asT);asT=setTimeout(()=>saveStudent(false),900)} }
+let asT,asP=false; function autosave(){ if(db&&S.id){SAVE.s='dirty';if(tab==='student')paintSave();clearTimeout(asT);asP=true;asT=setTimeout(()=>{asP=false;saveStudent(false)},900)} }
+async function flushSave(){ if(asP){clearTimeout(asT);asP=false;await saveStudent(false)} }
 async function loadStudent(id){
+  await flushSave();
   const s=students.find(x=>x.id===id); if(!s) return;
   S={...BLANK(),...JSON.parse(JSON.stringify(s)),id};
   setCalcStatus('계산 중…'); await new Promise(r=>setTimeout(r,20)); calcAll(); setCalcStatus(); toast(`${S.name} 학생을 불러와 다시 계산했어요`);
@@ -2245,7 +2254,7 @@ function rReport(){
     pages+=`<section class="rp-page${first&&s.id==='s0'?' firstp':''}" id="rps-${s.id}">${first&&s.id==='s0'?cover:''}${rpHead(s)}${body[s.id]()}</section>`;first=false;
   });
   if(!secs.some(s=>s.id==='s0'))pages=`<section class="rp-page firstp">${cover}</section>`+pages;
-  w.innerHTML=`<div class="rp-head no-print"><b>보고서</b><span class="status">학생 정보·성적·지원희망 목록이 자동으로 들어가요. 소견만 직접 입력하세요.</span><span class="sep"></span>${basisSeg()}<span style="margin-left:auto;display:flex;gap:6px"><button class="btn" id="rpSave">저장</button><button class="btn navy" id="rpPrint">PDF로 저장 (인쇄)</button></span></div>
+  w.innerHTML=`<div class="rp-head no-print"><b>보고서</b><span class="status">학생 정보·성적·지원희망 목록이 자동으로 들어가요. 소견만 직접 입력하세요.</span><span class="sep"></span>${basisSeg()}<span style="margin-left:auto;display:flex;gap:6px"><button class="btn" id="rpSave">저장</button>${window.MEDSKY_ONBOARDING_ID?'<button class="btn navy" id="rpSend">학생에게 전달</button>':''}<button class="btn navy" id="rpPrint">PDF로 저장 (인쇄)</button></span></div>
   <div class="rp-body"><nav class="rp-nav no-print">${RP_SECS.map(s=>`<label class="rp-navi"><input type="checkbox" data-rpoff="${s.id}" ${R.off[s.id]?'':'checked'} aria-label="${esc(s.t)} 포함"><a href="#" data-rpgo="${s.id}">${s.n?s.n+'. ':''}${esc(s.t)}</a></label>`).join('')}
       <div class="rp-navh">체크를 끄면 그 장은 보고서에서 빠져요.<br><br>인쇄 창에서 '대상: PDF로 저장'을 고르고 '배경 그래픽'을 켜세요. '머리글 및 바닥글'은 끄세요(쪽 번호는 보고서가 넣어요). 장마다 새 페이지에서 시작해요.</div></nav>
     <div class="rp-scroll" id="rpScroll"><div class="rp-doc" id="rpDoc">${pages}
@@ -2265,6 +2274,30 @@ function rReport(){
   rpPageStyle(name);
   $('rpSave').onclick=()=>saveStudent(true);
   $('rpPrint').onclick=()=>{requestAnimationFrame(()=>window.print())};
+  if($('rpSend'))$('rpSend').onclick=()=>sendReportToStudent($('rpSend'),name);
+}
+/* 보고서 탭 '학생에게 전달': 지금 화면의 보고서(스타일 포함 HTML)를 서버로 보낸다.
+   서버가 저장·공개하고 학생에게 '최종 리포트 전달' 알림톡을 예약한다. 이미 전달한 건은 내용만 갱신된다.
+   서버 주소(/api/consultant/jungsi/report-snapshot)는 로그인한 컨설턴트의 세션으로 권한을 확인한다. */
+async function sendReportToStudent(btn,name){
+  const oid=window.MEDSKY_ONBOARDING_ID;if(!oid)return;
+  /* 도구에서 다른 학생으로 바꿨다면 이 링크의 건(oid)과 다른 학생이다. 엉뚱한 학생에게 나가지 않게 막는다. */
+  const nm=x=>String(x||'').replace(/\s*학생$/,'').replace(/\s+/g,'').trim();
+  if(nm(S.name)!==nm(window.MEDSKY_ONBOARDING_STUDENT)){alert(`지금 열린 학생(${S.name||'이름 없음'})은 이 도구를 연 학생(${window.MEDSKY_ONBOARDING_STUDENT||'?'})과 달라요.\n전달은 담당 학생 화면의 '정시 합격 분석 도구' 버튼으로 해당 학생을 연 상태에서만 할 수 있어요.`);return}
+  if(!confirm(`${name} 학생에게 이 보고서를 전달할까요?\n처음 전달하면 학생에게 안내 알림톡이 나가요. 이미 전달했다면 학생 화면의 내용만 바뀌어요.`))return;
+  const doc=$('rpDoc');if(!doc){alert('보고서를 먼저 열어주세요.');return}
+  const clone=doc.cloneNode(true);
+  clone.querySelectorAll('.no-print,script').forEach(n=>n.remove());
+  const css=[...document.querySelectorAll('style')].filter(st=>st.id!=='rpPageStyle').map(st=>st.textContent).join('\n');
+  const html=`<style>${css}\n.rp-cm textarea{display:none}.rp-twin{display:block}.rp-cm:has(.rp-twin:empty):not(.has-img){display:none}.rp-scroll{overflow:visible!important;height:auto!important;max-height:none!important}</style><div class="rp-scroll">${clone.outerHTML}</div>`;
+  const old=btn.textContent;btn.disabled=true;btn.textContent='전달 중…';
+  try{
+    saveStudent(true);
+    const res=await fetch('/api/consultant/jungsi/report-snapshot',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({onboardingId:oid,html})});
+    const data=await res.json().catch(()=>({}));
+    alert(data.message||(res.ok?'전달했어요.':'전달하지 못했어요. 잠시 뒤 다시 시도해주세요.'));
+  }catch(e){alert('전달하지 못했어요. 네트워크를 확인해주세요.')}
+  finally{btn.disabled=false;btn.textContent=old}
 }
 /* ===== wish ===== */
 /* 지원희망: 군별 구역 하나로 목록과 보드를 합쳤다. 위 요약 띠에서 군별 최종 지원을 확인하고, 아래 표에서 근거(5개년 누백 포함)를 본다 */
@@ -2543,7 +2576,50 @@ function setHH(){const h=document.querySelector('header'),t=document.querySelect
 addEventListener('resize',setHH);setHH();
 /* ===== 로컬(브라우저 단독) 저장 계층: 채팅 런타임이 없을 때 사용 ===== */
 let LOCAL=false;
-const LS_STU='medsky_jeongsi_students_v1';
+let PARAM_DONE=false;
+/* 온보딩에서 학생이 올린 성적통지표를 서버가 읽어 둔 값(window.MEDSKY_ONBOARDING)을 학생 입력란에 채운다.
+   rows: [{subject,elective,standard_score,percentile,grade}] — 서버가 과목명을 이 도구 표기로 맞춰 보낸다.
+   같은 인식 결과(stamp)는 한 번만 반영한다. 컨설턴트가 고친 값을 다시 덮어쓰지 않기 위해서다. */
+function importOnboardingScores(ob){
+  const sc=ob&&ob.scores; if(!ob) return false;
+  S.onboardingId=ob.id;
+  if(!sc||!sc.rows||!sc.rows.length){ toast('온보딩에서 인식된 수능 성적이 없어요. 직접 입력해 주세요'); return false }
+  if(S.scoreStamp===sc.stamp) return false;
+  /* 새 인식 결과는 이전 값과 섞지 않는다. 읽히지 않은 칸은 비워 두고 안내로 알린다. */
+  { const b=BLANK(); ['kor','math','eng','hist','t1','t2','lang'].forEach(k=>{S[k]=b[k]}) }
+  const by={}; sc.rows.forEach(r=>{by[r.subject]=r});
+  const skipped=[];
+  const put=(slot,row,label)=>{ if(!row||row.standard_score==null) return;
+    if(!row.elective){skipped.push(label+' 선택과목');return}
+    S[slot].sub=row.elective; S[slot].s=row.standard_score };
+  put('kor',by['국어'],'국어'); put('math',by['수학'],'수학'); put('t1',by['탐구1'],'탐구1'); put('t2',by['탐구2'],'탐구2');
+  if(by['영어']&&by['영어'].grade!=null) S.eng=by['영어'].grade;
+  if(by['한국사']&&by['한국사'].grade!=null) S.hist=by['한국사'].grade;
+  const l=by['제2외국어']; if(l&&l.elective&&l.grade!=null) S.lang={sub:l.elective,g:l.grade};
+  S.scoreStamp=sc.stamp; S.scoreStatus=sc.status;
+  S.scoreNote=[sc.note,skipped.length?skipped.join(', ')+'을(를) 인식하지 못해 비워 뒀어요.':''].filter(Boolean).join(' ')||null;
+  if(skipped.length&&sc.status==='자동 인식') S.scoreStatus='확인 필요';
+  toast(S.scoreStatus==='자동 인식'?'온보딩에서 인식한 수능 성적을 반영했어요':'수능 성적을 반영했어요. 성적표 원본과 대조해 주세요');
+  return true;
+}
+/* 온보딩 화면에서 ?student=이름 으로 열면 그 학생으로 시작한다(MEDSKY 연동).
+   ?onboarding=id 가 함께 오면 그 건으로 학생을 찾고(이름이 같은 다른 학생과 섞이지 않게),
+   학생이 올린 성적을 채운다. 같은 이름으로 저장된 학생이 있으면 불러오고, 없으면 이름만 채운 새 학생으로 연다. */
+async function applyStudentParam(){
+  if(PARAM_DONE)return; PARAM_DONE=true;
+  const ob=window.MEDSKY_ONBOARDING||null;
+  let n=''; try{n=(new URLSearchParams(location.search).get('student')||'').trim().slice(0,40)}catch(e){}
+  if(!n&&ob) n=String(ob.name||'').trim().slice(0,40);
+  if(!n)return;
+  const f=(ob&&students.find(x=>x.onboardingId===ob.id))||students.find(x=>x.name===n&&(!ob||!x.onboardingId||x.onboardingId===ob.id));
+  if(f){await loadStudent(f.id)} else {await flushSave();S=BLANK();S.picks={};S.name=n}
+  const changed=importOnboardingScores(ob);
+  calcAll();header();setCalcStatus();go('student');
+  /* ?tab=report 로 열면 '보고서' 탭으로 바로 간다(담당 학생 화면의 '보고서 작성' 버튼) */
+  try{if(new URLSearchParams(location.search).get('tab')==='report')go('report')}catch(e){}
+  if(changed) await saveStudent(false);
+}
+const LS_STU='medsky_jeongsi_students_v1'+MUID;
 function localDb(){
   const load=()=>{try{return JSON.parse(localStorage.getItem(LS_STU)||'{}')}catch(e){return {}}};
   const store=o=>localStorage.setItem(LS_STU,JSON.stringify(o));
@@ -2582,7 +2658,7 @@ async function idbDel(k){const d=await idb();return new Promise((res,rej)=>{cons
       LOCAL=true; db=localDb(); uid='local'; DL=localDownloads(); ASSETS=null;
       try{ const saved=await idbGet('model'); if(saved){ setCalcStatus('저장된 데이터 불러오는 중…');
         const m=JSON.parse(await gunzipText(saved.gz)); m.meta={...m.meta,source:'이 브라우저에 저장',uploadedAt:saved.uploadedAt}; useModel(m); calcAll(); header(); setCalcStatus(); go(tab,true); toast(`저장해 둔 데이터(${m.meta.title})로 계산했어요`) } }catch(e){ console.warn('저장된 데이터 불러오기 실패',e); setCalcStatus() }
-      stuCol().onSnapshot(snap=>{ students=snap.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>(b.updated||0)-(a.updated||0)); if(tab==='student') rStudent() });
+      stuCol().onSnapshot(snap=>{ students=snap.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>(b.updated||0)-(a.updated||0)); applyStudentParam(); if(tab==='student') rStudent() });
       if(tab==='student') rStudent();
       return;
     }
