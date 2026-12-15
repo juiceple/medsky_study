@@ -88,6 +88,7 @@ h2.sec{margin:22px 0 6px;font-size:16px;color:var(--navy2);display:flex;align-it
 .omr td{padding:7px 12px;border-bottom:1px solid var(--line2)}
 .omr td.area{font-weight:700;width:96px}
 .omr input{width:76px;text-align:right}
+.omr td .gnum{font-size:26px;font-weight:800;line-height:1;color:var(--ink)}.omr td .pnum{font-size:19px;font-weight:700}
 .bubbles{display:flex;gap:3px}
 .bub{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);display:grid;place-items:center;font-size:10.5px;color:var(--accent)}
 .bub.on{background:var(--ink);border-color:var(--ink);color:var(--panel)}
@@ -1308,7 +1309,7 @@ document.addEventListener('click',closeColMenu);
 const COLS=[
   {k:'add',t:'담기'},
   {k:'univ',t:'대학교',f:i=>U[i][0],filter:true,sort:i=>U[i][0]},
-  {k:'major',t:'학과',sort:i=>U[i][1]},
+  {k:'major',t:'학과',f:i=>U[i][1],filter:true,sort:i=>U[i][1]},
   {k:'trk',t:'전형 유형',f:i=>trkOf(U[i]).l,filter:true,sort:i=>trkOf(U[i]).l},
   {k:'gun',t:'군',f:i=>gunLabel(gunOf(U[i])),filter:true,sort:i=>({가:1,나:2,다:3})[U[i][3]]||9},
   {k:'cap',t:'정원',sort:i=>U[i][4]??-1},
@@ -1527,7 +1528,7 @@ function rQual(){
   $('qMemo').oninput=e=>{S.qual=S.qual||{};S.qual.memo=e.target.value;autosave();paintSopt()};
 }
 function opt(list,sel){return list.map(x=>`<option ${x===sel?'selected':''}>${esc(x)}</option>`).join('')}
-function bubbles(g){return `<div class="bubbles">${[1,2,3,4,5,6,7,8,9].map(i=>`<span class="bub ${i===g?'on':''}">${i}</span>`).join('')}</div>`}
+function bubbles(g){return g?`<b class="gnum">${g}</b>`:'<span class="na">–</span>'}
 function rOmr(){
   applyInputs(S);
   const I={kor:subjInfo('국어('+S.kor.sub+')'),math:subjInfo('수학('+S.math.sub+')'),eng:subjInfo('영어'),hist:subjInfo('한국사'),t1:subjInfo(S.t1.sub),t2:S.t2.sub!==S.t1.sub?subjInfo(S.t2.sub):null,lang:S.lang.sub?subjInfo(S.lang.sub):null};
@@ -1539,7 +1540,7 @@ function rOmr(){
     /* 점수 입력 영역: 값이 있는데 변환표에서 백분위를 못 찾으면, 등급 입력 영역: 1~9 정수가 아니면 경고 */
     const bad=has&&(g?!(Number.isInteger(+raw)&&+raw>=1&&+raw<=9):!info);
     if(bad)warns.push(g?`${a} 등급은 1~9 사이 정수로 입력하세요.`:`${a} 점수 ${raw}는 변환표에 없어 백분위를 계산하지 못했어요. 표준점수 범위를 확인하세요.`);
-    return `<tr${bad?' class="bad"':''}><td class="area">${a}</td><td>${sel}</td><td><input inputmode="numeric" data-k="${k}" value="${raw??''}" aria-label="${a} 점수"${bad?' aria-invalid="true"':''}></td><td>${bad?'<b class="wn" title="입력값을 확인하세요">확인</b>':`<b>${info&&!g?fmt(info.pct,0):'–'}</b>`}</td><td>${bubbles(info?.grade)}</td><td>${info?fmt(info.cum,2)+'%':'–'}</td></tr>`};
+    return `<tr${bad?' class="bad"':''}><td class="area">${a}</td><td>${sel}</td><td><input inputmode="numeric" data-k="${k}" value="${raw??''}" aria-label="${a} 점수"${bad?' aria-invalid="true"':''}></td><td>${bad?'<b class="wn" title="입력값을 확인하세요">확인</b>':`<b class="pnum">${info&&!g?fmt(info.pct,0):'–'}</b>`}</td><td>${bubbles(info?.grade)}</td><td>${info?fmt(info.cum,2)+'%':'–'}</td></tr>`};
   const ps=[I.kor,I.math,I.t1,I.t2].reduce((a,x)=>a+(x?.pct||0),0), ss=[S.kor.s,S.math.s,S.t1.s,S.t2.s].reduce((a,x)=>a+(+x||0),0);
   const sci=s=>SCI.includes(s); const track=(S.math.sub!=='확통'&&sci(S.t1.sub)&&sci(S.t2.sub))?'이과 (미적·기하+과탐)':'문과 (확통 또는 사탐 포함)';
   const body=`<div style="overflow-x:auto"><table class="omr"><thead><tr><th>영역</th><th>선택과목</th><th>점수</th><th>백분위</th><th>등급</th><th>상위 누적</th></tr></thead><tbody>
