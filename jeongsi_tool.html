@@ -2576,6 +2576,7 @@ function bodyParts(i,rp){
     <p class="status" style="margin:6px 0 0">막대는 누백이에요. 학생 막대가 위 막대보다 짧으면 그 선을 넘은 거예요.</p></div>`}`,
   funk:(()=>{const R=f.rows||[],ord={근거:0,리스크:1,참고:2};R.sort((x,y)=>ord[x.t]-ord[y.t]);
     return `<div class="rsec"><h4>펑크 예측 ${funkHtml(f)}</h4>${R.length?`<table class="fkt"><thead><tr><th>구분</th><th>항목</th><th>값</th><th>판단</th></tr></thead><tbody>${R.map(r=>`<tr><td><span class="fkc k${ord[r.t]}">${r.t}</span></td><th>${esc(r.k)}</th><td><b>${esc(r.v)}</b></td><td class="l">${esc(r.d)}</td></tr>`).join('')}</tbody></table>`:'<p class="status" style="margin:2px 0">근거·리스크로 볼 만한 특이 사항이 없어요.</p>'}</div>`})(),
+  chart:chartSec(i,rp),
   trk:trkBox(u),
   chg:chgBox(i,rp),
   hb:hbBox(u,i),
