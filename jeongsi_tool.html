@@ -2584,7 +2584,7 @@ function bodyParts(i,rp){
 }
 function bodyHtml(i){
   const P=bodyParts(i);
-  return `${P.strip}<div class="rgrid">${P.ladder}${P.ratio}</div>${P.chart}${P.chg}${P.hb}${P.trk}<div class="rgrid">${P.eng}${P.funk}</div>`;
+  return `${P.strip}<div class="rgrid"><div>${P.ladder}${P.eng}</div>${P.ratio}</div>${P.chart}${P.chg}${P.hb}${P.trk}${P.funk}`;
 }
 let curDetail=null;
 function openDrawer(html,wide){const d=$('drawer');d.innerHTML=html;d.classList.toggle('wide',!!wide);d.classList.add('open');d.setAttribute('aria-hidden','false');$('scrim').classList.add('open');d.scrollTop=0}
