@@ -2275,7 +2275,7 @@ function rpApp(i,g,n,head,cand){
     ${rpFigs([rpFig('학생 점수',fmt(u[15],1)+'점'+posBadge(i)),rpFig('적정 점수',fmt(u[17],1)+'점'),rpFig('소신 점수',fmt(u[19],1)+'점'),rpFig('과거 합격권',h.d?h.n+'/'+h.d+'년':'–','학생이 합격권 안이었던 해')])}
     ${posNoteHtml(i)}
     <div class="rp-cm key${imgList('n:'+k).length?' has-img':''}"><div class="rp-cmh">✎ 컨설턴트 코멘트</div>${rpTa(`data-rpn="${esc(k)}"`,c,'이 모집단위에 대한 판단과 전략을 적어주세요',3)}${rpTw(`data-rpnt="${esc(k)}"`,c)}${rpImgs('n:'+k)}</div>
-    <div class="rp-two">${P.ladder}<div>${P.ratio}${P.eng}</div></div>
+    <div class="rp-two"><div>${P.ladder}${P.eng}</div>${P.ratio}</div>
     ${P.chart}
     ${P.chg}
     ${P.hb}</div>`;
