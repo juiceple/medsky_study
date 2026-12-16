@@ -1,0 +1,235 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>2027 공통 안내 시안</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e4e5e9;font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;color:#111;font-size:13px;line-height:1.55}
+:root{--seal:#a3312c;--line:#d9d9d9;--serif:'Noto Serif KR','Nanum Myeongjo',serif;--mono:'IBM Plex Mono',monospace}
+.page{width:860px;background:#fff;margin:0 auto 24px;padding:40px 42px;box-shadow:0 1px 6px rgba(0,0,0,.12)}
+.sh{display:flex;gap:14px;align-items:center;padding:6px 0 18px;border-bottom:2px solid #111;margin-bottom:22px}
+.num{width:46px;height:46px;background:#111;color:#fff;font:700 22px var(--serif);display:flex;align-items:center;justify-content:center;border-bottom:4px solid var(--seal)}
+.sh small{display:block;font:600 10px var(--mono);letter-spacing:.2em;color:var(--seal)}
+.sh h2{margin:0;font:700 22px var(--serif)}.sh p{margin:2px 0 0;color:#666;font-size:12px}
+h4{font:700 14px var(--serif);margin:22px 0 8px;padding:0 0 4px 8px;border-bottom:1px solid var(--line);border-left:3px solid var(--seal);line-height:1.3}
+
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.c{border:1px solid var(--line);border-top:3px solid #111;padding:10px 10px 9px;background:#fafafa}
+.c small{color:#777;font-size:10.5px}.c b{display:block;font:700 15px var(--serif);margin:3px 0 4px}.c span{display:block;font-size:11px;color:#444;line-height:1.45}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{background:#f2f2f2;border-bottom:1.5px solid #111;padding:7px 8px;text-align:center;font-weight:700}
+td{border-bottom:1px solid #e3e3e3;padding:7px 8px;vertical-align:top}
+td.n{text-align:center;font-family:var(--mono);white-space:nowrap}
+td.k{font-weight:700;white-space:nowrap}
+.up{color:var(--seal);font-weight:700}.dn{color:#2a5db0;font-weight:700}
+.note{border-left:4px solid #e0b43a;background:#fff8e3;padding:9px 12px;margin:10px 0 0;font-size:12px}
+.note b{color:#8a5a00}.sub{font:700 12.5px var(--serif);margin:16px 0 6px}.part{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:8px 12px;background:#111;color:#fff;font:700 14px var(--serif)}.part i{font:600 10px var(--mono);letter-spacing:.15em;color:#f2c14e;font-style:normal}p.t{margin:6px 0;font-size:12.5px;line-height:1.7}.sum{border:1px solid #111;background:#fafafa;padding:12px 14px;margin:0 0 14px}.sum b{font:700 13px var(--serif)}.sum ol{margin:6px 0 0;padding-left:18px;font-size:12.5px;line-height:1.7}.pin{border-left:4px solid #111;background:#f2f2f2;padding:9px 12px;margin:10px 0 0;font-size:12px}.pin b{color:var(--seal)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ul.ck{margin:0;padding:0;list-style:none}ul.ck li{padding:5px 0 5px 24px;position:relative;border-bottom:1px dashed #ddd;font-size:12.5px}
+ul.ck li:before{content:"";position:absolute;left:2px;top:8px;width:12px;height:12px;border:1.5px solid #111}
+.src{margin-top:16px;font-size:10.5px;color:#888;border-top:1px solid #e3e3e3;padding-top:8px}
+.chip{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:9px;background:#111;color:#fff}
+/* 컨설턴트 화면 */
+.app{width:1100px;margin:0 auto;display:flex;background:#111;border-radius:10px;overflow:hidden;min-height:520px}
+.side{width:250px;padding:18px 16px;color:#ddd;font-size:13px}
+.side div{padding:7px 0;display:flex;gap:9px;align-items:center}.side i{width:14px;height:14px;background:#f2c14e;border-radius:3px;display:inline-block;position:relative}
+.side i:after{content:"✓";position:absolute;left:2px;top:-2px;font-size:11px;color:#111;font-style:normal;font-weight:700}
+.side .hl{background:#2a2113;margin:0 -8px;padding:7px 8px;border-radius:6px;color:#fff}
+.main{flex:1;background:#e4e5e9;padding:22px}
+.ph{background:#fff;padding:28px 36px}
+.phbox{border:1.5px dashed #b9b9b9;background:#fafafa;padding:22px;text-align:center;color:#666;font-size:13.5px;border-radius:4px}
+.phbox b{display:block;color:#111;font-size:15px;margin-bottom:4px}
+</style></head><body>
+
+<!-- A: 컨설턴트 화면 -->
+<div id="A" style="padding:24px 0">
+<div class="app"><div class="side">
+<div><i></i>핵심 요약</div>
+<div class="hl"><i></i><b>1. 2027학년도 정시 공통 안내</b></div>
+<div><i></i>2. 학생 성적 분석</div><div><i></i>3. 성적대 위치와 추천 대학</div><div><i></i>4. 학생부 반영 현황</div><div><i></i>5. 지원희망 모집단위 분석</div><div><i></i>6. 원서 전략</div><div><i></i>7. 최종 지원 상세 리포트</div><div><i></i>8. 지원 후보 모집단위</div>
+<p style="font-size:11px;color:#888;margin-top:16px;border-top:1px solid #333;padding-top:12px">체크를 끄면 그 장은 보고서에서 빠져요.<br>1장은 학생용 출력(PDF·학생 전송)에서만 전문이 나와요.</p></div>
+<div class="main"><div class="ph">
+<div class="sh" style="padding-top:0"><div class="num">1</div><div><small>SECTION 01</small><h2>2027학년도 정시 공통 안내</h2><p>올해 입시에서 달라진 핵심만 모았습니다.</p></div></div>
+<div class="phbox"><b>2027학년도 정시 관련 공통 안내사항이 삽입될 예정입니다</b>학생용 보고서를 출력(PDF 저장·학생 전송)할 때 이 자리에 전문(7쪽)이 들어가요.<br>컨설턴트 화면에서는 작성 편의를 위해 이 안내문만 보여요.</div>
+</div></div></div></div>
+
+<div class="page" id="P1">
+<div class="sh"><div class="num">1</div><div><small>SECTION 01</small><h2>2027학년도 정시 공통 안내</h2><p>올해 입시가 지난해와 무엇이 달라졌는지, 학생 성적과 무관하게 모든 수험생이 알아야 할 내용을 정리했습니다.</p></div></div>
+<div class="sum"><b>올해 정시, 이것만은 기억하세요</b><ol>
+<li>국어와 영어가 쉬워졌고, 탐구는 과목 간 점수 격차가 커졌습니다. <b>표준점수 합이 낮아졌다고 입결이 떨어진 것은 아닙니다.</b></li>
+<li>전체 응시자는 줄었지만 <b>졸업생은 늘었고</b>, 사탐런·확통런이 심해져 문·이과 경계가 흐려졌습니다.</li>
+<li>의대 정원은 늘었지만 <b>정시 일반 모집인원은 오히려 줄었습니다.</b> 증원은 대부분 수시에 있습니다.</li>
+<li>올해는 <b>마지막 선택형 수능</b>입니다. 안정지원 심리가 커질 수 있지만 객관적인 성적 분석이 먼저입니다.</li></ol></div>
+<h4>한눈에 보기</h4>
+<div class="cards">
+<div class="c"><small>수능 난이도</small><b>국어·영어 ↓</b><span>국어 최고점 147→139<br>영어 1등급 3.1%→9.8%</span></div>
+<div class="c"><small>탐구</small><b>과목 격차 ↑</b><span>사탐 최고 표점 격차<br>6점→12점</span></div>
+<div class="c"><small>경쟁 집단</small><b>졸업생 ↑</b><span>재학생 −18,500명<br>졸업생 +12,738명</span></div>
+<div class="c"><small>의대</small><b>정시는 감소</b><span>정원 +492명이지만<br>정시 일반 726명(−21)</span></div>
+<div class="c"><small>제도</small><b>마지막 선택형</b><span>2028학년도부터<br>선택과목 폐지</span></div></div>
+
+<div class="part" style="margin-top:22px"><i>PART 1</i>수능 성적 구조의 변화</div>
+<p class="t">입시는 매년 크고 작은 변화를 겪습니다. 지난해와 동일한 성적을 받았다고 해서 올해도 같은 대학에 진학할 수 있는 것은 아니며, 지난해에 통했던 지원전략이 올해에도 그대로 통한다는 보장도 없습니다. 수능 난이도는 단순히 원점수만 바꾸는 것이 아니라 영역별 표준점수 분포와 영역 간 변별력의 차이를 바꾸고, 이는 결과적으로 정시에서 수험생들이 경쟁하는 방식에 영향을 미칩니다.</p>
+<h4>1) 최근 수능 성적 지표 비교</h4>
+<table><thead><tr><th>구분</th><th>2024학년도</th><th>2025학년도</th><th>2026학년도</th><th>2027학년도</th></tr></thead><tbody>
+<tr><td class="k">국어 최고 표준점수</td><td class="n">150</td><td class="n">139</td><td class="n">147</td><td class="n up">139</td></tr>
+<tr><td class="k">수학 최고 표준점수</td><td class="n">148</td><td class="n">140</td><td class="n">139</td><td class="n up">139</td></tr>
+<tr><td class="k">국어·수학 최고점 차이</td><td class="n">+2</td><td class="n">−1</td><td class="n">+8</td><td class="n up">0</td></tr>
+<tr><td class="k">영어 1등급 비율</td><td class="n">–</td><td class="n">6.22%</td><td class="n">3.11%</td><td class="n up">9.76%</td></tr></tbody></table>
+<p class="t">지난해에는 국어의 최고 표준점수가 수학보다 8점이나 높았고, 영어 1등급 비율은 절대평가 도입 이후 가장 낮은 3.11%였습니다. 국어와 영어에서 높은 성적을 확보한 수험생이 상대적으로 경쟁력을 가질 수 있는 시험이었습니다. 반면 올해는 국어와 수학의 최고 표준점수가 139점으로 같고, 영어 1등급 비율은 지난해의 약 3.1배인 9.76%까지 올랐습니다. <b>중요한 것은 단순히 시험이 쉬워졌다는 사실이 아니라, 수험생을 구분하는 영역별 변별력의 구조가 달라졌다는 점입니다.</b></p>
+</div>
+<div class="page" id="P2">
+<h4>2) 국어: 지난해보다 평이, 최상위권 점수 격차 축소</h4>
+<table><thead><tr><th>구분</th><th>2026학년도</th><th>2027학년도</th><th>증감</th></tr></thead><tbody>
+<tr><td class="k">최고 표준점수</td><td class="n">147</td><td class="n">139</td><td class="n dn">−8</td></tr>
+<tr><td class="k">1등급 구분점수</td><td class="n">133</td><td class="n">130</td><td class="n dn">−3</td></tr>
+<tr><td class="k">최고점과 1등급 컷의 차이</td><td class="n">14점</td><td class="n">9점</td><td class="n dn">−5점</td></tr></tbody></table>
+<p class="t">지난해에는 국어에서 높은 표준점수를 확보한 학생이 수학이나 탐구의 부족한 성적을 만회할 여지가 비교적 컸습니다. 그러나 올해는 국어 최고 표준점수와 1등급 구분점수 사이의 간격이 줄어, 국어 한 영역의 고득점으로 다른 영역의 부족분을 만회할 수 있는 최대 폭도 감소했다고 볼 수 있습니다. 특히 인문계열 상위권 입시에서 주목해야 합니다.</p>
+<div class="pin"><b>정리</b> 2026학년도에는 국어 고득점이 수학에 강한 자연계 수험생과의 경쟁에서 중요한 역할을 했다면, 2027학년도에는 수학 성적이 우수한 수험생이 인문계열에 지원할 때 상대적으로 경쟁력을 확보할 가능성이 높습니다. 다만 국어 고득점의 가치가 사라진 것은 아니며 성적대에 따라 해석이 다릅니다.</div>
+
+<h4>3) 수학: 난도는 유지, 최상위권에서 상대적 중요성 상승</h4>
+<table><thead><tr><th>구분</th><th>2026학년도</th><th>2027학년도</th><th>증감</th></tr></thead><tbody>
+<tr><td class="k">최고 표준점수</td><td class="n">139</td><td class="n">139</td><td class="n">0</td></tr>
+<tr><td class="k">1등급 구분점수</td><td class="n">128</td><td class="n">127</td><td class="n dn">−1</td></tr>
+<tr><td class="k">1등급 비율</td><td class="n">4.62%</td><td class="n">5.49%</td><td class="n up">+0.87%p</td></tr></tbody></table>
+<p class="t">동일한 표준점수를 받았을 때 수학에서의 상대적인 위치가 국어보다 높게 나타납니다. 예를 들어 표준점수 130점은 국어에서는 상위 4.75%이지만 수학에서는 상위 2.79%입니다. 1등급 내부에서는 수학이 더 넓은 점수 구간(127~139점)을 가지고 있어 <b>국어·수학 모두 1등급인 최상위권에서는 수학의 영향력이 지난해보다 커질 수 있습니다.</b> 반대로 2~3등급 내부에서는 국어의 점수 구간이 더 넓어서, 중상위권 이하에서는 국어도 여전히 큰 변별력을 가집니다.</p>
+<div class="pin"><b>정리</b> 최상위권 분석을 모든 성적대에 동일하게 적용해서는 안 됩니다. 자신의 성적대에 맞는 분석이 필요합니다.</div>
+
+<h4>4) 영어: 가장 극적으로 달라진 영역</h4>
+<table><thead><tr><th>등급</th><th>2026학년도</th><th>2027학년도</th><th>증감</th><th>2027 인원</th></tr></thead><tbody>
+<tr><td class="k">1등급</td><td class="n">3.11%</td><td class="n">9.76%</td><td class="n up">+6.65%p</td><td class="n">47,006명</td></tr>
+<tr><td class="k">2등급</td><td class="n">14.35%</td><td class="n">20.60%</td><td class="n up">+6.25%p</td><td class="n">99,230명</td></tr>
+<tr><td class="k">3등급</td><td class="n">26.30%</td><td class="n">27.51%</td><td class="n">+1.21%p</td><td class="n">132,520명</td></tr>
+<tr><td class="k">4등급</td><td class="n">24.53%</td><td class="n">19.70%</td><td class="n dn">−4.83%p</td><td class="n">94,883명</td></tr></tbody></table>
+<p class="t">올해 영어 1등급 인원은 47,006명이고 2등급 이내는 146,236명(약 30.36%)입니다. 지난해에는 영어 1·2등급을 확보하는 것 자체가 강한 경쟁력이 될 수 있었지만, 올해는 같은 등급을 가진 수험생이 크게 늘었습니다. 많은 입시기관이 영어의 전반적인 변별력이 감소할 것으로 전망합니다. <b>그러나 영어 변별력이 감소하는 것과 영어 성적이 낮은 개별 수험생이 받는 불이익이 감소하는 것은 같은 말이 아닙니다.</b> 대학이 적용하는 등급 간 감점 폭이 그대로라면, 영어 2등급 학생은 영어 1등급 경쟁자가 늘어난 만큼 상대적 불이익이 커질 수 있습니다.</p>
+</div>
+<div class="page" id="P3">
+<div class="sub">영어 변화, 학생 유형별로 어떻게 달라지는가</div>
+<table><thead><tr><th style="width:30%">학생 유형</th><th style="width:12%">올해 영향</th><th>설명</th></tr></thead><tbody>
+<tr><td class="k">영어 1등급 + 국·수·탐 우수</td><td class="n up">유리</td><td>지난해에는 영어에서 2~3등급을 받아 정시 지원에 어려움을 겪던 상위권 학생이 많았습니다. 올해는 영어 부담이 줄어 국·수·탐 성적을 더욱 충분히 활용할 수 있습니다.</td></tr>
+<tr><td class="k">영어로 다른 영역을 만회하던 학생</td><td class="n dn">불리</td><td>영어 1등급이 흔해져 영어 한 영역으로 만회할 수 있는 폭이 줄었습니다. 영어 1등급이 불리해진 것이 아니라 영어를 최대 강점으로 쓰는 전략의 효과가 줄어든 것입니다.</td></tr>
+<tr><td class="k">영어 2등급 + 국·수·탐 우수</td><td class="n">갈림</td><td>대학의 영어 반영 방식에 따라 유불리가 크게 달라집니다. 1·2등급 점수 차가 작은 대학이면 국·수·탐 우수성이 그대로 드러나지만, 큰 대학이면 영어에서 생긴 손실을 만회해야 합니다.</td></tr>
+<tr><td class="k">영어 3등급 이하</td><td class="n dn">불리 가능</td><td>같은 등급을 받아도 자신보다 영어 등급이 높은 경쟁자가 많아졌습니다. 등급 간 감점이 큰 대학일수록 국·수·탐에서 얼마나 만회할 수 있는지 더 세밀하게 따져야 합니다.</td></tr></tbody></table>
+
+<h4>5) 탐구: 과목 간 최고 표준점수 격차 확대</h4>
+<table><thead><tr><th>구분</th><th>2025학년도</th><th>2026학년도</th><th>2027학년도</th></tr></thead><tbody>
+<tr><td class="k">사회탐구 과목 간 최고 표점 격차</td><td class="n">11점</td><td class="n">6점</td><td class="n up">12점</td></tr>
+<tr><td class="k">과학탐구 과목 간 최고 표점 격차</td><td class="n">8점</td><td class="n">6점</td><td class="n up">8점</td></tr></tbody></table>
+<table style="margin-top:10px"><thead><tr><th>탐구 과목 조합</th><th>2026 국수탐 최고점 합</th><th>2027 국수탐 최고점 합</th><th>증감</th></tr></thead><tbody>
+<tr><td class="k">생활과 윤리 + 사회·문화</td><td class="n">427</td><td class="n">410</td><td class="n dn">−17</td></tr>
+<tr><td class="k">생명과학Ⅰ + 지구과학Ⅰ</td><td class="n">428</td><td class="n">417</td><td class="n dn">−11</td></tr>
+<tr><td class="k">정치와 법 + 세계사</td><td class="n">425</td><td class="n">427</td><td class="n up">+2</td></tr></tbody></table>
+<p class="t">각 과목의 최고 표준점수를 합산한 가상의 조합입니다. 지난해에는 생활과 윤리·사회문화 조합과 생명과학Ⅰ·지구과학Ⅰ 조합의 차이가 1점이었지만, 올해는 7점까지 벌어졌고 정치와 법·세계사 조합은 오히려 올랐습니다. 특히 <b>생활과 윤리에서는 특정 표준점수에 수만 명이 몰리는 동점자 과밀 현상</b>이 두드러졌습니다. 다만 상위권 대학은 탐구를 대학별 변환표준점수로 다시 환산하기 때문에 이 격차가 모든 대학의 환산점수에 그대로 적용되지는 않습니다.</p>
+<div class="pin"><b>정리</b> 탐구의 등급이나 표준점수만으로 자신의 경쟁력을 판단하기보다 백분위와 대학별 탐구 반영 방식을 함께 고려해야 합니다.</div>
+
+<h4>6) 만점 표준점수 하락과 예상 합격선의 착시</h4>
+<table><thead><tr><th>구분</th><th>2026학년도 비교 기준</th><th>2027학년도 예상</th><th>증감</th></tr></thead><tbody>
+<tr><td class="k">서연고 인문계열 최저선</td><td class="n">391</td><td class="n">385</td><td class="n dn">−6</td></tr>
+<tr><td class="k">서연고 자연계열 최저선</td><td class="n">394</td><td class="n">387</td><td class="n dn">−7</td></tr>
+<tr><td class="k">서울·경인권 의예과 최저선</td><td class="n">414</td><td class="n">405</td><td class="n dn">−9</td></tr></tbody></table>
+<div class="note"><b>착시 주의</b> 이 자료만 보면 올해 주요 대학에 진학하기 위한 점수가 낮아진 것처럼 보입니다. 하지만 국어와 일부 탐구 과목의 최고 표준점수가 내려간 영향이 큽니다. 수험생 간 경쟁이 완화된 결과일 수도 있지만 단순히 표준점수 산출 구조가 달라진 결과일 수도 있습니다. 연도 간 비교에서 원점수는 시험 난도, 표준점수는 난도와 응시집단의 분포, 백분위는 응시집단 자체의 변화까지 함께 보아야 합니다.</div>
+</div>
+<div class="page" id="P4">
+<h4>7) 점수 밀집과 동점자 처리 기준</h4>
+<p class="t">정시는 한정된 모집인원을 두고 대학별 환산점수로 지원자를 줄 세워 선발하는 구조입니다. 따라서 자신의 점수가 얼마나 높은지도 중요하지만, 자신과 비슷한 점수의 경쟁자가 얼마나 많은지도 중요합니다.</p>
+<table><thead><tr><th>구분</th><th>A 모집단위</th><th>B 모집단위</th></tr></thead><tbody>
+<tr><td class="k">내 환산점수</td><td class="n">700점</td><td class="n">700점</td></tr>
+<tr><td class="k">나보다 1점 높은 인원</td><td class="n">5명</td><td class="n">30명</td></tr>
+<tr><td class="k">나와 동점인 인원</td><td class="n">2명</td><td class="n">15명</td></tr></tbody></table>
+<p class="t">내 점수가 같아도 점수대별 지원자의 밀집 정도가 다르면 1점 차이가 만드는 석차 변화가 크게 달라집니다. 올해는 국어 상위권 구간이 좁아지고, 영어 1등급이 늘고, 생활과 윤리에서 동점자가 몰렸기 때문에 이런 현상이 더 두드러질 수 있습니다. <b>옆 사람과 점수가 아예 같은데 나는 떨어지고 그 사람은 붙는 일이 생길 수 있으므로, 지원하려는 대학의 동점자 처리 기준(보통 어떤 영역 점수가 더 높은지)을 반드시 확인해야 합니다.</b></p>
+
+<div class="part" style="margin-top:22px"><i>PART 2</i>수험생 및 경쟁구조의 변화</div>
+<h4>1) 전체는 줄었지만 졸업생은 늘었습니다</h4>
+<table><thead><tr><th>구분</th><th>2026학년도</th><th>2027학년도</th><th>증감</th></tr></thead><tbody>
+<tr><td class="k">재학생</td><td class="n">333,102</td><td class="n">314,602</td><td class="n dn">−18,500</td></tr>
+<tr><td class="k">졸업생·검정고시 등</td><td class="n">160,794</td><td class="n">173,532</td><td class="n up">+12,738</td></tr>
+<tr><td class="k">전체</td><td class="n">493,896</td><td class="n">488,134</td><td class="n">−5,762</td></tr></tbody></table>
+<p class="t">전체 응시 인원은 5,762명 줄었지만, 졸업생 비율은 지난해 32.56%에서 올해 35.55%로 올랐습니다. 졸업생을 주목해야 하는 이유는 졸업생 집단의 수능 성적이 재학생보다 높게 형성되는 경향이 있기 때문입니다. 지난해 평가원 분석에서 졸업생의 평균 표준점수는 재학생보다 국어 13.3점, 수학 12.1점 높았습니다. 따라서 올해 전체 수험생이 줄었더라도 상위권 정시 경쟁이 그만큼 완화되지는 않을 수 있습니다. 특히 의약학계열이나 주요 상위권 대학을 목표로 하는 졸업생이 늘었다면 해당 대학군은 경쟁이 오히려 심해질 수 있고, 중위권 이하에서는 전체 감소에 따른 완화 효과가 상대적으로 나타날 수 있습니다.</p>
+
+<h4>2) 사탐런·확통런, 문·이과 구분의 붕괴</h4>
+<table><thead><tr><th>탐구 과목</th><th>2026</th><th>2027</th><th>증감률</th></tr></thead><tbody>
+<tr><td class="k">생활과 윤리</td><td class="n">196,382</td><td class="n">228,617</td><td class="n up">+16.4%</td></tr>
+<tr><td class="k">사회·문화</td><td class="n">239,403</td><td class="n">271,115</td><td class="n up">+13.2%</td></tr>
+<tr><td class="k">물리학Ⅰ</td><td class="n">42,232</td><td class="n">30,265</td><td class="n dn">−28.3%</td></tr>
+<tr><td class="k">화학Ⅰ</td><td class="n">23,321</td><td class="n">18,035</td><td class="n dn">−22.7%</td></tr>
+<tr><td class="k">생명과학Ⅰ</td><td class="n">102,836</td><td class="n">67,068</td><td class="n dn">−34.8%</td></tr>
+<tr><td class="k">지구과학Ⅰ</td><td class="n">106,729</td><td class="n">75,550</td><td class="n dn">−29.2%</td></tr></tbody></table>
+<p class="t">주요 대학이 자연계열의 과학탐구 필수 응시 조건을 완화하면서 사회탐구 응시자는 계속 늘고 과학탐구 응시자는 빠르게 줄었습니다. 과학탐구만 응시한 학생의 비율은 2025학년도 약 39%에서 올해 약 14%로 감소했습니다. 수학에서는 확률과 통계 응시 비율이 56.08%에서 64.15%로 올랐고 미적분 응시자는 약 3만 9천 명 줄었습니다(확통런). 올해 미적분 응시자 154,870명 중 63.3%가 사회탐구를 한 과목 이상 응시했습니다. <b>이제는 미적분 응시자를 모두 자연계열로, 사회탐구 응시자를 모두 인문계열로 볼 수 없습니다.</b></p>
+</div>
+<div class="page" id="P5">
+<div class="sub">사탐런, 올해 정시 경쟁구조에 미치는 영향</div>
+<p class="t">올해 사회탐구 1등급 인원은 49,375명으로 과학탐구(10,845명)의 약 4.6배이지만, 이 중 절반 가량이 생활과 윤리의 대규모 동점자에서 나온 것입니다. 사회탐구 1등급이 많아졌다는 사실이 곧바로 사탐 응시자의 정시 경쟁력이 높아졌다는 뜻은 아닙니다. 올해는 사탐런이 성공했는지보다 이 학생들이 어느 계열에 지원하는지가 더 중요합니다.</p>
+<table><thead><tr><th style="width:26%">지원 구분</th><th>올해 달라진 점</th></tr></thead><tbody>
+<tr><td class="k">과학탐구 필수 모집단위</td><td>지원자격을 갖춘 집단 자체는 줄었을 수 있지만, 의약학계열을 노리는 최상위권이 과학탐구를 유지했다면 실제 완화 효과는 제한적입니다.</td></tr>
+<tr><td class="k">사탐 허용 자연계열</td><td>기존 과탐 응시자에 더해 사탐런을 선택한 자연계 성향 학생도 경쟁에 참여합니다. 탐구 가산점에 따른 유불리가 중요한 변수입니다.</td></tr>
+<tr><td class="k">인문계열</td><td>국어 상위권의 점수 격차가 줄어, 수학·사탐에 강한 자연계 성향 수험생이 교차지원하면 경쟁력을 가질 가능성이 있습니다.</td></tr></tbody></table>
+
+<h4>3) 수시이월과 실질 경쟁률</h4>
+<p class="t">올해는 영어 난도 하락과 생활과 윤리의 높은 1등급 비율로 수능최저학력기준을 충족하는 수험생이 늘어, 수시에서 더 많은 인원이 충원되고 <b>정시로 이월되는 모집인원이 줄어들 가능성</b>이 있습니다. 여기에 의대 수시 선발 확대로 일부 최상위권이 정시에서 빠져나갈 수도 있습니다. 그렇다면 수시이월이 줄면 정시는 무조건 어려워질까요? 그렇지 않습니다. 정시 모집인원이 줄더라도 정시에 참여하는 지원자도 함께 줄 수 있기 때문입니다.</p>
+<table><thead><tr><th>구분</th><th>기존</th><th>사례 A</th><th>사례 B</th></tr></thead><tbody>
+<tr><td class="k">모집인원</td><td class="n">100명</td><td class="n">90명</td><td class="n">90명</td></tr>
+<tr><td class="k">지원인원</td><td class="n">600명</td><td class="n">600명</td><td class="n">480명</td></tr>
+<tr><td class="k">경쟁률</td><td class="n">6.00 : 1</td><td class="n up">6.67 : 1</td><td class="n dn">5.33 : 1</td></tr></tbody></table>
+<table style="margin-top:10px"><thead><tr><th>경쟁 심화 가능 요인</th><th>경쟁 완화 가능 요인</th></tr></thead><tbody>
+<tr><td>졸업생 응시집단 확대</td><td>전체 수능 응시인원 감소</td></tr>
+<tr><td>수시이월 인원 감소 가능성</td><td>수시 합격에 따른 경쟁자 이탈</td></tr>
+<tr><td>사탐 고득점자의 특정 계열 지원 집중</td><td>의대 수시 증원에 따른 상위권 이탈</td></tr>
+<tr><td>수능 개편에 따른 안정지원 수요</td><td>과탐 필수 모집단위의 지원 가능 집단 축소</td></tr></tbody></table>
+<div class="pin"><b>정리</b> 이 요인들은 모든 대학군과 모집단위에 똑같이 작용하지 않습니다. 전체 수험생이 줄었더라도 특정 성적대에서는 경쟁이 심해질 수 있고, 과탐 응시자가 줄었더라도 일부 자연계열 모집단위에서는 경쟁이 유지되거나 심화될 수 있습니다.</div>
+
+<div class="part" style="margin-top:22px"><i>PART 3</i>대학 선발구조 및 선호도의 변화</div>
+<h4>1) 의대 정원 확대와 지역의사제</h4>
+<p class="t">정부가 발표한 2027학년도 의대 입학정원은 의학전문대학원을 포함해 3,548명으로, 2024학년도(3,058명)보다 490명 많습니다. 그러나 전체 정원과 실제 정시 모집인원은 반드시 구분해야 합니다. 진학사가 39개 의대 요강을 분석한 결과, 정원 내 모집인원은 지난해보다 492명 늘었지만 <b>수시가 499명 늘고 정시는 오히려 7명 줄었습니다.</b> 의대 전체 모집에서 정시가 차지하는 비중은 32.9%에서 28.1%로 감소했습니다. 즉 올해 의대 증원은 대부분 수시에 집중되어 있습니다.</p>
+</div>
+<div class="page" id="P6">
+<table><thead><tr><th>구분</th><th>일반전형</th><th>지역인재</th><th>지역의사</th></tr></thead><tbody>
+<tr><td class="k">정시 모집인원</td><td class="n">726명(−21)</td><td class="n">228명(−16)</td><td class="n">30명(신설)</td></tr>
+<tr><td class="k">지원자격</td><td>일반적인 대입 지원자격</td><td>지역별 학력·거주 요건</td><td>지정 지역 중·고교 이수 및 거주</td></tr>
+<tr><td class="k">지역 의무복무</td><td class="n">없음</td><td class="n">없음</td><td class="n">10년</td></tr></tbody></table>
+<p class="t">지역의사선발전형은 전국 39개 의대에서 총 488명을 뽑지만 정시는 30명에 불과하고 458명은 수시입니다. 신설 전형 30명을 제외하면 기존 의대 정시 모집인원은 지난해보다 37명 줄어든 셈입니다. 그래서 지역인재·지역의사 전형에 지원할 자격이 없는 일반 정시 수험생에게는 의대 정원이 확대되었다는 사실만으로 지원 기회가 늘어났다고 보기 어렵습니다.</p>
+<p class="t"><b>다른 상위권 대학에 미치는 영향</b> 최상위권 수험생은 의대뿐 아니라 치대·한의대·약대·수의대, 주요 대학 자연계열과 첨단학과를 함께 고려합니다. 올해는 의대 수시 모집이 499명 늘었으므로, 지난해라면 정시에서 다른 의약학·상위권 자연계열에 지원했을 학생 일부가 수시에서 의대에 합격해 정시 경쟁집단에서 빠질 수 있습니다.</p>
+
+<h4>2) 지방 국립대 등록금 전액 지원</h4>
+<p class="t">2027학년도부터 비수도권 국립대학 30개교(9개 거점국립대 포함)에 진학하는 신입생에게 전액장학금이 도입됩니다. 의대·치대·한의대·약대·수의대는 제외됩니다. 지난 4월 대학정보공시 기준 연간 평균 등록금은 사립대 약 823만 원, 국공립대 약 425만 원이었고, 4년 합계로는 약 3,293만 원과 1,700만 원의 차이였습니다.</p>
+<table><thead><tr><th>구분</th><th>2026학년도</th><th>2027학년도</th><th>증감</th></tr></thead><tbody>
+<tr><td class="k">거점국립대 9개교 모의지원 비중(진학사)</td><td class="n">8.90%</td><td class="n">11.52%</td><td class="n up">+2.62%p (약 29.4%↑)</td></tr>
+<tr><td class="k">거점국립대 9개교 최초 정시 모집인원(예체능 제외)</td><td class="n">8,160명</td><td class="n">8,100명</td><td class="n dn">−60명</td></tr></tbody></table>
+<p class="t">모집인원은 줄었는데 모의지원 비중이 크게 늘었다는 것은 관심이 실제로 높아지고 있다는 뜻입니다. 수도권 진학을 희망하지만 등록금·주거비 부담이 큰 학생, 수도권 대학의 비선호 학과와 거점국립대의 선호 학과 사이에서 고민하는 학생, 통학이 가능한 학생이 영향을 받습니다. 이들이 지방 거점국립대로 방향을 바꾸면 일부 인기 모집단위는 경쟁이 심해지고, 유사한 성적대가 지원하던 일부 수도권 대학은 지원자 유입이 줄 수 있습니다. 공학계열이나 취업 선호도가 높은 학과에서 특히 그렇습니다.</p>
+
+<h4>3) 첨단학과·계약학과·무전공 모집</h4>
+<table><thead><tr><th style="width:22%">구분</th><th style="width:34%">올해 수치·특징</th><th>예상 지원 수요</th></tr></thead><tbody>
+<tr><td class="k">첨단분야 학과</td><td>입학정원 434명 순증(수도권 175, 비수도권 259)</td><td>특정 기술 분야(AI·반도체 등)에 관심 있는 학생</td></tr>
+<tr><td class="k">채용조건형 계약학과</td><td>기업 채용 연계 및 장학 혜택</td><td>취업과 진로를 중시하는 학생. 대학 전체 입결이 아닌 학과 입결로 판단</td></tr>
+<tr><td class="k">무전공 모집</td><td>정시 유형1 1,966명(+14)</td><td>입학 후 전공 선택, 대학 선호도가 높거나 진로 탐색을 희망하는 학생</td></tr></tbody></table>
+<p class="t">전통적인 인기 공학계열로 몰리던 지원이 AI·반도체 등 산업 연계 학과로 분산될 수 있으므로, 유사 분야 모집단위 간 지원자 분포가 달라질 수 있습니다. 전년도 입결이 형성될 당시와 올해 수험생의 대학 선택 기준이 달라졌다면, 성적이 같아도 실제 합격 가능성은 달라질 수 있습니다.</p>
+</div>
+<div class="page" id="P7">
+<div class="part"><i>PART 4</i>세기말 입시와 2027학년도 정시 전망</div>
+<p class="t">올해는 2028학년도부터 대입제도가 크게 바뀌기 전 현행 수능 체제로 도전하는 마지막 해여서 이른바 '세기말 입시'라고 불립니다. 원하는 결과를 얻지 못했을 때 새로운 수능 체제에서 다시 도전해야 한다는 부담이 지원 심리에 변수로 추가되었습니다.</p>
+<table><thead><tr><th style="width:18%">구분</th><th>2027학년도까지</th><th>2028학년도부터</th></tr></thead><tbody>
+<tr><td class="k">국어</td><td>공통 + 화작 또는 언매</td><td>선택과목 폐지, 공통 응시</td></tr>
+<tr><td class="k">수학</td><td>수Ⅰ·수Ⅱ + 확통/미적/기하 택1</td><td>대수·미적분Ⅰ·확률과 통계 공통 응시</td></tr>
+<tr><td class="k">탐구</td><td>사탐 9과목, 과탐 8과목 중 최대 2과목</td><td>통합사회·통합과학 모두 응시(문항 20→25, 시간 30→40분)</td></tr>
+<tr><td class="k">고교 내신</td><td>9등급제</td><td>5등급제 (수능 등급은 9등급제 유지)</td></tr></tbody></table>
+<h4>지원 심리는 어떻게 달라졌나</h4>
+<p class="t">진학사가 올해 수시 지원자 3,706명을 조사한 결과 82.7%가 2028학년도 개편이 자신의 지원전략에 영향을 미쳤다고 답했습니다. 그중 58.1%는 합격 가능성이 높은 대학과 전형을 더 중요하게 고려했고, 38.6%는 정시보다 수시 합격을 우선했습니다. 그러나 안정지원이 늘어난다고 상향지원을 포기하는 것은 아닙니다. 수시 원서를 6장 모두 쓴 수험생의 평균 상향지원 횟수는 지난해와 거의 같았고, 적정지원은 줄고 안정지원이 늘었습니다. 즉 상향은 유지하면서 최소 한 곳의 합격을 확보하려는 형태의 전략이 나타납니다.</p>
+<div class="two" style="margin-top:8px">
+<div class="note" style="margin:0"><b>이과 성향</b> 과학·수학 학습 경험을 새 수능(통합과학, 미적분Ⅱ·기하 제외)에 활용할 수 있어 재도전 부담이 상대적으로 덜합니다.</div>
+<div class="note" style="margin:0"><b>문과 성향</b> 통합과학이라는 새로운 영역을 준비해야 하고, 고1 이후 과학 학습 경험이 적으면 재도전 부담이 더 크게 느껴질 수 있습니다.</div></div>
+<div class="pin"><b>안정지원의 역설</b> 전년도 합격선이 낮아 안정지원 후보로 쉽게 인식되는 모집단위, 모집인원이 많고 예측이 쉬워 보이는 모집단위, 무전공 모집이나 인기 학과에는 안정지원 수요가 몰릴 수 있습니다. 그러면 지난해 안정권이던 곳이 올해는 안정권이 아닐 수 있습니다.</div>
+
+<h4>올해 정시, 예측이 어려운 부분</h4>
+<p class="t">변수는 크게 세 가지입니다. ① 수능 성적 구조(국어·영어 난도 하락, 탐구 과목 간 격차 확대) ② 경쟁집단(졸업생 확대, 사탐런·확통런 심화) ③ 대학 선택·지원 심리(의대 정원 확대, 지방 국립대 등록금 지원, 2028 대입개편).</p>
+
+<p class="t">예를 들어 인문계열 중상위권에서는 국어 고득점의 점수 우위 감소, 수학·사탐에 강한 자연계 성향 수험생의 교차지원, 대입개편에 따른 안정지원 수요가 동시에 나타날 수 있습니다. 이런 변화가 같은 모집단위에 집중되면 경쟁이 지난해보다 치열해질 수 있습니다. 반면 자연계열 상위권에서는 과학탐구 응시집단 축소와 의대 수시 증원에 따른 상위권 이탈이 경쟁을 완화할 수 있습니다.</p>
+
+<h4>올해 정시 지원 전 체크리스트</h4>
+<ul class="ck">
+<li>표준점수 합이 낮아졌다는 이유만으로 지원 가능 대학 수준이 올라갔다고 판단하지 않았는가</li>
+<li>전체 응시인원이나 과탐 응시인원이 줄었다는 이유만으로 내 실제 경쟁자가 줄었다고 판단하지 않았는가</li>
+<li>대학별 탐구 반영 방식(백분위·변환표준점수)과 영어 등급 간 감점 폭을 확인했는가</li>
+<li>동점자가 많은 해이므로 지원 대학의 동점자 처리 기준이 내게 유리한지 확인했는가</li>
+<li>의대 등 전체 증원 인원과 내가 지원할 수 있는 정시 전형의 모집인원을 구분했는가</li>
+<li>전년도 안정지원 학과를 올해도 안정으로 단정하지 않았는가</li>
+<li>마지막 선택형 수능이라는 불안감 때문에 내 성적을 지나치게 낮게 평가하거나 모든 상향지원 기회를 포기하지 않았는가</li></ul>
+<div class="note"><b>마무리</b> 올해의 입시가 지난해보다 쉬운지 어려운지를 결론짓는 것이 목적이 아닙니다. 이 변화 중 어떤 요소가 자신의 입시에 직접 영향을 미치는지 파악하는 것이 중요합니다. 재도전 부담을 고려하더라도 그것이 자신의 객관적인 성적 경쟁력 분석을 대신해서는 안 됩니다. 목표와 감수할 수 있는 위험의 범위를 먼저 정한 뒤 상향·적정·안정 지원 조합을 구성하세요.</div>
+<p style="font-size:11.5px;color:#555;margin:12px 0 0">※ 지원 후보 대학별 모집요강 변경사항(정원·경쟁률·충원·요강 변경)은 8장 상세 리포트의 「작년 대비 변동사항」에서 확인할 수 있습니다.</p>
+<div class="src">출처: 한국교육과정평가원(2026.12.10 채점 결과), 교육부, 진학사 분석(2026.9~12), MEDSKY 「2027학년도 정시 변동 사항」</div>
+</div>
+</body></html>
