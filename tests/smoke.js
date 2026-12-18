@@ -128,6 +128,14 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   await p.click('[data-tab=data]');await p.waitForSelector('#xdz');
   ok(await p.locator('#xf').count()===1&&await p.locator('#xgo').isDisabled(),'파일 선택 영역과 분석 버튼(처음엔 비활성)');
 
+  console.log('16. 보고서 5개년 입결 추이 (v93)');
+  const v93=await p.evaluate(()=>{const f=(a,b)=>U.findIndex(u=>u[0]===a&&u[1]===b);
+    const dk=chartSec(f('덕성여자대학교','약학과'),true),hi=chartSec(f('홍익대학교','도시공학과'),true),hu=chartSec(f('한국외국어대학교','ELLT학과'),true);
+    const cd=chartSec(f('덕성여자대학교','약학과'),false);let cnt=0,sf=0;U.forEach((u,i)=>{const h=chartSec(i,true);if(/undefined|NaN/.test(h))cnt++;if(h.includes('추정 점수'))sf++});
+    return {dkPos:dk.includes('합격선 대비 내 위치')&&!dk.includes('환산 점수</small>'),dkNoNum:!/학생 \d+(\.\d)?점/.test(dk),hiOff:hi.includes('학교 공개 환산 점수'),huPos:hu.includes('합격선 대비 내 위치'),cd:cd.includes('class="chm"'),bad:cnt,sf}});
+  ok(v93.dkPos&&v93.dkNoNum,'공개 점수 없는 학교는 환산 점수 없이 내 위치 그래프');ok(v93.hiOff,'공개 점수 있는 학교는 학교 공개 환산 점수 그래프');
+  ok(v93.huPos,'척도가 다른 한국외대는 내 위치 그래프로 대체');ok(v93.cd,'컨설턴트 화면은 누백/환산 점수 토글 유지');ok(v93.bad===0&&v93.sf===0,'모든 모집단위에서 오류·추정 점수 문구 없음');
+
   console.log('\n오류:',errs.length?errs:'없음');
   await b.close();
   if(fail||errs.length){console.log(`\n실패 ${fail}건`);process.exit(1)}
