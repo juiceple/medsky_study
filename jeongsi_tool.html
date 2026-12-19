@@ -527,6 +527,16 @@ table.dt{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}
 .rp-x{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:13px;line-height:1;cursor:pointer}
 .rp-cap{width:100%;box-sizing:border-box;margin-top:6px;font-size:12px;border:1px solid #e3cf8a;border-radius:4px;padding:5px 8px;background:#fff;color:#111}
 .rp-capt{display:none;font-size:11.5px;color:#555;margin-top:4px;text-align:center}
+.rp-ai{display:inline-flex;gap:4px;margin-left:10px;vertical-align:middle;font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;font-weight:400}
+.rp-ai .btn{font-size:11.5px;padding:2px 8px;background:#fff;color:#7a5b00;border:1px solid #cfae45}.rp-ai .btn:disabled{opacity:.5;cursor:wait}
+.rp-cm.pastesel{box-shadow:0 0 0 2px rgba(224,180,58,.55)}.rp-cm.dragov{outline:2px dashed #e0b43a;outline-offset:2px}
+.ai-ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9000;display:flex;align-items:center;justify-content:center;padding:16px}
+.ai-md{background:#fff;color:#111;border-radius:10px;max-width:980px;width:100%;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.ai-md h3{margin:0;padding:14px 18px;font-size:15px;border-bottom:1px solid #eee}.ai-bd{padding:14px 18px;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ai-bd>div>b{display:block;font-size:12px;color:#666;margin-bottom:4px}.ai-bd textarea,.ai-bd .ai-old{width:100%;box-sizing:border-box;min-height:220px;border:1px solid #ddd;border-radius:6px;padding:9px 11px;font:inherit;font-size:13px;line-height:1.7;background:#fafafa;white-space:pre-wrap}
+.ai-bd textarea{background:#fff;border-color:#cfae45}.ai-wn{grid-column:1/-1;background:#fff4e5;border:1px solid #f0c27a;border-radius:6px;padding:8px 11px;font-size:12px;color:#8a4b00}
+.ai-ft{padding:12px 18px;border-top:1px solid #eee;display:flex;gap:8px;justify-content:flex-end;align-items:center}.ai-ft small{margin-right:auto;color:#888;font-size:11.5px}
+@media(max-width:700px){.ai-bd{grid-template-columns:1fr}}
 .rp-add{display:inline-flex;align-items:center;cursor:pointer;background:#fff;color:#7a5b00;border:1px dashed #cfae45}
 
 .rp-tiers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rp-tier{border:1px solid #e2e2e2;border-radius:6px;padding:10px 12px;break-inside:avoid}
@@ -2465,11 +2475,104 @@ async function imgAdd(key,files){
   if(added){autosave();const sc=$('rpScroll');const y=sc?sc.scrollTop:0;rReport();const s2=$('rpScroll');if(s2)s2.scrollTop=y}
 }
 function imgHydrate(root){root.querySelectorAll('img[data-iid]').forEach(async el=>{const m=Object.values(rpR().img).flat().find(x=>x.id===el.dataset.iid);if(!m)return;const d=await imgLoad(m);if(d)el.src=d;else{el.alt='사진을 불러오지 못했어요 (다른 기기에서 저장된 사진일 수 있어요)';el.style.minHeight='40px'}})}
-const rpImgs=key=>{const l=imgList(key);return `<div class="rp-imgs n${Math.min(l.length,2)}">${l.map((m,j)=>`<figure class="rp-ph"><img data-iid="${esc(m.id)}" alt="첨부 사진 ${j+1}"><button type="button" class="rp-x no-print" data-rpx="${esc(key)}" data-rpj="${j}" title="사진 삭제" aria-label="사진 삭제">✕</button><input class="rp-cap no-print" data-rpcap="${esc(key)}" data-rpj="${j}" value="${esc(m.cap||'')}" placeholder="사진 설명 (선택)"><figcaption class="rp-capt">${esc(m.cap||'')}</figcaption></figure>`).join('')}<label class="btn sm rp-add no-print">＋ 사진 추가<input type="file" accept="image/*" multiple hidden data-rpf="${esc(key)}"></label></div>`};
+const rpImgs=key=>{const l=imgList(key);return `<div class="rp-imgs n${Math.min(l.length,2)}">${l.map((m,j)=>`<figure class="rp-ph"><img data-iid="${esc(m.id)}" alt="첨부 사진 ${j+1}"><button type="button" class="rp-x no-print" data-rpx="${esc(key)}" data-rpj="${j}" title="사진 삭제" aria-label="사진 삭제">✕</button><input class="rp-cap no-print" data-rpcap="${esc(key)}" data-rpj="${j}" value="${esc(m.cap||'')}" placeholder="사진 설명 (선택)"><figcaption class="rp-capt">${esc(m.cap||'')}</figcaption></figure>`).join('')}<label class="btn sm rp-add no-print">＋ 사진 추가<input type="file" accept="image/*" multiple hidden data-rpf="${esc(key)}"></label><button type="button" class="btn sm rp-add no-print" data-rpps="${esc(key)}" title="복사한 사진을 바로 붙여넣어요 (Ctrl+V)">📋 붙여넣기</button></div>`};
 const rpPara=t=>t&&String(t).trim()?esc(t).replace(/\n/g,'<br>'):'';
 const rpTw=(attr,val)=>`<div class="rp-twin" ${attr}>${rpPara(val)}</div>`;
 const rpTa=(attr,val,ph,rows)=>`<textarea ${attr} rows="${rows||4}" placeholder="${esc(ph)}">${esc(val||'')}</textarea>`;
-const rpCm=(key,title,ph,rows)=>{const v=rpR().c[key];return `<div class="rp-cm${imgList(key).length?' has-img':''}"><div class="rp-cmh">✎ ${title}</div>${rpTa(`data-rpc="${key}"`,v,ph,rows)}${rpTw(`data-rpt="${key}"`,v)}${rpImgs(key)}</div>`};
+const rpCm=(key,title,ph,rows)=>{const v=rpR().c[key];return `<div class="rp-cm${imgList(key).length?' has-img':''}"><div class="rp-cmh">✎ ${title}${aiBar('c',key,title)}</div>${rpTa(`data-rpc="${key}"`,v,ph,rows)}${rpTw(`data-rpt="${key}"`,v)}${rpImgs(key)}</div>`};
+
+/* ===== 보고서 코멘트: 사진 붙여넣기 · AI 다듬기 (v95) ===== */
+const rpImgFiles=dt=>{if(!dt)return [];let fs=[...(dt.files||[])].filter(f=>/^image\//.test(f.type));if(!fs.length)fs=[...(dt.items||[])].filter(it=>it.kind==='file'&&/^image\//.test(it.type)).map(it=>it.getAsFile()).filter(Boolean);return fs};
+const rpBoxKey=box=>{const t=box&&box.querySelector('[data-rpc],[data-rpn]');return t?(t.dataset.rpc||('n:'+t.dataset.rpn)):null};
+let RP_LASTCM=null;
+document.addEventListener('focusin',e=>{const b=e.target.closest&&e.target.closest('.rp-cm');if(b)rpSelBox(b)});
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.rp-cm');if(b)rpSelBox(b)});
+function rpSelBox(b){if(RP_LASTCM&&RP_LASTCM!==b)RP_LASTCM.classList.remove('pastesel');RP_LASTCM=b;if(rpBoxKey(b))b.classList.add('pastesel')}
+document.addEventListener('paste',e=>{
+  const fs=rpImgFiles(e.clipboardData);if(!fs.length)return;
+  const txt=(e.clipboardData.getData&&e.clipboardData.getData('text/plain'))||'';if(txt.trim())return; /* 글 붙여넣기는 건드리지 않는다 */
+  let box=e.target.closest&&e.target.closest('.rp-cm');
+  if(!box){const ae=document.activeElement;if(ae&&ae!==document.body&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;box=RP_LASTCM}
+  if(!box||!document.contains(box)||!box.offsetParent)return;
+  const key=rpBoxKey(box);if(!key){toast('이 칸에는 사진을 넣을 수 없어요');return}
+  e.preventDefault();imgAdd(key,fs);
+});
+document.addEventListener('dragover',e=>{const b=e.target.closest&&e.target.closest('.rp-cm');if(!b||!rpBoxKey(b))return;if([...(e.dataTransfer?.types||[])].includes('Files')){e.preventDefault();b.classList.add('dragov')}});
+document.addEventListener('dragleave',e=>{const b=e.target.closest&&e.target.closest('.rp-cm');if(b)b.classList.remove('dragov')});
+document.addEventListener('drop',e=>{const b=e.target.closest&&e.target.closest('.rp-cm');if(!b)return;b.classList.remove('dragov');const key=rpBoxKey(b),fs=rpImgFiles(e.dataTransfer);if(!key||!fs.length)return;e.preventDefault();imgAdd(key,fs)});
+document.addEventListener('click',async e=>{
+  const pb=e.target.closest&&e.target.closest('[data-rpps]');
+  if(pb){
+    try{
+      const items=await navigator.clipboard.read();const out=[];
+      for(const it of items){const ty=it.types.find(t=>/^image\//.test(t));if(ty){const bl=await it.getType(ty);out.push(new File([bl],'paste.'+ty.split('/')[1],{type:ty}))}}
+      if(!out.length){toast('클립보드에 사진이 없어요. 사진을 복사한 뒤 눌러주세요');return}
+      imgAdd(pb.dataset.rpps,out);
+    }catch(err){toast('권한이 없어 읽지 못했어요. 칸을 한 번 클릭하고 Ctrl+V (맥은 ⌘+V)로 붙여넣어 주세요')}
+    return;
+  }
+  const ab=e.target.closest&&e.target.closest('[data-rpai]');if(ab)aiRun(ab);
+});
+
+const AI_ON=()=>!!window.MEDSKY_ONBOARDING_ID;
+const aiBar=(kind,key,title)=>AI_ON()?`<span class="rp-ai no-print">${[['polish','✨ 다듬기','내가 쓴 글의 문장만 매끄럽게 다듬어요'],['expand','＋ 살 붙이기','내 글에 도구 안의 성적·판정·입결 근거를 덧붙여요'],['draft','📝 초안','빈 칸이거나 새로 쓰고 싶을 때 데이터로 초안을 만들어요']].map(([m,l,t])=>`<button type="button" class="btn sm" data-rpai="${m}" data-aik="${kind}" data-aikey="${esc(key)}" data-ait="${esc(title)}" title="${t}">${l}</button>`).join('')}</span>`:'';
+const aiAnon=t=>{let x=String(t==null?'':t);const nm=String(S.name||'').replace(/\s*학생$/,'').trim();if(nm.length>=2)x=x.split(nm).join('학생');return x};
+function aiContext(kind,key){
+  const L=[],P=chProfile(),I=n=>subjInfo(n);
+  const sc=(a,sub,s,info,g)=>`${a}${sub?'('+sub+')':''}: ${s!=null&&s!==''?'표준점수 '+s+', ':''}${info&&info.pct!=null?'백분위 '+fmt(info.pct,0)+', ':''}${info&&info.grade?info.grade+'등급':(g?g+'등급':'')}${info&&info.cum!=null?', 누적백분위 상위 '+fmt(info.cum,2)+'%':''}`;
+  L.push(`[학생 기본] ${rpTrack()} / 비교 기준: ${BASIS[basis]} 응시자`);
+  L.push('[수능 성적]');
+  L.push(sc('국어',S.kor.sub,S.kor.s,I('국어('+S.kor.sub+')')),sc('수학',S.math.sub,S.math.s,I('수학('+S.math.sub+')')),sc('영어','',null,I('영어'),S.eng),sc('한국사','',null,I('한국사'),S.hist),sc('탐구1',S.t1.sub,S.t1.s,I(S.t1.sub)));
+  if(S.t2.sub!==S.t1.sub)L.push(sc('탐구2',S.t2.sub,S.t2.s,I(S.t2.sub)));
+  if(P&&P.mid!=null)L.push(`대표 누백: 상위 ${fmt(P.mid,2)}%`+(P.lo!=null?` (범위 ${fmt(P.lo,2)}~${fmt(P.hi,2)}%)`:'')+(P.rank!=null?`, 전국 등수 약 ${P.rank.toLocaleString()}등/${P.total.toLocaleString()}명 (추정)`:''));
+  const fg=finalGrade(),ab=qualAbsent();L.push(`[학생부] 최종 평균 내신: ${fg?fmt(fg.val,2)+'등급':'미입력'}, 무단결석: ${ab!=null?ab+'일':'미입력'}`+((S.qual||{}).memo?` / 특이사항: ${S.qual.memo}`:''));
+  if(S.memoReq&&String(S.memoReq).trim())L.push('[학생 요청사항] '+S.memoReq);
+  if(S.memoCon&&String(S.memoCon).trim())L.push('[상담 메모] '+S.memoCon);
+  const line=i=>{const u=U[i],b=B[basis][i],h=hitOf(i),yr=b[6].map((v,j)=>v!=null?`${26-j}학년도 ${fmt(v,1)}%`:null).filter(Boolean).join(', ');return `${gunOf(u)}군 ${u[0]} ${u[1]} — 판정 ${JL[b[0]]}, 학생 환산 ${fmt(u[15],1)}점 / 적정 ${fmt(u[17],1)} / 소신 ${fmt(u[19],1)}, 학생 누백 ${b[1]!=null?fmt(b[1],2)+'%':'–'}, 과거 합격권 안이었던 해 ${h.d?h.n+'/'+h.d+'년':'자료 없음'}${yr?', 과거 합격권 누백(%) '+yr:''}`};
+  L.push('[최종 지원]');rpFinals().forEach(([g,i])=>L.push(i==null?`${g}군: 미지정`:line(i)));
+  const ids=rpIds();L.push(`[지원희망 목록 ${ids.length}개 중 ${Math.min(ids.length,30)}개]`);ids.slice(0,30).forEach(i=>L.push('- '+line(i)));
+  if(P&&P.tiers)L.push('[추천 구간] '+P.tiers.map(([lab,list])=>`${lab}: ${list.slice(0,6).map(x=>x.n).join(', ')||'없음'}`).join(' / '));
+  if(kind==='n'||kind==='g'){const i=idxOf(key);if(i!=null){L.push('[이 코멘트의 대상 모집단위] '+line(i));const n=S.notes[key]||{};if(n.memo)L.push('[대상 모집단위 메모] '+n.memo);if(kind==='n'&&n.chg)L.push('[대상 모집단위 변동사항] '+n.chg)}}
+  const others=Object.entries(rpR().c).filter(([k,v])=>v&&String(v).trim()&&!(kind==='c'&&k===key));
+  if(others.length)L.push('[보고서의 다른 컨설턴트 소견 — 일관성 참고용]\n'+others.map(([k,v])=>`(${k}) ${v}`).join('\n'));
+  return aiAnon(L.join('\n'));
+}
+let AI_BUSY=false;
+async function aiRun(btn){
+  if(AI_BUSY)return;
+  const box=btn.closest('.rp-cm'),ta=box&&box.querySelector('textarea');if(!ta)return;
+  const mode=btn.dataset.rpai,text=ta.value.trim();
+  if(mode!=='draft'&&!text){toast('먼저 코멘트를 조금 적어주세요. 빈 칸은 📝 초안 버튼을 눌러주세요');return}
+  const req={onboardingId:window.MEDSKY_ONBOARDING_ID,mode,boxKind:btn.dataset.aik,boxKey:btn.dataset.aikey,boxTitle:btn.dataset.ait,text:aiAnon(text),context:aiContext(btn.dataset.aik,btn.dataset.aikey)};
+  const bar=btn.parentElement,bs=[...bar.querySelectorAll('button')],old=btn.textContent;
+  async function call(){
+    AI_BUSY=true;bs.forEach(b=>b.disabled=true);btn.textContent='작성 중…';
+    try{
+      const res=await fetch('/api/consultant/jungsi/comment-ai',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(req)});
+      const d=await res.json().catch(()=>({}));
+      if(!res.ok||!d.ok)throw new Error(d.message||'AI가 응답하지 못했어요. 잠시 뒤 다시 시도해주세요.');
+      return d;
+    }finally{AI_BUSY=false;bs.forEach(b=>b.disabled=false);btn.textContent=old}
+  }
+  let d;try{d=await call()}catch(e){toast(e.message||'AI 요청에 실패했어요');return}
+  aiPreview(ta,text,d,call,mode);
+}
+function aiPreview(ta,oldText,d,call,mode){
+  const ov=document.createElement('div');ov.className='ai-ov no-print';
+  const draw=d=>{
+    ov.innerHTML=`<div class="ai-md" role="dialog" aria-label="AI 코멘트 미리보기"><h3>AI ${mode==='polish'?'다듬기':mode==='expand'?'살 붙이기':'초안'} 미리보기 <small style="font-weight:400;color:#888">— 적용을 눌러야 코멘트가 바뀌어요. 아래 칸은 직접 고칠 수 있어요</small></h3>
+    <div class="ai-bd"><div><b>내가 쓴 글</b><div class="ai-old">${esc(oldText)||'<span style="color:#aaa">(비어 있음)</span>'}</div></div><div><b>AI 제안</b><textarea id="aiNew">${esc(d.text)}</textarea></div>
+    ${d.warnings&&d.warnings.length?`<div class="ai-wn"><b>확인이 필요해요</b><br>${d.warnings.map(esc).join('<br>')}</div>`:''}</div>
+    <div class="ai-ft"><small>${d.remaining!=null?'오늘 남은 횟수 '+d.remaining+'회 · ':''}숫자·판정은 도구 데이터와 대조했어요. 그래도 보내기 전에 한 번 읽어주세요.</small><button type="button" class="btn" data-aic="redo">다시 만들기</button><button type="button" class="btn" data-aic="no">취소</button><button type="button" class="btn pri" data-aic="ok">적용</button></div></div>`;
+  };
+  draw(d);document.body.appendChild(ov);
+  ov.addEventListener('click',async e=>{
+    const a=e.target.dataset&&e.target.dataset.aic;
+    if(e.target===ov||a==='no'){ov.remove();return}
+    if(a==='ok'){const v=ov.querySelector('#aiNew').value;ta.value=v;ta.dispatchEvent(new Event('input',{bubbles:true}));ov.remove();toast('코멘트에 적용했어요');return}
+    if(a==='redo'){const b=e.target;b.disabled=true;b.textContent='작성 중…';try{d=await call();draw(d)}catch(err){toast(err.message||'AI 요청에 실패했어요');b.disabled=false;b.textContent='다시 만들기'}}
+  });
+}
 const rpBox=(label,inner)=>`<div class="rp-box"><div class="rp-lab">${label}</div>${inner}</div>`;
 const rpFig=(l,v,s)=>`<div class="rp-fig"><small>${l}</small><b>${v}</b>${s?`<em>${s}</em>`:''}</div>`;
 const rpFigs=a=>`<div class="rp-figs">${a.join('')}</div>`;
@@ -2562,7 +2665,7 @@ function rpApp(i,g,n,head,cand){
       <div class="mt">${gunLabel(gunOf(u))} · 정원 ${cap(u[4])} · ${esc(u[5])} · ${esc(u[7])} · ${BASIS[basis]} 응시자 기준</div><div class="jd"><span class="jb j${b[0]}">${JL[b[0]]}</span></div></div>
     ${rpFigs([rpFig('학생 점수',fmt(u[15],1)+'점'+posBadge(i)),rpFig('적정 점수',fmt(u[17],1)+'점'),rpFig('소신 점수',fmt(u[19],1)+'점'),rpFig('과거 합격권',h.d?h.n+'/'+h.d+'년':'–','학생이 합격권 안이었던 해')])}
     ${posNoteHtml(i)}
-    <div class="rp-cm key${imgList('n:'+k).length?' has-img':''}"><div class="rp-cmh">✎ 컨설턴트 코멘트</div>${rpTa(`data-rpn="${esc(k)}"`,c,'이 모집단위에 대한 판단과 전략을 적어주세요',3)}${rpTw(`data-rpnt="${esc(k)}"`,c)}${rpImgs('n:'+k)}</div>
+    <div class="rp-cm key${imgList('n:'+k).length?' has-img':''}"><div class="rp-cmh">✎ 컨설턴트 코멘트${aiBar('n',k,'모집단위 코멘트')}</div>${rpTa(`data-rpn="${esc(k)}"`,c,'이 모집단위에 대한 판단과 전략을 적어주세요',3)}${rpTw(`data-rpnt="${esc(k)}"`,c)}${rpImgs('n:'+k)}</div>
     <div class="rp-two"><div>${P.ladder}${P.eng}</div>${P.ratio}</div>
     ${P.chart}
     ${P.chg}
@@ -2629,7 +2732,6 @@ function rReport(){
   w.querySelectorAll('[data-rpf]').forEach(f=>f.onchange=()=>{const fs=[...f.files];f.value='';if(fs.length)imgAdd(f.dataset.rpf,fs)});
   w.querySelectorAll('[data-rpx]').forEach(b=>b.onclick=()=>{const key=b.dataset.rpx,j=+b.dataset.rpj,l=imgList(key),m=l[j];if(!m)return;l.splice(j,1);if(!l.length)delete rpR().img[key];if(LOCAL&&m.id){IMGC.delete(m.id);idbDel('img:'+m.id).catch(()=>{})}autosave();const sc=$('rpScroll'),y=sc?sc.scrollTop:0;rReport();const s2=$('rpScroll');if(s2)s2.scrollTop=y});
   w.querySelectorAll('[data-rpcap]').forEach(i=>i.oninput=()=>{const m=imgList(i.dataset.rpcap)[+i.dataset.rpj];if(!m)return;m.cap=i.value;const ct=i.parentElement.querySelector('.rp-capt');if(ct)ct.textContent=i.value;autosave()});
-  w.querySelectorAll('[data-rpc],[data-rpn]').forEach(t=>t.addEventListener('paste',e=>{const fs=[...(e.clipboardData?.files||[])].filter(f=>/^image\//.test(f.type));if(!fs.length)return;e.preventDefault();imgAdd(t.dataset.rpc||('n:'+t.dataset.rpn),fs)}));
   imgHydrate(w);
   w.querySelectorAll('[data-rpoff]').forEach(c=>c.onchange=()=>{const R2=rpR();c.checked?delete R2.off[c.dataset.rpoff]:R2.off[c.dataset.rpoff]=true;autosave();rReport()});
   w.querySelectorAll('[data-rpoffapp]').forEach(c=>c.onchange=()=>{const R2=rpR();c.checked?delete R2.offApp[c.dataset.rpoffapp]:R2.offApp[c.dataset.rpoffapp]=true;autosave();const y=($('rpScroll')||{}).scrollTop||0,ny=(w.querySelector('.rp-nav')||{}).scrollTop||0;rReport();if($('rpScroll'))$('rpScroll').scrollTop=y;const nv=w.querySelector('.rp-nav');if(nv)nv.scrollTop=ny});
@@ -2923,7 +3025,7 @@ function chgBox(i,rp){
     <div class="cg-m"><div class="cgh">직접 추가</div><textarea data-chgk="${esc(k)}" rows="3" placeholder="모집요강에서 확인한 변경점을 직접 적을 수 있어요 (학생 보고서에도 들어가요)">${esc(m)}</textarea></div></div>`;
   const noauto=!auto.length&&!(R.own.length||R.com.length);
   return `<div class="rsec chgs rp-chg${noauto?' noauto':''}">${head}${box}
-    <div class="rp-cm"><div class="rp-cmh">✎ 추가 변동사항</div>${rpTa(`data-rpg="${esc(k)}"`,m,'모집요강에서 확인한 변경점(반영 비율·전형 방법·군 이동 등)을 적어주세요',2)}${rpTw(`data-rpgt="${esc(k)}"`,m)}</div></div>`;
+    <div class="rp-cm"><div class="rp-cmh">✎ 추가 변동사항${aiBar('g',k,'모집요강 추가 변동사항')}</div>${rpTa(`data-rpg="${esc(k)}"`,m,'모집요강에서 확인한 변경점(반영 비율·전형 방법·군 이동 등)을 적어주세요',2)}${rpTw(`data-rpgt="${esc(k)}"`,m)}</div></div>`;
 }
 /* 수능 반영 박스: 모델의 코드('영탐(2)+국수中가중택2' 등)를 읽기 쉬운 문장으로 풀어 보여준다. 풀지 못하는 코드는 원문 그대로 둔다 */
 function areaDecode(code){
@@ -3051,7 +3153,7 @@ function paintAuth(){
   $('authSave').onclick=()=>{try{localStorage.setItem(LS_AUTH,JSON.stringify({email:$('authEmail').value.trim(),code:$('authCode').value.trim()}))}catch(e){}
     calcAll(); const ok=authState(); paintAuth(); const m=$('authMsg'); if(m)m.textContent=ok?'인증됐어요. 다시 계산했어요':'이메일 또는 인증숫자가 맞지 않아요'; header();setCalcStatus()};
 }
-const PATCHES=[{"v": "v94", "i": ["학교 공개 환산점수 입결 조사분 반영: 덕성여대(5개년)·인천대(5개년)·경기대(3개년)·가톨릭대(2개년) 113개 학과 — 학생 보고서·컨설턴트 환산 점수 탭에서 점수 추이 그래프로 표시", "동덕여대·서울여대는 공개 자료가 2026학년도 한 해뿐이라 조사 결과만 저장(그래프는 내 위치 유지), 성신여대는 70% 컷이 아닌 평균만 공개해 제외, 가천대는 자료 확보 실패"]},{"v": "v93", "i": ["학생 보고서 5개년 입결 추이: 역산한 추정 환산점수는 더 이상 내보내지 않음", "학교 공개 환산점수(34개교)가 있는 학과는 그 값으로 점수 추이 그래프 유지 (올해 점수와 척도가 다른 해·학교는 자동 제외)", "공개 점수가 없는 학과는 누백 숫자 없이 해마다 합격선 대비 내 위치(합격권 안·근접·소신·상향)를 보여주는 그래프로 대체", "컨설턴트 화면의 5개년 입결 추이 환산 점수 기준 탭도 학생 보고서와 같은 그래프로 통일 (공개 점수가 있으면 추정값 행 삭제, 없으면 내 위치 그래프 + 조사 진행중 배지)", "표 열 설정: 전형 유형 기본 숨김, 과거 5개년 상위 70% 누백 열 추가(기본 표시), 과거 합격권 누백 열 제목 연도(26→22) 바로잡음", "표를 좌우로 스크롤해도 학과 열이 왼쪽에 고정되어 따라옴"]},{"v": "v92", "i": ["홈페이지에서 따로 수정된 내용을 원본에 합침 (지원희망 표 학생 누백 정렬, 3개년 경쟁률 표, 보고서 대학별 바로 이동·선택 출력)"]},{"v": "v91", "i": ["보고서 출력 점검: 작년 대비 변동사항 카드에서 긴 값(영어 환산표 등)이 칸 밖으로 삐져나가던 문제 수정", "인쇄 PDF 아래쪽이 회색으로 나오던 문제 수정(바탕 흰색 고정)", "사진·긴 코멘트가 있어도 쪽이 통째로 밀려 큰 빈칸이 생기지 않도록 쪽 나눔 규칙 정리, 차트 높이·여백 조정으로 쪽 수 감소", "작년 대비 변동사항이 길면 카드 단위로 쪽을 넘기고, 판정 분포·공통 안내 표 폭을 좁은 인쇄 폭에서도 안 넘치게 보정", "인쇄에서 의미 없는 '근거·조사 시점' 접힘 항목 숨김"]},{"v": "v90", "i": ["크게 보기 창의 PDF 버튼이 빈 페이지로 나오던 문제 수정(쪽 번호 포함)", "보고서 탭에 '크게 보기' 버튼 추가 (새 창에 보고서를 크게 띄움: 장 이동 바, 글자 크기 조절, 수업·화면 공유용)"]},{"v": "v89", "i": ["데이터 관리 패치 노트를 최근 3개만 보이고 이전 버전은 접어두기 (펼쳐보기)", "대학 둘러보기: 대학 안으로 들어간 상세 표 화면만 좌우 폭 확대(그룹 카드 화면은 기존 폭 유지)", "상담 메모에 '이 부분은 보고서에 직접 노출됨' 표시 추가, 보고서에 나가지 않는 '컨설턴트 전용 메모' 칸 신설"]},{"v": "v88", "i": ["요강 변경사항 조사 9차: 한양대(ERICA)·신한대·고려대(세종)·한국해양대·전남대(여수) 추가, 동명대는 2026 요강 확보 실패로 '조사 후 미확인' 표시 (103개 대학, 623건)"]},{"v": "v87", "i": ["요강 변경사항 조사 8차: 단국대(천안)·한국외대(글로벌)·강원대(강릉)·신구대·유한대 추가, 동국대(WISE)·연성대는 요강 확보 실패로 '조사 후 미확인' 표시 (97개 대학, 574건)"]},{"v": "v86", "i": ["학생 탭 내보내기를 '이 학생만 내보내기'와 '전체 내보내기'로 분리 (전체는 저장된 학생 전원을 파일 하나로)", "가져오기가 전체 내보내기 파일도 인식해 학생 여러 명을 한 번에 추가", "요강 변경사항 조사 7차: 수원대·경남대·한서대·대진대·남서울대 추가 (90개 대학, 538건)"]},{"v": "v85", "i": ["보고서에 1장 '2027학년도 정시 공통 안내' 추가 (핵심 요약 다음, 기존 장은 2~8장으로 한 칸씩 밀림)", "공통 안내 전문은 PDF 저장·학생 전송 때만 들어가고, 컨설턴트 화면에는 삽입 예정 안내문만 표시", "왼쪽 목차 체크박스로 공통 안내 포함·제외 가능", "'공통 보고서 확인하기'(새 창 미리보기)와 'PDF로 저장'(공통 안내만 따로 저장) 버튼 추가"]},{"v": "v84", "i": ["상단 검색창 왼쪽에 저장 버튼 추가 (어느 탭에서나 현재 학생 저장)"]},{"v": "v83", "i": ["헤더에 현재 버전 표시 (홈페이지 컨설턴트 화면에서도 보임)"]},{"v": "v82", "i": ["요강 변경사항 12개교 추가 (우석·우송·호서·신라·중부·청주·대전대·한림·목원·서원·세명·상지) — 총 85개교"]},{"v": "v81", "i": ["데이터 관리 탭에 버전·패치 노트 칸 추가"]}, {"v": "v80", "i": ["요강 변경사항 12개교 추가 (공주·동의·대구·창원·한남·한경국립·경성·전주·한국교통·군산·배재·한국공학) — 총 73개교 417건", "목포대·한밭대 변경사항이 학과 정보에 안 보이던 문제 수정"]}, {"v": "v79", "i": ["학생 보고서에서도 영어 등급별 감점을 합격선 사다리 아래로 이동"]}, {"v": "v78", "i": ["학과 상세창에 \"undefined\"가 보이고 5개년 입결 추이 차트가 빠졌던 오류 수정"]}, {"v": "v77", "i": ["한밭·목포·고려·홍익 보완 조사 반영 (61개교 356건)", "2026 요강과 비교하지 못한 학교는 학과 정보에 \"조사 후 미확인\" 표시"]}, {"v": "v76", "i": ["요강 변경사항 13개교 추가 (원광·영남·계명·조선·동아·울산·순천향·대구가톨릭·건양·을지·인제·가톨릭관동·부경)"]}, {"v": "v75", "i": ["학과 상세창: 영어 등급별 감점을 합격선 사다리 바로 아래로 이동"]}, {"v": "v74", "i": ["요강 변경사항 26개교 추가 (수도권 사립·지방 거점국립대) — 총 46개교"]}, {"v": "v73", "i": ["학생부 반영·펑크 예측·전형 유형 박스를 항목형(표)으로 정리"]}, {"v": "v72", "i": ["요강 변경사항을 항목별 표(이전→이후)로 표시, 서울 주요 20개 대학 반영"]}, {"v": "v71", "i": ["표 열 순서를 누백 묶음 → 점수 묶음 → 과거 → 기타로 정리, 묶음 구분선 추가", "적정·예상·소신 색 구분(파랑·초록·주황), 예상(%) 열 기본 표시"]}, {"v": "v70", "i": ["수능 반영 박스 개편", "5개년 입결 추이에 누백/환산 점수 보기 전환", "환산 점수 열 추가, 열 설정 버튼 확대"]}, {"v": "v69", "i": ["작년 대비 변동사항 칸 추가(정원·경쟁률·충원·신규 자동 + 직접 입력), 학생 보고서에도 포함"]}, {"v": "v68", "i": ["학과 상세창을 화면 절반 폭으로 확대하고 글씨·표 키움"]}, {"v": "v67", "i": ["보고서 \"환산 불리/유리\" 안내에서 누백 제거"]}, {"v": "v66", "i": ["학생 보고서: 누백 대신 환산 점수 표시, 합격선 사다리·입결 추이 환산 점수로 변경", "보고서 7장 \"지원 후보 모집단위\" 신설"]}, {"v": "v65", "i": ["보고서 사진을 한 줄에 한 장씩 세로로 배치"]}, {"v": "v64", "i": ["홈페이지 연동 기능을 원본에 통합"]}];
+const PATCHES=[{"v": "v95", "i": ["보고서 코멘트 칸 사진 붙여넣기: 사진을 복사해 칸을 클릭하고 Ctrl+V(맥 ⌘+V)만 하면 바로 첨부, '📋 붙여넣기' 버튼과 끌어다 놓기도 지원 (파일로 저장할 필요 없음)", "홈페이지에서 연 경우 보고서 컨설턴트 코멘트 칸마다 AI 버튼 추가: ✨ 다듬기(문장만 정리) · ＋ 살 붙이기(도구 안 성적·판정·입결 근거 덧붙임) · 📝 초안(빈 칸 초안) — 미리보기에서 확인·수정 후 '적용'을 눌러야 반영", "AI에는 학생 이름·연락처·학교명을 보내지 않고, 자료에 없는 숫자가 나오면 경고를 표시"]},{"v": "v94", "i": ["학교 공개 환산점수 입결 조사분 반영: 덕성여대(5개년)·인천대(5개년)·경기대(3개년)·가톨릭대(2개년) 113개 학과 — 학생 보고서·컨설턴트 환산 점수 탭에서 점수 추이 그래프로 표시", "동덕여대·서울여대는 공개 자료가 2026학년도 한 해뿐이라 조사 결과만 저장(그래프는 내 위치 유지), 성신여대는 70% 컷이 아닌 평균만 공개해 제외, 가천대는 자료 확보 실패"]},{"v": "v93", "i": ["학생 보고서 5개년 입결 추이: 역산한 추정 환산점수는 더 이상 내보내지 않음", "학교 공개 환산점수(34개교)가 있는 학과는 그 값으로 점수 추이 그래프 유지 (올해 점수와 척도가 다른 해·학교는 자동 제외)", "공개 점수가 없는 학과는 누백 숫자 없이 해마다 합격선 대비 내 위치(합격권 안·근접·소신·상향)를 보여주는 그래프로 대체", "컨설턴트 화면의 5개년 입결 추이 환산 점수 기준 탭도 학생 보고서와 같은 그래프로 통일 (공개 점수가 있으면 추정값 행 삭제, 없으면 내 위치 그래프 + 조사 진행중 배지)", "표 열 설정: 전형 유형 기본 숨김, 과거 5개년 상위 70% 누백 열 추가(기본 표시), 과거 합격권 누백 열 제목 연도(26→22) 바로잡음", "표를 좌우로 스크롤해도 학과 열이 왼쪽에 고정되어 따라옴"]},{"v": "v92", "i": ["홈페이지에서 따로 수정된 내용을 원본에 합침 (지원희망 표 학생 누백 정렬, 3개년 경쟁률 표, 보고서 대학별 바로 이동·선택 출력)"]},{"v": "v91", "i": ["보고서 출력 점검: 작년 대비 변동사항 카드에서 긴 값(영어 환산표 등)이 칸 밖으로 삐져나가던 문제 수정", "인쇄 PDF 아래쪽이 회색으로 나오던 문제 수정(바탕 흰색 고정)", "사진·긴 코멘트가 있어도 쪽이 통째로 밀려 큰 빈칸이 생기지 않도록 쪽 나눔 규칙 정리, 차트 높이·여백 조정으로 쪽 수 감소", "작년 대비 변동사항이 길면 카드 단위로 쪽을 넘기고, 판정 분포·공통 안내 표 폭을 좁은 인쇄 폭에서도 안 넘치게 보정", "인쇄에서 의미 없는 '근거·조사 시점' 접힘 항목 숨김"]},{"v": "v90", "i": ["크게 보기 창의 PDF 버튼이 빈 페이지로 나오던 문제 수정(쪽 번호 포함)", "보고서 탭에 '크게 보기' 버튼 추가 (새 창에 보고서를 크게 띄움: 장 이동 바, 글자 크기 조절, 수업·화면 공유용)"]},{"v": "v89", "i": ["데이터 관리 패치 노트를 최근 3개만 보이고 이전 버전은 접어두기 (펼쳐보기)", "대학 둘러보기: 대학 안으로 들어간 상세 표 화면만 좌우 폭 확대(그룹 카드 화면은 기존 폭 유지)", "상담 메모에 '이 부분은 보고서에 직접 노출됨' 표시 추가, 보고서에 나가지 않는 '컨설턴트 전용 메모' 칸 신설"]},{"v": "v88", "i": ["요강 변경사항 조사 9차: 한양대(ERICA)·신한대·고려대(세종)·한국해양대·전남대(여수) 추가, 동명대는 2026 요강 확보 실패로 '조사 후 미확인' 표시 (103개 대학, 623건)"]},{"v": "v87", "i": ["요강 변경사항 조사 8차: 단국대(천안)·한국외대(글로벌)·강원대(강릉)·신구대·유한대 추가, 동국대(WISE)·연성대는 요강 확보 실패로 '조사 후 미확인' 표시 (97개 대학, 574건)"]},{"v": "v86", "i": ["학생 탭 내보내기를 '이 학생만 내보내기'와 '전체 내보내기'로 분리 (전체는 저장된 학생 전원을 파일 하나로)", "가져오기가 전체 내보내기 파일도 인식해 학생 여러 명을 한 번에 추가", "요강 변경사항 조사 7차: 수원대·경남대·한서대·대진대·남서울대 추가 (90개 대학, 538건)"]},{"v": "v85", "i": ["보고서에 1장 '2027학년도 정시 공통 안내' 추가 (핵심 요약 다음, 기존 장은 2~8장으로 한 칸씩 밀림)", "공통 안내 전문은 PDF 저장·학생 전송 때만 들어가고, 컨설턴트 화면에는 삽입 예정 안내문만 표시", "왼쪽 목차 체크박스로 공통 안내 포함·제외 가능", "'공통 보고서 확인하기'(새 창 미리보기)와 'PDF로 저장'(공통 안내만 따로 저장) 버튼 추가"]},{"v": "v84", "i": ["상단 검색창 왼쪽에 저장 버튼 추가 (어느 탭에서나 현재 학생 저장)"]},{"v": "v83", "i": ["헤더에 현재 버전 표시 (홈페이지 컨설턴트 화면에서도 보임)"]},{"v": "v82", "i": ["요강 변경사항 12개교 추가 (우석·우송·호서·신라·중부·청주·대전대·한림·목원·서원·세명·상지) — 총 85개교"]},{"v": "v81", "i": ["데이터 관리 탭에 버전·패치 노트 칸 추가"]}, {"v": "v80", "i": ["요강 변경사항 12개교 추가 (공주·동의·대구·창원·한남·한경국립·경성·전주·한국교통·군산·배재·한국공학) — 총 73개교 417건", "목포대·한밭대 변경사항이 학과 정보에 안 보이던 문제 수정"]}, {"v": "v79", "i": ["학생 보고서에서도 영어 등급별 감점을 합격선 사다리 아래로 이동"]}, {"v": "v78", "i": ["학과 상세창에 \"undefined\"가 보이고 5개년 입결 추이 차트가 빠졌던 오류 수정"]}, {"v": "v77", "i": ["한밭·목포·고려·홍익 보완 조사 반영 (61개교 356건)", "2026 요강과 비교하지 못한 학교는 학과 정보에 \"조사 후 미확인\" 표시"]}, {"v": "v76", "i": ["요강 변경사항 13개교 추가 (원광·영남·계명·조선·동아·울산·순천향·대구가톨릭·건양·을지·인제·가톨릭관동·부경)"]}, {"v": "v75", "i": ["학과 상세창: 영어 등급별 감점을 합격선 사다리 바로 아래로 이동"]}, {"v": "v74", "i": ["요강 변경사항 26개교 추가 (수도권 사립·지방 거점국립대) — 총 46개교"]}, {"v": "v73", "i": ["학생부 반영·펑크 예측·전형 유형 박스를 항목형(표)으로 정리"]}, {"v": "v72", "i": ["요강 변경사항을 항목별 표(이전→이후)로 표시, 서울 주요 20개 대학 반영"]}, {"v": "v71", "i": ["표 열 순서를 누백 묶음 → 점수 묶음 → 과거 → 기타로 정리, 묶음 구분선 추가", "적정·예상·소신 색 구분(파랑·초록·주황), 예상(%) 열 기본 표시"]}, {"v": "v70", "i": ["수능 반영 박스 개편", "5개년 입결 추이에 누백/환산 점수 보기 전환", "환산 점수 열 추가, 열 설정 버튼 확대"]}, {"v": "v69", "i": ["작년 대비 변동사항 칸 추가(정원·경쟁률·충원·신규 자동 + 직접 입력), 학생 보고서에도 포함"]}, {"v": "v68", "i": ["학과 상세창을 화면 절반 폭으로 확대하고 글씨·표 키움"]}, {"v": "v67", "i": ["보고서 \"환산 불리/유리\" 안내에서 누백 제거"]}, {"v": "v66", "i": ["학생 보고서: 누백 대신 환산 점수 표시, 합격선 사다리·입결 추이 환산 점수로 변경", "보고서 7장 \"지원 후보 모집단위\" 신설"]}, {"v": "v65", "i": ["보고서 사진을 한 줄에 한 장씩 세로로 배치"]}, {"v": "v64", "i": ["홈페이지 연동 기능을 원본에 통합"]}];
 const APP_VER=PATCHES[0].v;
 {const t=document.getElementById('verTag');if(t)t.textContent=APP_VER}
 let ASSETS=null, PENDING=null;

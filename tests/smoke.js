@@ -142,6 +142,36 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   ok(v93b.dkBadge&&v93b.dkNoEst,'컨설턴트 환산 점수 탭: 공개 점수 없는 학과는 학생 보고서와 같은 그래프 + 조사 진행중 배지');
   ok(v93b.hiNoEst,'컨설턴트 환산 점수 탭: 공개 점수 있는 학과는 추정값 없이 학교 공개 점수만');
 
+  console.log('17. 코멘트 사진 붙여넣기 · AI 버튼 (v95)');
+  await p.click('[data-tab=report]');await p.waitForSelector('[data-rpc=s0]');
+  ok(await p.evaluate(()=>!document.querySelector('.rp-ai')),'홈페이지가 아닌 곳(다운로드본)에서는 AI 버튼 없음');
+  const pst=await p.evaluate(async()=>{
+    const c=document.createElement('canvas');c.width=40;c.height=30;c.getContext('2d').fillRect(0,0,40,30);
+    const bl=await new Promise(r=>c.toBlob(r,'image/png'));const f=new File([bl],'x.png',{type:'image/png'});
+    const dt=new DataTransfer();dt.items.add(f);
+    const before=(rpR().img.s0||[]).length;
+    document.querySelector('[data-rpc=s0]').closest('.rp-cm').dispatchEvent(new ClipboardEvent('paste',{clipboardData:dt,bubbles:true,cancelable:true}));
+    await new Promise(r=>setTimeout(r,800));
+    const dt2=new DataTransfer();dt2.setData('text/plain','그냥 글');dt2.items.add(f);
+    const ev=new ClipboardEvent('paste',{clipboardData:dt2,bubbles:true,cancelable:true});document.querySelector('[data-rpc=s0]').dispatchEvent(ev);
+    return {added:(rpR().img.s0||[]).length-before,textKept:!ev.defaultPrevented,btn:!!document.querySelector('[data-rpps=s0]')};
+  });
+  ok(pst.added===1,'칸에 사진 붙여넣기(Ctrl+V)로 첨부');ok(pst.textKept,'글이 같이 있는 붙여넣기는 가로채지 않음');ok(pst.btn,'📋 붙여넣기 버튼 표시');
+  await p.evaluate(()=>{window.MEDSKY_ONBOARDING_ID='test-oid';window.__ai=[];window.fetch=async(u,o)=>{window.__ai.push(JSON.parse(o.body));return {ok:true,json:async()=>({ok:true,text:'AI가 쓴 글입니다.',warnings:['자료에서 찾지 못한 숫자가 있어요: 99'],remaining:10})}};rReport()});
+  await p.waitForSelector('.rp-ai');
+  const ai=await p.evaluate(async()=>{
+    const bs=document.querySelectorAll('[data-rpc=s0]')[0].closest('.rp-cm').querySelectorAll('[data-rpai]');
+    const out={n:bs.length};
+    bs[2].click();await new Promise(r=>setTimeout(r,500));
+    out.modal=!!document.querySelector('.ai-md');out.warn=!!document.querySelector('.ai-wn');
+    const q=window.__ai[0];out.req=q&&q.mode==='draft'&&q.boxKey==='s0'&&/수능 성적/.test(q.context)&&!/\uD14C\uC2A4\uD2B8\uD559\uC0DD/.test(q.context);
+    document.querySelector('[data-aic=ok]').click();
+    out.applied=document.querySelector('[data-rpc=s0]').value==='AI가 쓴 글입니다.'&&rpR().c.s0==='AI가 쓴 글입니다.';
+    return out;
+  });
+  ok(ai.n===3,'한 줄 총평 칸에 AI 버튼 3개(다듬기·살 붙이기·초안)');ok(ai.modal&&ai.warn,'미리보기 창과 숫자 경고 표시');ok(ai.req,'요청에 모드·칸·학생 자료 포함');ok(ai.applied,'적용을 눌러야 코멘트에 반영되고 저장됨');
+  await p.evaluate(()=>{delete window.MEDSKY_ONBOARDING_ID;rReport()});
+
   console.log('\n오류:',errs.length?errs:'없음');
   await b.close();
   if(fail||errs.length){console.log(`\n실패 ${fail}건`);process.exit(1)}
