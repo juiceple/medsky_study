@@ -130,14 +130,14 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
 
   console.log('16. 보고서 5개년 입결 추이 (v93)');
   const v93=await p.evaluate(()=>{const f=(a,b)=>U.findIndex(u=>u[0]===a&&u[1]===b);
-    const gj=U.findIndex(u=>u[0]==='공주대학교'),dk=chartSec(gj,true),dd=chartSec(f('덕성여자대학교','약학과'),true),hi=chartSec(f('홍익대학교','도시공학과'),true),hu=chartSec(f('한국외국어대학교','ELLT학과'),true);
+    const gj=U.findIndex(u=>u[0]==='계명대학교'),dk=chartSec(gj,true),dd=chartSec(f('덕성여자대학교','약학과'),true),hi=chartSec(f('홍익대학교','도시공학과'),true),hu=chartSec(f('한국외국어대학교','ELLT학과'),true);
     const cd=chartSec(gj,false);let cnt=0,sf=0;U.forEach((u,i)=>{const h=chartSec(i,true);if(/undefined|NaN/.test(h))cnt++;if(h.includes('추정 점수'))sf++});
     const offAll=['인천대학교','경기대학교','가톨릭대학교'].every(n=>{const ix=U.findIndex((u,i)=>u[0]===n&&offOf(i));return ix>=0&&chartSec(ix,true).includes('학교 공개 환산 점수')});
     return {offMany:offAll,ddOff:dd.includes('학교 공개 환산 점수')&&!dd.includes('합격선 대비 내 위치'),dkPos:dk.includes('합격선 대비 내 위치')&&!dk.includes('환산 점수</small>'),dkNoNum:!/학생 \d+(\.\d)?점/.test(dk),hiOff:hi.includes('학교 공개 환산 점수'),huPos:hu.includes('합격선 대비 내 위치'),cd:cd.includes('class="chm"'),bad:cnt,sf}});
   ok(v93.dkPos&&v93.dkNoNum,'공개 점수 없는 학교는 환산 점수 없이 내 위치 그래프');ok(v93.hiOff,'공개 점수 있는 학교는 학교 공개 환산 점수 그래프');
   ok(v93.ddOff,'조사 반영된 덕성여대는 학교 공개 점수 그래프');ok(v93.offMany,'조사 반영된 인천대·경기대·가톨릭대도 학교 공개 점수 그래프');ok(v93.huPos,'척도가 다른 한국외대는 내 위치 그래프로 대체');ok(v93.cd,'컨설턴트 화면은 누백/환산 점수 토글 유지');ok(v93.bad===0&&v93.sf===0,'모든 모집단위에서 오류·추정 점수 문구 없음');
   const v93b=await p.evaluate(()=>{const f=(a,b)=>U.findIndex(u=>u[0]===a&&u[1]===b);CHM='score';
-    const dk=chartSec(U.findIndex(u=>u[0]==='공주대학교'),false),hi=chartSec(f('홍익대학교','도시공학과'),false);CHM='cum';
+    const dk=chartSec(U.findIndex(u=>u[0]==='계명대학교'),false),hi=chartSec(f('홍익대학교','도시공학과'),false);CHM='cum';
     return {dkBadge:dk.includes('조사 진행중')&&dk.includes('합격선 대비 내 위치')&&dk.includes('data-chm="cum"'),dkNoEst:!dk.includes('추정'),hiNoEst:!hi.includes('합격권 환산 점수')&&!hi.includes('추정')&&hi.includes('학교 공개')&&!hi.includes('조사 진행중')}});
   ok(v93b.dkBadge&&v93b.dkNoEst,'컨설턴트 환산 점수 탭: 공개 점수 없는 학과는 학생 보고서와 같은 그래프 + 조사 진행중 배지');
   ok(v93b.hiNoEst,'컨설턴트 환산 점수 탭: 공개 점수 있는 학과는 추정값 없이 학교 공개 점수만');
@@ -184,6 +184,11 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   ok(fm.hid0,'폼 연동이 없으면 가져오기 버튼 숨김');ok(fm.vis,'폼 연동 시 가져오기 버튼 표시');
   ok(/희망 대학은 경기대, 가천대, 희망 학과는 인문사회/.test(fm.t)&&/의류는 싫어함/.test(fm.t)&&/궁금한 점: 추합/.test(fm.t)&&fm.saved,'폼 답변이 구어체로 학생 요청사항에 입력');
   await p.evaluate(()=>{delete window.MEDSKY_ONBOARDING;S.onboardingId=null;S.memoReq='';rStudent()});
+
+  console.log('19. 3차 조사 반영 (v97)');
+  const v97=await p.evaluate(()=>['공주대학교','군산대학교','한성대학교'].map(n=>{const ix=U.findIndex((u,i)=>u[0]===n&&offOf(i));return ix>=0&&chartSec(ix,true).includes('학교 공개 환산 점수')}));
+  ok(v97.every(Boolean),'공주대·군산대·한성대는 학교 공개 점수 그래프');
+  ok(await p.evaluate(()=>{const ix=U.findIndex(u=>u[0]==='계명대학교');return !offOf(ix)&&chartSec(ix,true).includes('합격선 대비 내 위치')}),'미확보 학교(계명대)는 내 위치 그래프 유지');
 
   console.log('\n오류:',errs.length?errs:'없음');
   await b.close();
