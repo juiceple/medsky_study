@@ -172,6 +172,19 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   ok(ai.n===3,'한 줄 총평 칸에 AI 버튼 3개(다듬기·살 붙이기·초안)');ok(ai.modal&&ai.warn,'미리보기 창과 숫자 경고 표시');ok(ai.req,'요청에 모드·칸·학생 자료 포함');ok(ai.applied,'적용을 눌러야 코멘트에 반영되고 저장됨');
   await p.evaluate(()=>{delete window.MEDSKY_ONBOARDING_ID;rReport()});
 
+  console.log('18. 폼 답변 → 학생 요청사항 (v96)');
+  const fm=await p.evaluate(()=>{
+    const hid0=document.getElementById('memoReqImp').hidden;
+    window.MEDSKY_ONBOARDING={id:'ob1',name:'x',form:{desiredSchools:'경기대, 가천대',desiredMajors:'인문사회',dislikedMajors:'의류',regions:'수도권',priority:'안정',retake:'안 함',questions:'추합은 어떤가요'},scores:null};
+    S.onboardingId='ob1';S.memoReq='';rStudent();
+    const b=document.getElementById('memoReqImp'),vis=!b.hidden;b.click();
+    const t=document.getElementById('memoReq').value;
+    return {hid0,vis,t,saved:S.memoReq===t};
+  });
+  ok(fm.hid0,'폼 연동이 없으면 가져오기 버튼 숨김');ok(fm.vis,'폼 연동 시 가져오기 버튼 표시');
+  ok(/희망 대학은 경기대, 가천대, 희망 학과는 인문사회/.test(fm.t)&&/의류는 싫어함/.test(fm.t)&&/궁금한 점: 추합/.test(fm.t)&&fm.saved,'폼 답변이 구어체로 학생 요청사항에 입력');
+  await p.evaluate(()=>{delete window.MEDSKY_ONBOARDING;S.onboardingId=null;S.memoReq='';rStudent()});
+
   console.log('\n오류:',errs.length?errs:'없음');
   await b.close();
   if(fail||errs.length){console.log(`\n실패 ${fail}건`);process.exit(1)}
