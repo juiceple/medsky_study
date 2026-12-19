@@ -1,0 +1,79 @@
+{
+ "univ": "서경대학교",
+ "researched": true,
+ "found_any": false,
+ "cut_type": null,
+ "scale_max": null,
+ "scale_note": "확인 불가(자료 미확보)",
+ "sources": [],
+ "units": [
+  {
+   "key": "서경대학교|메이크업디자인학과|수시이월",
+   "scores": {
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "note": "자료 접근 불가로 null"
+  },
+  {
+   "key": "서경대학교|미래융합학부1|나",
+   "scores": {
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "note": "자료 접근 불가로 null"
+  },
+  {
+   "key": "서경대학교|미래융합학부2|다",
+   "scores": {
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "note": "자료 접근 불가로 null"
+  },
+  {
+   "key": "서경대학교|자유전공학부|가",
+   "scores": {
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "note": "자료 접근 불가로 null"
+  },
+  {
+   "key": "서경대학교|코스메틱뷰티매니지먼트학과|수시이월",
+   "scores": {
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "note": "자료 접근 불가로 null"
+  },
+  {
+   "key": "서경대학교|헤어디자인학과|수시이월",
+   "scores": {
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "note": "자료 접근 불가로 null"
+  }
+ ],
+ "unmatched": [],
+ "notes": "서경대 공식 사이트(www.skuniv.ac.kr: Connection reset, ipsi.skuniv.ac.kr: 프록시 502)에 접근 불가. 대학어디가(adiga.kr)는 메인 페이지만 응답했고 학과별 정시 70%컷 데이터는 동적 조회라 확보하지 못함. 비공식 출처·추정값은 사용하지 않아 모두 null. 수시이월 3개 학과는 정시 입결표에 없을 가능성 있음."
+}
