@@ -195,6 +195,18 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   const mt=await p.evaluate(()=>{CH.metro=false;rChart();const a=document.querySelectorAll('#chartWrap .chr').length;document.getElementById('chMetro').click();const b=document.querySelectorAll('#chartWrap .chr').length;const bad=U.some((u,i)=>false);const names=[...document.querySelectorAll('#chartWrap .chr')].map(e=>e.innerText).join('|');const r={a,b,hasPusan:/부산대학교|경북대학교|전남대학교/.test(names)};CH.metro=false;rChart();return r});
   ok(mt.b>0&&mt.b<mt.a,'수도권 대학만 체크하면 목록이 줄어듦');ok(!mt.hasPusan,'비수도권 거점대(부산·경북·전남)가 빠짐');
 
+  console.log('21. 저장 학생 목록 담당별 묶기 (v99)');
+  const gp=await p.evaluate(()=>{
+    const old=students;students=[{id:'a',name:'가나다',onboardingId:'o1',updated:3},{id:'b',name:'라마바',onboardingId:'o2',updated:2},{id:'c',name:'사아자',updated:1},{id:'d',name:'차카타',onboardingId:'o3',updated:4}];
+    const plain=stuOptions();
+    window.MEDSKY_STUDENT_GROUPS={ids:{o1:2,o2:1,o3:0},names:{'사아자':1}};
+    const h=stuOptions();delete window.MEDSKY_STUDENT_GROUPS;students=old;
+    const labs=[...h.matchAll(/label="([^"]+)"/g)].map(m=>m[1]);
+    return {plain:!/optgroup/.test(plain),labs,noName:!/컨설턴트/.test(h)};
+  });
+  ok(gp.plain,'담당 표가 없으면 기존처럼 한 줄 목록');
+  ok(gp.labs.join('|')==='담당 1 · 2명|담당 2 · 1명|담당 미배정 · 1명','담당 1, 2, 미배정 순으로 묶임(이름 없음)');
+
   console.log('\n오류:',errs.length?errs:'없음');
   await b.close();
   if(fail||errs.length){console.log(`\n실패 ${fail}건`);process.exit(1)}
