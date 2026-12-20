@@ -190,6 +190,11 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   ok(v97.every(Boolean),'공주대·군산대·한성대는 학교 공개 점수 그래프');
   ok(await p.evaluate(()=>{const ix=U.findIndex(u=>u[0]==='계명대학교');return !offOf(ix)&&chartSec(ix,true).includes('합격선 대비 내 위치')}),'미확보 학교(계명대)는 내 위치 그래프 유지');
 
+  console.log('20. 성적대 위치 수도권 필터 (v98)');
+  await p.click('[data-tab=chart]');await p.waitForSelector('#chMetro');
+  const mt=await p.evaluate(()=>{CH.metro=false;rChart();const a=document.querySelectorAll('#chartWrap .chr').length;document.getElementById('chMetro').click();const b=document.querySelectorAll('#chartWrap .chr').length;const bad=U.some((u,i)=>false);const names=[...document.querySelectorAll('#chartWrap .chr')].map(e=>e.innerText).join('|');const r={a,b,hasPusan:/부산대학교|경북대학교|전남대학교/.test(names)};CH.metro=false;rChart();return r});
+  ok(mt.b>0&&mt.b<mt.a,'수도권 대학만 체크하면 목록이 줄어듦');ok(!mt.hasPusan,'비수도권 거점대(부산·경북·전남)가 빠짐');
+
   console.log('\n오류:',errs.length?errs:'없음');
   await b.close();
   if(fail||errs.length){console.log(`\n실패 ${fail}건`);process.exit(1)}
