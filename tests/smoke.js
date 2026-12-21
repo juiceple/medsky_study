@@ -227,6 +227,12 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   ok(rg.cap===20&&/충청권/.test(rg.req)&&rg.tip,'충남대 의예과[지역]에 모집인원 20명·충청권 자격 표시');
   ok(rg.gen===null&&rg.sn===null,'일반 단위·서울대 지역균형에는 표시 안 함');
 
+  console.log('24. 정밀 매칭 지역인재 체크박스 (v103)');
+  await p.click('[data-tab=match]');await p.waitForSelector('#mfRegOnly');
+  const ro2=await p.evaluate(()=>{mfClear();rMatch();MF.excl0=false;document.getElementById('mfRegOnly').click();const ids=matchList();return {reg:MF.regOnly,ids:ids&&ids.length,allReg:ids?ids.every(i=>trkOf(U[i]).c==='reg'):null,chip:/지역인재만/.test(document.getElementById('filters').innerText)}});
+  ok(ro2.reg&&ro2.chip,'체크하면 필터가 켜지고 적용 칩에 표시');ok(ro2.ids>0&&ro2.allReg,'결과가 전부 지역인재 단위');
+  await p.evaluate(()=>{mfClear();rMatch()});
+
   console.log('\n오류:',errs.length?errs:'없음');
   await b.close();
   if(fail||errs.length){console.log(`\n실패 ${fail}건`);process.exit(1)}
