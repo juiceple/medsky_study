@@ -261,14 +261,23 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
     const calc={c:'가산점',t:'미적분 가산점 신설',r:[['미적분','없음','3%']],s:'미적분 선택자 가산'};
     const sci={c:'가산점',t:'과탐 가산점 신설',r:[['과탐','없음','3%']],s:'x'};
     const both={c:'가산점',t:'과탐·미적분 가산점 신설',r:[['과탐·미적분','없음','3%']],s:'x'};
+    const SOCT=['생활과 윤리','사회·문화'],tones=(c,P,un)=>rvJudgeCard(c,P,un).map(x=>x.tone).join(',');
+    const woo={c:'가산점',t:'간호학과 수능 가산점 신설',s:'간호학과',r:[['미적분·기하 선택','가산점 없음','수학 백분위의 5% 가산'],['과학탐구 선택','가산점 없음','탐구 백분위의 5% 가산']]};
+    const hk={c:'가산점',t:'HK자율전공학부 수학 가산점 신설',s:'HK자율전공학부',r:[['수학 미적분·기하 가산점','없음','15%'],['과학탐구 가산점','없음','없음(동일)']]};
+    const ko={c:'가산점',t:'과탐 가산점 대상 확대',s:'자연계열',r:[['대상 모집단위','디지털헬스케어공학과·첨단융합신약학과·자유전공학부(과학기술)','자연계열 전 모집단위+자유전공학부(과학기술)'],['대상 전형','일반·농어촌','일반·지역인재·농어촌'],['가산율','변환표준점수 3%','변환표준점수 3%(동일)']]};
     const gc=U.findIndex(u=>u[0]==='가천대학교'&&/^간호학과1/.test(u[1]));
     const q=gc>=0?rvQuota(gc):null,cr=gc>=0?rvCardRows(gc,'모집인원'):null;
     return {geo:rvJudgeCard(calc,mk('기하'))[0].tone,cal:rvJudgeCard(calc,mk('미적'))[0].tone,sta:rvJudgeCard(calc,mk('확통'))[0].tone,
       sciOnly:rvJudgeCard(sci,mk('기하'))[0].tone,bothGeo:rvJudgeCard(both,mk('기하'))[0].tone,bothCal:rvJudgeCard(both,mk('미적'))[0].tone,
+      woo:tones(woo,mk('미적',SOCT)),wooSci:tones(woo,mk('기하')),wooNone:tones(woo,mk('확통',SOCT)),hk:tones(hk,mk('미적',SOCT)),
+      koOld:tones(ko,mk('미적'),'디지털헬스케어공학과'),koNew:tones(ko,mk('미적'),'신소재화학과'),koSoc:tones(ko,mk('미적',SOCT),'신소재화학과'),
       gc:gc>=0,gcSt:q&&q.st,gcRows:cr&&cr.rows.length};
   });
   ok(rv1.geo==='none'&&rv1.cal==='good'&&rv1.sta==='none','가산: 미적분 가산은 미적분 선택자에게만 (기하·확통은 해당 없음)');
   ok(rv1.sciOnly==='good'&&rv1.bothGeo==='none'&&rv1.bothCal==='good','가산: 과탐·미적분이 함께 적히면 둘 다 맞아야 적용');
+  ok(rv1.woo==='good,none'&&rv1.wooSci==='good,good'&&rv1.wooNone==='none,none','가산: 줄마다 따로 판정 (우송대 간호: 사탐·미적 학생은 수학 가산만 적용)');
+  ok(rv1.hk==='good','가산: 변경 없는 줄(과탐 없음(동일))은 조건으로 섞지 않음 (한경국립대)');
+  ok(rv1.koOld==='none'&&rv1.koNew==='good'&&rv1.koSoc==='none','가산: 이미 대상이던 학과의 대상 확대는 유리로 세지 않음 (고려대 세종)');
   ok(rv1.gc&&rv1.gcSt!=='pass'&&rv1.gcSt!=='warn'&&rv1.gcRows===0,'대학 공통 카드의 합계 인원을 개별 학과에 붙이지 않음 (가천대 간호학과1)');
   const rv2=await p.evaluate(()=>{
     const i=rvPool()[0],k=keyOf(i);S.rv={};rvSet(k,'dec','상향');rvSet(k,'jh','소신');rReview();

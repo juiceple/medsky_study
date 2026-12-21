@@ -3315,23 +3315,54 @@ function rvProf(){
   return {sc,eg,weak,strong,mathSub:S.math.sub,t:[S.t1.sub,S.t2.sub].filter(Boolean),known:m!=null};
 }
 const RV_CV=['수능반영','가산점','감점','영어','한국사','탐구'];
-function rvJudgeCard(c,P){
+function rvJudgeCard(c,P,un){
   const rows=c.r||[],txt=[c.t,c.s,c.n,...rows.map(r=>r.join(' '))].join(' ');
   const out=[];
   if(!P.known)return [{tone:'check',m:'학생 성적을 입력하면 이 변경이 유리한지 판단해 드려요'}];
   const gain=/신설|추가|확대|상향|증가|부여|완화/.test(c.t||''),loss=/폐지|축소|삭제|감소|하향|제외|강화/.test(c.t||'');
   if(c.c==='가산점'||/가산/.test(c.t||'')){
-    const sci=/과탐|과학탐구|물리|화학|생명과학|지구과학/.test(txt),soc=/사탐|사회탐구|사회·문화|생활과 윤리/.test(txt);
-    const named=[];if(/미적/.test(txt))named.push('미적');if(/기하/.test(txt))named.push('기하');if(/확통|확률과 통계/.test(txt))named.push('확통');
+    /* 가산은 줄(항목)마다 따로 본다: ① 이 줄이 실제로 바뀌었는가(없음→있음 / 있음→없음 / 값 증감, '동일'은 건너뜀)
+       ② 이 줄의 과목이 이 학생에게 해당하는가. 카드 전체의 과목을 한데 묶어 모두 맞아야 한다고 보지 않는다.
+       '대상 모집단위' 줄은 이 학과가 전년에도 대상이었는지(→ 변화 없음) 새로 대상이 됐는지로 본다 */
     const tSci=P.t.some(s=>SCI.includes(s)),tSoc=P.t.some(s=>SOC.includes(s));
-    /* 문구에 적힌 과목만 해당: 미적분 가산은 기하 선택자에게 적용되지 않는다. 탐구와 수학이 함께 적혀 있으면 둘 다 맞아야 한다 */
-    const apps=[],why=[];
-    if(sci!==soc){apps.push(sci?tSci:tSoc);why.push(sci?'과탐 응시':'사탐 응시')}
-    if(named.length){apps.push(named.includes(P.mathSub));why.push(named.join('·')+' 선택')}
-    const app=apps.length?apps.every(Boolean):null,wy=why.join(', ');
-    if(app===true)out.push(gain?{tone:'good',m:`가산점이 이 학생에게 적용돼요 (${wy})`}:loss?{tone:'bad',m:`이 학생에게 적용되던 가산이 줄거나 없어져요 (${wy})`}:{tone:'check',m:`이 학생에게 적용되는 가산 변경이에요 (${wy}) — 방향 확인`});
-    else if(app===false)out.push({tone:'none',m:`가산이 있지만 이 학생 응시 과목에는 해당 없어요`});
-    else out.push({tone:'check',m:'가산점 변경 — 이 학생에게 적용되는지 확인'});
+    const subjOf=s=>{const x=String(s||'');return {sci:/과탐|과학탐구|물리|화학|생명과학|지구과학/.test(x),soc:/사탐|사회탐구|사회·문화|생활과 윤리/.test(x),
+      math:[/미적/.test(x)&&'미적',/기하/.test(x)&&'기하',/확통|확률과 통계/.test(x)&&'확통'].filter(Boolean)}};
+    const appOf=sj=>{const ap=[],why=[];
+      if(sj.sci&&sj.soc){ap.push(tSci||tSoc);why.push('탐구 응시')}else if(sj.sci){ap.push(tSci);why.push('과탐 응시')}else if(sj.soc){ap.push(tSoc);why.push('사탐 응시')}
+      if(sj.math.length){ap.push(sj.math.includes(P.mathSub));why.push(sj.math.join('·')+' 선택')}
+      return ap.length?{ok:ap.every(Boolean),why:why.join(', ')}:null};
+    const noneS=s=>{const x=String(s??'').replace(/\(동일\)|\(변경 없음\)/g,'');return !/\d/.test(x)&&(x.trim()===''||/없음|없어|해당\s*없|미반영/.test(x))};
+    const num=s=>{const m=String(s||'').match(/(\d+(?:\.\d+)?)/);return m?+m[1]:null};
+    const dirOf=(f,tt)=>{const fn=noneS(f),tn=noneS(tt);
+      if(fn&&tn)return 'same';if(fn)return 'gain';if(tn)return 'loss';
+      if(/동일|변경 없음/.test(String(tt)))return 'same';
+      const a=num(f),b=num(tt);if(a!=null&&b!=null)return b>a?'gain':b<a?'loss':'same';return 'unknown'};
+    const unit=chgNorm(un||''),titleSj=subjOf((c.t||'')+' '+(c.s||''));
+    let changed=0;
+    rows.forEach(r=>{
+      const lab=String(r[0]||''),f=r[1],tt=r[2];
+      if(/대상\s*전형|전형\s*대상/.test(lab))return;
+      let dir,sj=subjOf(lab),useTitle=!(sj.sci||sj.soc||sj.math.length);
+      if(/대상\s*(모집단위|학과|계열)/.test(lab)){
+        const inFrom=unit.length>=2&&chgNorm(f).includes(unit),inTo=!unit||(unit.length>=2&&chgNorm(tt).includes(unit))||/전\s*모집단위|자연계열\s*전|전체/.test(String(tt));
+        dir=inFrom?'same':inTo?'gain':'same';
+      }else dir=dirOf(f,tt);
+      if(dir==='same')return;
+      changed++;
+      const ap=appOf(useTitle?titleSj:sj),what=(lab||c.t||'가산점').trim();
+      if(ap&&!ap.ok){out.push({tone:'none',m:`${what} — 이 학생 응시 과목에는 해당 없어요`});return}
+      const wy=ap?` (${ap.why})`:'';
+      if(dir==='gain')out.push(ap?{tone:'good',m:`${what} — 가산이 새로 생기거나 커져요, 이 학생에게 적용돼요${wy}`}:{tone:'check',m:`${what} — 가산이 새로 생기거나 커져요, 적용 여부 확인`});
+      else if(dir==='loss')out.push(ap?{tone:'bad',m:`${what} — 가산이 줄거나 없어져요, 이 학생에게 적용되던 항목이에요${wy}`}:{tone:'check',m:`${what} — 가산이 줄거나 없어져요, 적용 여부 확인`});
+      else out.push({tone:'check',m:`${what} — 변경 방향을 확인해 주세요${wy}`});
+    });
+    if(!rows.length){ /* 줄이 없는 카드: 제목 문구로만 */
+      const sj=titleSj,ap=appOf(sj),wy=ap?` (${ap.why})`:'';
+      if(ap&&!ap.ok)out.push({tone:'none',m:'가산이 있지만 이 학생 응시 과목에는 해당 없어요'});
+      else if(gain&&ap)out.push({tone:'good',m:`가산점이 이 학생에게 적용돼요${wy}`});
+      else if(loss&&ap)out.push({tone:'bad',m:`이 학생에게 적용되던 가산이 줄거나 없어져요${wy}`});
+      else out.push({tone:'check',m:'가산점 변경 — 이 학생에게 적용되는지 확인'});
+    }else if(!changed)out.push({tone:'none',m:'가산점 내용은 이 학과에서 바뀌지 않았어요'});
     return out;
   }
   const SUBJ=[['국어','국어'],['수학','수학'],['영어','영어'],['탐구','탐구']];
@@ -3357,7 +3388,7 @@ function rvConv(i,P){
     if(R.L.length)return {st:'none',s:'변동 없음',t:'이 모집단위의 환산·반영 변경은 요강에 명시되지 않았어요',items:[]};
     return {st:'nodata',s:'–',t:'아직 조사하지 않은 대학이에요',items:[]};
   }
-  const items=[];cards.forEach(([c,own])=>rvJudgeCard(c,P).forEach(j=>items.push({...j,c,own})));
+  const items=[];cards.forEach(([c,own])=>rvJudgeCard(c,P,U[i][1]).forEach(j=>items.push({...j,c,own})));
   const g=items.filter(x=>x.tone==='good').length,b=items.filter(x=>x.tone==='bad').length,ch=items.filter(x=>x.tone==='check').length;
   let st,s;
   if(g&&!b){st='pass';s='학생에게 유리'}else if(b&&!g){st='warn';s='학생에게 불리'}else if(g&&b){st='info';s='유리·불리 혼재'}else if(ch){st='check';s='변경 있음 · 확인'}else{st='none';s='해당 없음'}
