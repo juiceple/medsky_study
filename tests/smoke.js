@@ -207,6 +207,14 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   ok(gp.plain,'담당 표가 없으면 기존처럼 한 줄 목록');
   ok(gp.labs.join('|')==='담당 1 · 2명|담당 2 · 1명|담당 미배정 · 1명','담당 1, 2, 미배정 순으로 묶임(이름 없음)');
 
+  console.log('22. 분교 라인 (v101)');
+  const bg=await p.evaluate(()=>{const g=UNIV_GROUPS.find(x=>x.label==='분교 라인');const have=g.unis.filter(n=>U.some(u=>u[0]===n));return {n:have.length,miss:g.unis.filter(n=>!have.includes(n))}});
+  ok(bg.n>=15,'분교 라인에 포함된 대학이 모집단위와 연결됨 (없는 이름: '+bg.miss.join(',')+')');
+  await p.click('[data-tab=browse]');await p.waitForTimeout(400);
+  ok(await p.evaluate(()=>/분교 라인/.test(document.body.innerText)),'대학 둘러보기에 분교 라인 표시');
+  await p.click('[data-tab=chart]');await p.waitForSelector('#chMetro');
+  ok(await p.evaluate(()=>{CH.metro=false;rChart();return /분교 라인/.test(document.getElementById('chartWrap').innerText)}),'성적대 위치에 분교 라인 표시');
+
   console.log('\n오류:',errs.length?errs:'없음');
   await b.close();
   if(fail||errs.length){console.log(`\n실패 ${fail}건`);process.exit(1)}
