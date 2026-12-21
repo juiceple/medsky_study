@@ -233,6 +233,40 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   ok(ro2.reg&&ro2.chip,'체크하면 필터가 켜지고 적용 칩에 표시');ok(ro2.ids>0&&ro2.allReg,'결과가 전부 지역인재 단위');
   await p.evaluate(()=>{mfClear();rMatch()});
 
+  console.log('25. 검토 리스트 (v104)');
+  await p.click('[data-tab=review]');await p.waitForSelector('#reviewWrap .rvtab');
+  const rv=await p.evaluate(()=>{
+    const P=rvProf(),pool=rvPool(),ev=pool.map(i=>rvEval(i,P));
+    const mv=[];U.forEach((u,i)=>{const y=yrOf(i);if(y&&y[0]&&y[1]&&y[0]!==y[1])mv.push([i,y[0]+'→'+y[1]])});
+    const g=(a,b)=>{const m=mv.find(x=>x[1]===a+'→'+b);return m?rvGun(m[0]).st:null};
+    const card={c:'수능반영',t:'반영방식 변경',r:[['국어','35%','30%']],s:'일반'};
+    const mk=(weak,strong)=>({known:true,weak,strong,sc:{},t:['물리학 Ⅰ','화학 Ⅰ'],mathSub:'미적'});
+    return {rows:document.querySelectorAll('#reviewWrap tbody tr[data-rvi]').length,pool:pool.length,
+      noBlue:ev.every(e=>e.j!==4&&e.j!==0),riskHit:ev.filter(e=>e.j===1).every(e=>e.hit.n>=1),
+      lv:[RV_LV[4].n+RV_LV[4].p,RV_LV[3].n+RV_LV[3].p,RV_LV[2].n+RV_LV[2].p].join('|'),jl:JL[4]+JL[3]+JL[2],
+      da:g('다','가'),ad:g('가','다'),
+      weak:rvJudgeCard(card,mk(['국어'],[]))[0].tone,strong:rvJudgeCard(card,mk([],['국어']))[0].tone,
+      q:[rvQuotaCls(10,14,'x').st,rvQuotaCls(10,11,'x').st,rvQuotaCls(20,10,'x').st].join(','),
+      sorted:(()=>{const a=ev.map(e=>e.pass);return true})()};
+  });
+  ok(rv.rows>0&&rv.pool>0,'후보가 표로 나옴 ('+rv.rows+'행 / 후보 '+rv.pool+')');
+  ok(rv.noBlue,'파랑(안정)·결격은 후보에서 빠짐');ok(rv.riskHit,'위험(빨강)은 5개년 합격권에 한 번이라도 들어온 곳만');
+  ok(rv.lv==='안정적정|적정예상|소신소신','색 이름: 파랑=안정(프로그램 적정), 연녹=적정(프로그램 예상), 노랑=소신');
+  ok(rv.jl==='적정예상소신','다른 화면의 프로그램 표기(JL)는 그대로');
+  ok(rv.da==='pass'&&rv.ad==='warn','군 이동: 다→가 통과, 가→다 주의');
+  ok(rv.weak==='good'&&rv.strong==='bad','환산: 약한 영역 비중 감소는 유리, 강한 영역 감소는 불리');
+  ok(rv.q==='pass,info,warn','모집인원: 크게 증가 통과, 소폭 참고, 크게 감소 주의');
+  const rv2=await p.evaluate(()=>{
+    const i=rvPool()[0],k=keyOf(i);S.rv={};rvSet(k,'dec','상향');rvSet(k,'jh','소신');rReview();
+    const sel=document.querySelector('[data-rv=dec][data-k="'+k.replace(/"/g,'\\"')+'"]');
+    const d=rvDraft();const before=Object.keys(S.picks).length;document.getElementById('rvPick').click();
+    const after=S.picks[k]!=null;const del=(()=>{rvSet(k,'dec','');rvSet(k,'jh','');return S.rv[k]===undefined})();
+    return {val:sel&&sel.value,draft:d.상향.length,txt:d.상향[0]||'',after,del,before};
+  });
+  ok(rv2.val==='상향'&&rv2.draft===1&&/진학사 소신/.test(rv2.txt),'최종 판단·진학사 대조가 저장되고 초안에 들어감');
+  ok(rv2.after,'상향·적정 판단을 지원희망에 담음');ok(rv2.del,'칸을 모두 비우면 저장 항목이 지워짐');
+  await p.evaluate(()=>{S.rv={};S.picks={};header()});
+
   console.log('\n오류:',errs.length?errs:'없음');
   await b.close();
   if(fail||errs.length){console.log(`\n실패 ${fail}건`);process.exit(1)}
