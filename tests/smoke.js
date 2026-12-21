@@ -292,7 +292,7 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
 
   console.log('26. 검토 리스트 조건·필터 (v105)');
   const c5=await p.evaluate(async()=>{
-    S.rvc=undefined;const c=rvc();const o={};
+    S.rvc=undefined;const c=rvc();c.near=0;const o={};
     o.base=rvCand().list.length;
     /* 입력 분류 */
     o.cls=['연대','서성한','경영학과','의대','자연계','인문','의예과','엉뚱한말'].map(t=>{const r=rvClass(t);return r?r.k+':'+(Array.isArray(r.v)?r.v.length:r.v):'-'}).join('|');
@@ -314,6 +314,13 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   ok(c5.cls==='sc:연세대|grp:3|mj:경영학과|ct:의대|tr:자연|tr:인문|ct:의대|-'.replace('mj:경영학과','-'),'입력 분류: 대학 별칭·라인·구분·계열 구분 ('+c5.cls+')');
   ok(c5.line==='서성한/서연고/','상·하한선 글에서 라인 찾기 ('+c5.line+')');
   ok(c5.hopeOnly>0&&c5.hopeUniv,'희망 대학만 후보로 남음 ('+c5.hopeOnly+')');
+  const c8=await p.evaluate(()=>{const c=rvc();c.sc=[];c.mj=[];c.open=0;
+    const univ=[...new Set(rvCand().list.map(i=>U[i][0]))];
+    /* 후보가 하나도 없는 대학을 찾아 희망으로 둔다 */
+    const lv=rvLevels();const cand=Object.keys(lv).find(n=>!univ.includes(n)&&lv[n]<5&&lv[n]>1&&!isPro(U.find(u=>u[0]===n)));
+    c.sc=[rvUn(cand)];c.near=1;const r=rvCand();const o={sch:cand,n:r.near.size,ok:[...r.near.keys()].every(i=>[2,3].includes(B[basis][i][0])&&!r.c.sc.includes(rvUn(U[i][0]))),has:r.nearSch.length};
+    c.near=0;o.off=rvCand().near.size;c.sc=[];c.near=undefined;return o});
+  ok(c8.n>0&&c8.ok&&c8.has===1&&c8.off===0,'희망 대학이 막히면 근처 소신·적정 대학을 대신 제안, 끄면 사라짐 ('+c8.sch+' → '+c8.n+')');
   ok(c5.hopeMj>0&&c5.hopeMj<c5.hopeOnly&&c5.hopeMjOk,'희망 대학+학과는 둘 다 맞는 곳만 ('+c5.hopeMj+')');
   ok(c5.open===c5.base&&c5.openHope===c5.hopeMj,'희망 밖 제안 켜면 전체가 나오고 희망 표시는 그대로 ('+c5.open+'/'+c5.base+')');
   ok(c5.xOk&&c5.xN<c5.base,'비희망 학과·계열은 빠짐');
