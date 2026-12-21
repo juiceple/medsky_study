@@ -290,6 +290,73 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   ok(rv2.after,'상향·적정 판단을 지원희망에 담음');ok(rv2.del,'칸을 모두 비우면 저장 항목이 지워짐');
   await p.evaluate(()=>{S.rv={};S.picks={};header()});
 
+  console.log('26. 검토 리스트 조건·필터 (v105)');
+  const c5=await p.evaluate(async()=>{
+    S.rvc=undefined;const c=rvc();const o={};
+    o.base=rvCand().list.length;
+    /* 입력 분류 */
+    o.cls=['연대','서성한','경영학과','의대','자연계','인문','의예과','엉뚱한말'].map(t=>{const r=rvClass(t);return r?r.k+':'+(Array.isArray(r.v)?r.v.length:r.v):'-'}).join('|');
+    o.line=rvLineText('서성한 정도, 최소 지거국')+'/'+rvLineText('연대까지')+'/'+rvLineText('아무데나');
+    /* 희망 대학+학과 */
+    rvAddText(c,0,'연대, 고대');const h1=rvCand();o.hopeOnly=h1.list.length;o.hopeUniv=h1.list.every(i=>['연세대','고려대'].includes(rvUn(U[i][0])));
+    rvAddText(c,0,'경영');const h2=rvCand();o.hopeMj=h2.list.length;o.hopeMjOk=h2.list.every(i=>/경영/.test(U[i][1]));
+    c.open=1;const h3=rvCand();o.open=h3.list.length;o.openHope=h3.hope.size;
+    c.open=0;c.sc=[];c.mj=[];
+    /* 비희망 */
+    rvAddText(c,1,'인문, 사범');const x=rvCand();o.xOk=x.list.every(i=>U[i][7]!=='인문'&&!/사범/.test(U[i][1]));o.xN=x.list.length;
+    c.xt=[];c.xm=[];
+    /* 상한선·하한선 */
+    c.ceil='서성한';const cl=rvCand().list;const lo=rvLineRange(rvLineOf('서성한')).lo;o.ceilOk=cl.every(i=>catOf(U[i])!=='일반대'||!(rvLevels()[U[i][0]]<lo));o.ceilN=cl.length;
+    c.ceil='';c.floor='중경외시';const fl=rvCand().list;const hi=rvLineRange(rvLineOf('중경외시')).hi;o.floorOk=fl.every(i=>catOf(U[i])!=='일반대'||!(rvLevels()[U[i][0]]>hi));o.floorN=fl.length;
+    c.floor='';o.back=rvCand().list.length;
+    return o;
+  });
+  ok(c5.cls==='sc:연세대|grp:3|mj:경영학과|ct:의대|tr:자연|tr:인문|ct:의대|-'.replace('mj:경영학과','-'),'입력 분류: 대학 별칭·라인·구분·계열 구분 ('+c5.cls+')');
+  ok(c5.line==='서성한/서연고/','상·하한선 글에서 라인 찾기 ('+c5.line+')');
+  ok(c5.hopeOnly>0&&c5.hopeUniv,'희망 대학만 후보로 남음 ('+c5.hopeOnly+')');
+  ok(c5.hopeMj>0&&c5.hopeMj<c5.hopeOnly&&c5.hopeMjOk,'희망 대학+학과는 둘 다 맞는 곳만 ('+c5.hopeMj+')');
+  ok(c5.open===c5.base&&c5.openHope===c5.hopeMj,'희망 밖 제안 켜면 전체가 나오고 희망 표시는 그대로 ('+c5.open+'/'+c5.base+')');
+  ok(c5.xOk&&c5.xN<c5.base,'비희망 학과·계열은 빠짐');
+  ok(c5.ceilOk&&c5.ceilN<c5.back,'상한선보다 어려운 대학은 빠짐 ('+c5.ceilN+'/'+c5.back+')');
+  ok(c5.floorOk&&c5.floorN<c5.back,'하한선보다 쉬운 대학은 빠짐 ('+c5.floorN+'/'+c5.back+')');
+  const c6=await p.evaluate(()=>{
+    const o={};S.rvc=undefined;RVS.reg={};RVS.seoul=0;RVS.st={g:0,q:0,c:0,t:0};RVS.stMode='all';RVS.min=0;RVS.lim=9999;rReview();
+    const rows=()=>[...document.querySelectorAll('#reviewWrap tbody tr[data-rvi]')].map(r=>+r.dataset.rvi);
+    o.all=rows().length;
+    RVS.seoul=1;rReview();const sr=rows();o.seoul=sr.length;o.seoulOk=sr.every(i=>U[i][5]==='서울');
+    RVS.seoul=0;const reg=U[rows()[0]][5];RVS.reg={[reg]:1};rReview();o.regOk=rows().every(i=>U[i][5]===reg);o.reg=rows().length;
+    RVS.reg={};RVS.st.g=1;RVS.st.t=1;RVS.stMode='all';rReview();const both=rows();o.both=both.length;o.bothOk=both.every(i=>{const e=rvEval(i,rvProf());return e.g.st==='pass'&&e.t.st==='pass'});
+    RVS.stMode='any';rReview();const any=rows();o.any=any.length;o.anyOk=any.every(i=>{const e=rvEval(i,rvProf());return e.g.st==='pass'||e.t.st==='pass'});
+    RVS.stMode='all';RVS.st={g:0,q:0,c:0,t:0};RVS.nowarn=1;rReview();o.nowarn=rows().every(i=>rvEval(i,rvProf()).warn===0);RVS.nowarn=0;
+    o.regBox=document.querySelectorAll('[data-rvreg]').length>3;o.stBox=document.querySelectorAll('[data-rvf^="st."]').length===4;
+    RVS.min=1;RVS.lim=150;rReview();return o;
+  });
+  ok(c6.seoul>0&&c6.seoul<c6.all&&c6.seoulOk,'인서울만: 서울 소재 대학만 ('+c6.seoul+'/'+c6.all+')');
+  ok(c6.regOk&&c6.reg>0&&c6.reg<c6.all,'시·도 칩으로 지역 거르기');
+  ok(c6.regBox&&c6.stBox,'지역 칩·검토 단계 체크박스가 그려짐');
+  ok(c6.bothOk&&c6.anyOk&&c6.any>=c6.both,'검토 단계 중복 체크: 모두 통과 / 하나라도 통과 ('+c6.both+' ≤ '+c6.any+')');
+  ok(c6.nowarn,'주의 있는 곳 제외');
+  const c7=await p.evaluate(async()=>{
+    /* 진단서 읽기: 홈페이지 밖에서는 규칙, 안에서는 AI 응답(가짜)을 쓴다 */
+    const o={};
+    window.MEDSKY_ONBOARDING={id:'ob1',form:{desiredSchools:'연대, 고대, 어딘가대',desiredMajors:'경영, 컴퓨터',dislikedMajors:'사범, 인문계',ceiling:'서성한',floor:'지거국 정도'}};S.onboardingId='ob1';
+    S.rvc=undefined;await rvcAI();let c=rvc();
+    o.rule=c.sc.join(',')+'|'+c.mj.join(',')+'|'+c.xm.join(',')+'|'+c.xt.join(',')+'|'+c.ceil+'|'+c.floor+'|'+c.unclear.join(',');
+    window.MEDSKY_ONBOARDING_ID='ob1';let sent=null;const of=window.fetch;
+    window.fetch=async(u,i)=>{sent={u,b:JSON.parse(i.body)};return {ok:true,json:async()=>({ok:true,cond:{schools:['서성한','성대'],majors:['경영'],xMajors:['사범'],track:['자연'],xTrack:[],cats:['의대'],xCats:[],ceiling:'서성한',floor:'없는라인',unclear:['되도록 서울']}})}};
+    S.rvc=undefined;await rvcAI();c=rvc();
+    o.ai=c.sc.join(',')+'|'+c.mj+'|'+c.xm+'|'+c.tr+'|'+c.ct+'|'+c.ceil+'|['+c.floor+']|'+c.unclear.join(',');
+    o.req=sent&&sent.u+' '+sent.b.onboardingId+' '+(sent.b.groups.includes('서성한')?'g':'-')+(sent.b.cats.includes('의대')?'c':'-');
+    window.fetch=async()=>({ok:false,json:async()=>({ok:false,message:'한도'})});
+    S.rvc=undefined;await rvcAI();c=rvc();o.fail=c.sc.length>0&&/규칙/.test(RVC_MSG);
+    window.fetch=of;delete window.MEDSKY_ONBOARDING_ID;delete window.MEDSKY_ONBOARDING;S.rvc=undefined;S.onboardingId=undefined;
+    return o;
+  });
+  ok(c7.rule==='연세대,고려대|경영,컴퓨터|사범|인문|서성한|지거국|어딘가대','진단서 규칙 읽기: 대학·학과·비희망·상하한선, 못 알아본 대학은 확인 필요 ('+c7.rule+')');
+  ok(/^서강대,성균관대,한양대\|경영\|사범\|자연\|의대\|서성한\|\[\]\|되도록 서울$/.test(c7.ai),'AI 응답 반영: 라인 확장·계열·구분, 목록에 없는 라인은 버림 ('+c7.ai+')');
+  ok(/condition-parse ob1 gc/.test(c7.req),'AI에는 진단서 id·라인 목록·구분 목록만 보냄 ('+c7.req+')');
+  ok(c7.fail,'AI 실패하면 규칙으로 대신 읽음');
+
   console.log('\n오류:',errs.length?errs:'없음');
   await b.close();
   if(fail||errs.length){console.log(`\n실패 ${fail}건`);process.exit(1)}
