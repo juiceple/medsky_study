@@ -215,6 +215,18 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   await p.click('[data-tab=chart]');await p.waitForSelector('#chMetro');
   ok(await p.evaluate(()=>{CH.metro=false;rChart();return /분교 라인/.test(document.getElementById('chartWrap').innerText)}),'성적대 위치에 분교 라인 표시');
 
+  console.log('23. 지역인재 조사 표시 (v102)');
+  const rg=await p.evaluate(()=>{
+    const miss=Object.keys(REGT).filter(k=>!KEYIDX.has(k));
+    const i=idxOf('충남대학교|의예과[지역]|가'),u=U[i];const html=trkTag(u);const box=regInfo(u);
+    const gen=U.find(x=>x[0]==='충남대학교'&&!/\[지역\]/.test(x[1]));
+    const sn=U.find(x=>x[0]==='서울대학교'&&/\[지역\]/.test(x[1]));
+    return {miss,cap:box&&box.cap,req:box&&box.req,tip:/지역인재 모집인원 20명/.test(html)&&/충청권/.test(html),gen:regInfo(gen),sn:sn?regInfo(sn):null};
+  });
+  ok(rg.miss.length<=0,'REGT 키가 모두 모집단위와 연결됨 (없음: '+rg.miss.join(',')+')');
+  ok(rg.cap===20&&/충청권/.test(rg.req)&&rg.tip,'충남대 의예과[지역]에 모집인원 20명·충청권 자격 표시');
+  ok(rg.gen===null&&rg.sn===null,'일반 단위·서울대 지역균형에는 표시 안 함');
+
   console.log('\n오류:',errs.length?errs:'없음');
   await b.close();
   if(fail||errs.length){console.log(`\n실패 ${fail}건`);process.exit(1)}
