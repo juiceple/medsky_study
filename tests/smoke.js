@@ -256,6 +256,20 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   ok(rv.da==='pass'&&rv.ad==='warn','군 이동: 다→가 통과, 가→다 주의');
   ok(rv.weak==='good'&&rv.strong==='bad','환산: 약한 영역 비중 감소는 유리, 강한 영역 감소는 불리');
   ok(rv.q==='pass,info,warn','모집인원: 크게 증가 통과, 소폭 참고, 크게 감소 주의');
+  const rv1=await p.evaluate(()=>{
+    const mk=(m,ts)=>({known:true,weak:[],strong:[],sc:{},t:ts||['물리학 Ⅰ','화학 Ⅰ'],mathSub:m});
+    const calc={c:'가산점',t:'미적분 가산점 신설',r:[['미적분','없음','3%']],s:'미적분 선택자 가산'};
+    const sci={c:'가산점',t:'과탐 가산점 신설',r:[['과탐','없음','3%']],s:'x'};
+    const both={c:'가산점',t:'과탐·미적분 가산점 신설',r:[['과탐·미적분','없음','3%']],s:'x'};
+    const gc=U.findIndex(u=>u[0]==='가천대학교'&&/^간호학과1/.test(u[1]));
+    const q=gc>=0?rvQuota(gc):null,cr=gc>=0?rvCardRows(gc,'모집인원'):null;
+    return {geo:rvJudgeCard(calc,mk('기하'))[0].tone,cal:rvJudgeCard(calc,mk('미적'))[0].tone,sta:rvJudgeCard(calc,mk('확통'))[0].tone,
+      sciOnly:rvJudgeCard(sci,mk('기하'))[0].tone,bothGeo:rvJudgeCard(both,mk('기하'))[0].tone,bothCal:rvJudgeCard(both,mk('미적'))[0].tone,
+      gc:gc>=0,gcSt:q&&q.st,gcRows:cr&&cr.rows.length};
+  });
+  ok(rv1.geo==='none'&&rv1.cal==='good'&&rv1.sta==='none','가산: 미적분 가산은 미적분 선택자에게만 (기하·확통은 해당 없음)');
+  ok(rv1.sciOnly==='good'&&rv1.bothGeo==='none'&&rv1.bothCal==='good','가산: 과탐·미적분이 함께 적히면 둘 다 맞아야 적용');
+  ok(rv1.gc&&rv1.gcSt!=='pass'&&rv1.gcSt!=='warn'&&rv1.gcRows===0,'대학 공통 카드의 합계 인원을 개별 학과에 붙이지 않음 (가천대 간호학과1)');
   const rv2=await p.evaluate(()=>{
     const i=rvPool()[0],k=keyOf(i);S.rv={};rvSet(k,'dec','상향');rvSet(k,'jh','소신');rReview();
     const sel=document.querySelector('[data-rv=dec][data-k="'+k.replace(/"/g,'\\"')+'"]');
