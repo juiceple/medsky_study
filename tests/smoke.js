@@ -233,6 +233,10 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   ok(ro2.reg&&ro2.chip,'체크하면 필터가 켜지고 적용 칩에 표시');ok(ro2.ids>0&&ro2.allReg,'결과가 전부 지역인재 단위');
   await p.evaluate(()=>{mfClear();rMatch()});
 
+  console.log('25. 보고서 상세 카드 모집 인원 (v105)');
+  const mi=await p.evaluate(()=>{const i=U.findIndex(u=>/^(가|나|다)$/.test(u[3])&&u[4]>=10);const html=rpApp(i,gunOf(U[i]),0,true,false);return {cap:U[i][4],has:/<small>모집 인원<\/small><b>\d+명<\/b>/.test(html)&&html.includes('<b>'+U[i][4]+'명</b>'),f5:/rp-figs f5/.test(html)}});
+  ok(mi.has&&mi.f5,'지원 상세 카드에 모집 인원 '+mi.cap+'명 표시(5칸)');
+
   console.log('\n오류:',errs.length?errs:'없음');
   await b.close();
   if(fail||errs.length){console.log(`\n실패 ${fail}건`);process.exit(1)}
