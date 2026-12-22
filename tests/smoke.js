@@ -237,6 +237,28 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   const mi=await p.evaluate(()=>{const i=U.findIndex(u=>/^(가|나|다)$/.test(u[3])&&u[4]>=10);const html=rpApp(i,gunOf(U[i]),0,true,false);return {cap:U[i][4],has:/<small>모집 인원<\/small><b>\d+명<\/b>/.test(html)&&html.includes('<b>'+U[i][4]+'명</b>'),f5:/rp-figs f5/.test(html)}});
   ok(mi.has&&mi.f5,'지원 상세 카드에 모집 인원 '+mi.cap+'명 표시(5칸)');
 
+  console.log('26. 관심 대학 (v109)');
+  const fv=await p.evaluate(()=>{
+    S.fav=[];header();
+    const names=[...new Set(U.map(u=>u[0]))];const n1=names.find(x=>x==='경희대학교')||names[0],n2=names.find(x=>x==='중앙대학교')||names[1];
+    go('browse');const star1=!!document.querySelector('#browseWrap .favb[data-fav]');
+    favToggle(n1);favToggle(n2);
+    const bar=document.getElementById('favN').textContent;
+    go('chart');CH.q='';CH.incEtc=true;rChart();const star2=!!document.querySelector('#chartWrap .favb.sm[data-fav]');
+    go('fav');const cards=document.querySelectorAll('#favWrap .fvc').length;const txt=document.getElementById('favWrap').innerText;
+    const tabIdx=[...document.querySelectorAll('.tabbar .tab')].map(b=>b.dataset.tab).slice(0,3).join();
+    // 별 클릭으로 해제
+    document.querySelector('#favWrap .fvx').click();const left=document.querySelectorAll('#favWrap .fvc').length;
+    const saved=JSON.parse(JSON.stringify(S)).fav.length;
+    favToggle(n1);S.fav=[];header();rFav();
+    return {star1,star2,bar,cards,hasName:txt.includes(n1)&&txt.includes(n2),tabIdx,left,saved,empty:/아직 담은 관심 대학이 없어요/.test(document.getElementById('favWrap').innerText)};
+  });
+  ok(fv.star1&&fv.star2,'대학 둘러보기·성적대 위치에 ☆ 표시');
+  ok(fv.bar==='2'&&fv.cards===2&&fv.hasName,'담으면 탭 배지 2, 관심 대학 탭에 카드 2장');
+  ok(fv.tabIdx==='student,fav,browse','관심 대학 탭이 학생 정보 옆');
+  ok(fv.left===1&&fv.saved===1,'카드 ★를 누르면 빠지고 학생 데이터에 저장');
+  ok(fv.empty,'비면 안내 문구');
+
   console.log('\n오류:',errs.length?errs:'없음');
   await b.close();
   if(fail||errs.length){console.log(`\n실패 ${fail}건`);process.exit(1)}
