@@ -500,7 +500,7 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
     const pg=()=>document.querySelector('.rp-apppage');
     if(!pg()){return {none:true}}
     o.tabs=pg().querySelectorAll('[data-rptab]').length;o.secs=pg().querySelectorAll('.rp-sxp').length;
-    o.rv4=pg().querySelectorAll('.rp-sg').length;o.rvCards=pg().querySelectorAll('.rp-rv').length;
+    o.rv4=pg().querySelectorAll('.rp-sg').length;o.cmp3=pg().querySelectorAll('.rp-sxp.on .stu-inl svg').length;o.rvCards=pg().querySelectorAll('.rp-rv').length;
     o.one=pg().querySelectorAll('.rp-sxp.on').length;
     const x=pg().querySelector('[data-rpblkx$="|rv2"]');o.hasX=!!x;x&&x.click();
     o.afterX=pg().querySelectorAll('.rp-rv').length;
@@ -516,7 +516,7 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   if(pt.none)ok(true,'(최종 지원·후보가 없어 건너뜀)');
   else{
     ok(pt.tabs===6&&pt.secs===6&&pt.one===1,'상세 장이 탭 6개·섹터 6개로 나뉘고 화면에는 한 섹터만 보임');
-    ok(pt.rv4===4&&pt.rvCards===3,'1번에 검토 ①~④ 신호등, 4번에 ①②③ 상세');
+    ok(pt.rv4===0&&pt.rvCards===3&&pt.cmp3===2,'1번에는 검토 신호등 없이 3개년 경쟁률·누백 그래프, 4번에 ①②③ 상세');
     ok(pt.afterX===2&&pt.restore&&pt.back===3,'✕ 로 한 모집단위에서만 빼고, 다시 넣을 수 있음');
     ok(pt.hbGone&&pt.sx6Gone,'왼쪽 체크로 학생부 반영·섹터 전체를 모든 장에서 뺄 수 있음');
   }
@@ -530,7 +530,7 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
     /* 검토 판정 칩: 눌러서 바꾸기 */
     const c0=pg().querySelector('[data-rprf$="|3"] b').textContent;pg().querySelector('[data-rprf$="|3"]').click();
     o.chipChanged=pg().querySelector('[data-rprf$="|3"] b').textContent!==c0;
-    o.rfAll=[1,2,3,4].every(n=>/참고/.test(pg().querySelector('.rp-sg:nth-child('+n+') .rp-ref').textContent))&&/예측일 뿐/.test(pg().textContent);
+    o.rfAll=(()=>{const a=[...pg().querySelectorAll('.rp-rv .rp-ref')];return a.length>=2&&a.every(x=>/참고/.test(x.textContent))})();
     /* 검토 한 줄 수정 */
     let el=pg().querySelector('[data-rped$="|rf2"]');el.textContent='직접 쓴 검토 ② 문장';el.dispatchEvent(new Event('input',{bubbles:true}));
     rReport();o.kept=pg().textContent.includes('직접 쓴 검토 ② 문장');
