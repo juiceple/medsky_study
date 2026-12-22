@@ -177,6 +177,29 @@ h2.sec{margin:22px 0 6px;font-size:16px;color:var(--navy2);display:flex;align-it
 .chd .pos{font-weight:700}
 .chhow{margin:8px 2px 0}.chhow summary{cursor:pointer;color:var(--ink2);font-size:12.5px;font-weight:600;list-style:none}.chhow summary::-webkit-details-marker{display:none}.chhow .intro{margin:6px 0 0}
 /* v30 cards / filters */
+/* 관심 대학 */
+.ucard{position:relative}
+.favb{position:absolute;right:8px;top:6px;z-index:2;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:17px;line-height:1;color:var(--muted);cursor:pointer;background:transparent;transition:transform .12s,background .12s}
+.favb:hover{background:var(--line2);transform:scale(1.12)}.favb.on{color:#e8a200}
+.favb.sm{position:static;display:inline-grid;width:22px;height:22px;font-size:15px;vertical-align:-3px;margin-right:2px}
+.fvh{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:4px 0 14px}.fvh h2{margin:0;font-size:22px}.fvh p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.fvsum{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}.fvsum div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 16px;min-width:96px}.fvsum small{display:block;font-size:11.5px;color:var(--muted)}.fvsum b{font-size:20px;font-weight:800}
+.fvadd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}.fvadd input{width:240px}
+.fvsec{margin:0 0 22px}.fvsh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 10px}.fvsb{align-self:stretch;width:5px;border-radius:3px;background:var(--navy2,#c0562a);min-height:22px}.fvsh h3{margin:0;font-size:18px}.fvsh small{color:var(--muted);font-size:12.5px}.fvsh .gsum{margin-left:4px}
+.fvc .fvtags .fvgrp{background:#eef2ff;color:#3730a3}
+.fvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.fvc{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--bc,var(--line));border-radius:14px;padding:14px 16px 12px;display:flex;flex-direction:column;gap:9px;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:box-shadow .15s,transform .15s}
+.fvc:hover{box-shadow:0 8px 22px rgba(0,0,0,.10);transform:translateY(-2px)}
+.fvc .utop{display:flex;gap:11px;align-items:center}.fvc .av{flex:none;min-width:46px;height:46px;padding:0 5px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:800;text-align:center;line-height:1.1;background:var(--ac,#555)}
+.fvc .nm{font-weight:800;font-size:16px;line-height:1.25}.fvc .usub{display:flex;gap:5px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:3px}
+.fvc .fvx{position:static;margin-left:auto;align-self:flex-start;cursor:pointer;font-size:21px;color:#e8a200;width:30px;height:30px;border-radius:50%;display:grid;place-items:center}.fvc .fvx:hover{background:var(--line2)}
+.fvc .mini{display:flex;height:9px;border-radius:5px;overflow:hidden;background:var(--line2)}
+.fvc .unums{display:flex;gap:16px}.fvc .unums div{font-size:11px;color:var(--muted);line-height:1.2}.fvc .unums b{display:block;font-size:19px;font-weight:800}
+.fvc .fvtags{display:flex;gap:6px;flex-wrap:wrap;align-content:flex-start}.fvc .fvtags span{font-size:11.5px;padding:2px 9px;border-radius:999px;background:var(--line2);color:var(--ink2);font-weight:600}
+.fvc .fvtags .p-s{background:var(--j4s);color:var(--j4)}.fvc .fvtags .p-a{background:var(--j3s);color:var(--j3)}.fvc .fvtags .p-u{background:var(--j2s);color:var(--j2)}.fvc .fvtags .fvchg{background:#fff4e0;color:#a05a00}
+.fvc textarea{width:100%;box-sizing:border-box;min-height:42px;resize:vertical;font-size:12.5px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg,var(--panel));color:var(--ink)}
+.fvc .fvbtn{display:flex;gap:8px;margin-top:2px}.fvc .fvbtn .btn{flex:1}
+.fvempty{text-align:center;padding:54px 20px;background:var(--panel);border:1px dashed var(--line);border-radius:16px;color:var(--muted)}.fvempty b{display:block;font-size:17px;color:var(--ink);margin-bottom:6px}
 .ucard .utop{display:flex;gap:10px;align-items:center}
 .ucard .av{flex:none;min-width:44px;height:44px;padding:0 5px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;text-align:center;line-height:1.1;background:var(--ac,#555)}
 .ucard .usub{font-size:12px;color:var(--muted);margin-top:3px;display:flex;gap:5px;align-items:center;flex-wrap:wrap}
@@ -704,6 +727,8 @@ table.dt{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}
 .rvn{min-width:170px}.rvn small{display:block}.rvj{white-space:nowrap}.rvj .rvpg{display:block;margin:2px 0 0}
 .rvlink{all:unset;cursor:pointer;line-height:1.4}.rvlink:hover{text-decoration:underline}
 .rvt{all:unset;cursor:pointer;width:22px;height:22px;text-align:center;line-height:22px;border:1px solid var(--line);border-radius:5px;font-weight:700;color:var(--ink2)}
+.rvck{cursor:pointer}.rvck:hover{outline:2px solid var(--brand,#4f46e5);outline-offset:-2px}.rvck:focus-visible{outline:2px solid var(--brand,#4f46e5);outline-offset:-2px}
+.rvwov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:900;display:flex;align-items:center;justify-content:center;padding:14px}.rvwm{background:var(--panel,#fff);border-radius:12px;max-width:760px;width:100%;max-height:calc(100dvh - 28px);display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.3)}.rvwh{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}.rvwh small{display:block;color:var(--muted);font-size:12px}.rvwbody{padding:12px 16px 16px;overflow:auto;font-size:13px;line-height:1.65}.rvwb{margin:0 0 12px}.rvwb h5{margin:0 0 4px;font-size:13.5px}.rvwb p{margin:0 0 3px}.rvokc{color:var(--ok)}.rvwbody table{width:100%;margin:8px 0}
 .rvc{min-width:112px;max-width:150px}.rvc small{white-space:normal}
 .rvb{display:inline-block;font-size:11px;font-weight:800;padding:1px 7px;border-radius:9px;margin-right:4px}
 .rvb.pass{background:var(--oks);color:var(--ok)}.rvb.warn{background:var(--j1s);color:var(--j1)}.rvb.info{background:var(--line2);color:var(--ink2)}.rvb.check{background:var(--j2s);color:var(--j2)}.rvx{color:var(--muted);font-size:12px}
@@ -745,6 +770,7 @@ table.dt{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}
 </header>
 <nav class="tabbar" role="tablist">
   <button class="tab" role="tab" data-tab="student">학생 정보</button>
+  <button class="tab" role="tab" data-tab="fav">관심 대학 <span class="badge-n" id="favN" hidden></span></button>
   <button class="tab" role="tab" data-tab="browse">대학 둘러보기</button>
   <button class="tab" role="tab" data-tab="chart">성적대 위치</button>
   <button class="tab" role="tab" data-tab="match">정밀 매칭 도구</button>
@@ -787,6 +813,8 @@ table.dt{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}
   <aside class="sside" id="sumBox"></aside>
   </div>
 </section>
+
+<section class="page" id="p-fav"><div class="wrap" id="favWrap"></div></section>
 
 <section class="page" id="p-browse"><div class="wrap" id="browseWrap"></div></section>
 
@@ -1469,7 +1497,7 @@ function funkOf(i){
 const funkHtml=f=>`<span class="fk ${f.badgeClass}">${f.category}</span>`;
 
 /* ===== student state ===== */
-const BLANK=()=>({id:null,name:'',kor:{sub:'화작',s:null},math:{sub:'확통',s:null},eng:null,hist:null,t1:{sub:SCI[0],s:null},t2:{sub:SCI[1],s:null},lang:{sub:'',g:null},memoReq:'',memoCon:'',memoPri:'',naesin:{},qual:{},picks:{},finals:{},notes:{},report:{},mfPresets:[],rv:{}});
+const BLANK=()=>({id:null,name:'',kor:{sub:'화작',s:null},math:{sub:'확통',s:null},eng:null,hist:null,t1:{sub:SCI[0],s:null},t2:{sub:SCI[1],s:null},lang:{sub:'',g:null},memoReq:'',memoCon:'',memoPri:'',naesin:{},qual:{},picks:{},finals:{},notes:{},report:{},mfPresets:[],rv:{},fav:[],favNote:{}});
 let S=BLANK();
 let basis='all';
 function scoresFromFile(sc){
@@ -1669,11 +1697,71 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeColFilter();cl
 /* ===== tabs ===== */
 let tab='browse';
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+/* ===== 관심 대학 (학생별) ===== */
+const favList=()=>S.fav||(S.fav=[]);
+const favHas=n=>favList().includes(n);
+const favStar=(n,sm)=>`<span class="favb${sm?' sm':''}${favHas(n)?' on':''}" data-fav="${esc(n)}" role="button" tabindex="0" aria-pressed="${favHas(n)}" title="${favHas(n)?'관심 대학에서 빼기':'관심 대학에 담기'}">${favHas(n)?'★':'☆'}</span>`;
+function favToggle(n){
+  const L=favList(),k=L.indexOf(n);
+  if(k>=0){L.splice(k,1)}else{L.push(n)}
+  document.querySelectorAll('[data-fav]').forEach(el=>{if(el.dataset.fav!==n||!el.classList.contains('favb'))return;const on=favHas(n);el.classList.toggle('on',on);el.textContent=on?'★':'☆';el.setAttribute('aria-pressed',on);el.title=on?'관심 대학에서 빼기':'관심 대학에 담기'});
+  header(); autosave();
+  if(tab==='fav')rFav();
+  toast(k>=0?`${n} 관심 대학에서 뺐어요`:`${n} 관심 대학에 담았어요`);
+}
+document.addEventListener('click',e=>{const f=e.target.closest&&e.target.closest('.favb[data-fav]');if(!f)return;e.stopPropagation();e.preventDefault();favToggle(f.dataset.fav)},true);
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const f=e.target.closest&&e.target.closest('.favb[data-fav]');if(!f)return;e.stopPropagation();e.preventDefault();favToggle(f.dataset.fav)},true);
+const FAVV={sort:'best',view:'grp'};
+const favGroups=n=>UNIV_GROUPS.filter(g=>g.unis&&g.unis.includes(n)).map(g=>g.label);
+function favAvTxt(n){const AV={'한국과학기술원':'KAIST','광주과학기술원':'GIST','대구경북과학기술원':'DGIST','울산과학기술원':'UNIST'};if(AV[n])return `<span style="font-size:${AV[n].length>=5?11.5:14}px">${AV[n]}</span>`;const t=n.replace(/\(.*\)$/,'').replace(/(대학교|대학|대)$/,'')||n;const ch=[...t];if(ch.length<=2)return `<span style="font-size:17px">${t}</span>`;if(ch.length===3)return `<span style="font-size:14px">${t}</span>`;const k=Math.ceil(ch.length/2);return `<span style="font-size:${ch.length>=7?10:12}px">${ch.slice(0,k).join('')}<br>${ch.slice(k).join('')}</span>`}
+function rFav(){
+  const w=$('favWrap');
+  const byU=new Map();U.forEach((u,i)=>{if(!byU.has(u[0]))byU.set(u[0],[]);byU.get(u[0]).push(i)});
+  CH_MID=chProfile().mid;
+  const L=favList().filter(n=>byU.has(n));
+  const bb=B[basis];
+  const info=n=>{const ids=byU.get(n),c=[0,0,0,0,0];ids.forEach(i=>c[bb[i][0]]++);const s=chStats(ids);
+    const pos=s&&s.st!=null&&CH_MID!=null?(s.st<s.q1?['안정','p-s',0]:s.st<=s.q3?['적정권','p-a',1]:['상향','p-u',2]):null;
+    const best=[4,3,2,1].find(j=>c[j])||0;
+    const gs=[...new Set(ids.map(i=>gunOf(U[i])))].filter(g=>GUNS.includes(g));
+    const reg=(()=>{const m=new Map();ids.forEach(i=>m.set(U[i][5],(m.get(U[i][5])||0)+1));return [...m].sort((a,b)=>b[1]-a[1])[0][0]||''})();
+    const chg=((CHGR.d||{})[n]||[]).length,capSum=ids.reduce((a,i)=>a+(U[i][4]>=1?U[i][4]:0),0);
+    return {n,ids,c,s,pos,best,gs,reg,chg,capSum}};
+  const rows=L.map(info);
+  const ord={best:(a,b)=>(b.best-a.best)||(b.c[4]+b.c[3]-a.c[4]-a.c[3])||a.n.localeCompare(b.n,'ko'),name:(a,b)=>a.n.localeCompare(b.n,'ko'),pos:(a,b)=>((a.pos?a.pos[2]:9)-(b.pos?b.pos[2]:9))||a.n.localeCompare(b.n,'ko')}[FAVV.sort];
+  rows.sort(ord);
+  const regColor=x=>x==='서울'?'#2a5bd7':(x==='경기'||x==='인천')?'#1e8a4c':'#b07a1c';
+  const tot=[4,3,2,1].map(j=>rows.reduce((a,x)=>a+x.c[j],0));
+  const card=x=>`<div class="fvc" style="${x.best?`--bc:var(--j${x.best})`:''}">
+    <div class="utop"><span class="av" style="--ac:${regColor(x.reg)}">${favAvTxt(x.n)}</span><div><div class="nm">${esc(x.n)}</div><div class="usub">${x.reg?esc(x.reg):''}${x.gs.map(g=>`<span class="${gunCls(g)}">${g}</span>`).join('')}</div></div><span class="fvx favb on" data-fav="${esc(x.n)}" role="button" title="관심 대학에서 빼기">★</span></div>
+    <div class="mini">${miniDist(x.ids)}</div>
+    <div class="unums">${[4,3,2,1].map(j=>`<div style="color:var(--j${j})"><b>${x.c[j]}</b>${JL[j]}</div>`).join('')}</div>
+    <div class="fvtags">${x.pos?`<span class="${x.pos[1]}" title="◆(학생 누백)가 대학 적정 막대의 ${x.pos[0]==='안정'?'왼쪽':x.pos[0]==='적정권'?'안':'오른쪽'}에 있어요">대학 위치 ${x.pos[0]}</span>`:''}<span>모집단위 ${x.ids.length}개</span>${favGroups(x.n).slice(FAVV.view==='grp'?1:0).map(l=>`<span class="fvgrp">${esc(l)}</span>`).join('')}${x.capSum?`<span>정원 합 ${x.capSum.toLocaleString()}명</span>`:''}${x.chg?`<span class="fvchg" title="2027 모집요강 변경사항 조사 건수">2027 요강 변경 ${x.chg}건</span>`:''}</div>
+    <textarea data-fnote="${esc(x.n)}" placeholder="이 대학 메모 (예: 학생이 가고 싶어 하는 이유, 확인할 점)">${esc((S.favNote||{})[x.n]||'')}</textarea>
+    <div class="fvbtn"><button class="btn sm pri" data-fopen="${esc(x.n)}">대학 상세 보기 ›</button><button class="btn sm" data-fchart="${esc(x.n)}">성적대 위치에서 보기</button></div></div>`;
+  const names=[...byU.keys()].sort((a,b)=>a.localeCompare(b,'ko'));
+  w.innerHTML=`<div class="fvh"><div><h2>★ 관심 대학</h2><p>${esc(S.name||'새 학생')} 학생이 관심 있는 대학을 모아 두는 곳이에요. 대학 둘러보기·성적대 위치의 ☆를 누르면 담겨요.</p></div>
+    <div class="fvadd"><input id="fvIn" list="fvDl" placeholder="대학 이름으로 바로 추가" aria-label="관심 대학 추가"><datalist id="fvDl">${names.filter(n=>!favHas(n)).map(n=>`<option value="${esc(n)}">`).join('')}</datalist><button class="btn sm pri" id="fvAdd">추가</button>
+    <select id="fvView" aria-label="보기 방식"><option value="grp"${FAVV.view==='grp'?' selected':''}>카테고리별 보기</option><option value="all"${FAVV.view==='all'?' selected':''}>전체 한 줄로 보기</option></select><select id="fvSort" aria-label="정렬"><option value="best"${FAVV.sort==='best'?' selected':''}>유리한 판정순</option><option value="pos"${FAVV.sort==='pos'?' selected':''}>대학 위치순</option><option value="name"${FAVV.sort==='name'?' selected':''}>이름순</option></select></div></div>
+  ${rows.length?`<div class="fvsum"><div><small>관심 대학</small><b>${rows.length}개교</b></div>${[4,3,2,1].map((j,k)=>`<div><small>${JL[j]} 모집단위</small><b style="color:var(--j${j})">${tot[k]}</b></div>`).join('')}</div>
+  ${FAVV.view==='grp'?(()=>{const sec=new Map(),order=[...UNIV_GROUPS.filter(g=>g.unis).map(g=>g.label),'그 외 대학'];rows.forEach(x=>{const l=favGroups(x.n)[0]||'그 외 대학';if(!sec.has(l))sec.set(l,[]);sec.get(l).push(x)});
+    return order.filter(l=>sec.has(l)).map(l=>{const xs=sec.get(l),c=[4,3,2,1].map(j=>xs.reduce((a,x)=>a+x.c[j],0));return `<div class="fvsec"><div class="fvsh"><span class="fvsb"></span><h3>${esc(l)}</h3><small>${xs.length}개교</small><span class="gsum">적정 ${c[0]} · 예상 ${c[1]} · 소신 ${c[2]} · 위험 ${c[3]}</span></div><div class="fvgrid">${xs.map(card).join('')}</div></div>`}).join('')})():`<div class="fvgrid">${rows.map(card).join('')}</div>`}`
+  :`<div class="fvempty"><b>아직 담은 관심 대학이 없어요</b>대학 둘러보기나 성적대 위치에서 대학 이름 옆 ☆를 누르거나, 위 입력칸에 대학 이름을 적어 추가하세요.<br><br><button class="btn pri" onclick="go('browse')">대학 둘러보기로 가기</button> <button class="btn" onclick="go('chart')">성적대 위치로 가기</button></div>`}
+  ${favList().length>rows.length?`<p class="status" style="margin-top:10px">모델에 없는 대학 ${favList().length-rows.length}개는 표시하지 않았어요.</p>`:''}`;
+  const add=()=>{const v=$('fvIn').value.trim();if(!v)return;const n=names.find(x=>x===v)||names.find(x=>x.replace(/대학교$/,'')===v)||names.find(x=>x.includes(v));if(!n){toast('일치하는 대학이 없어요');return}if(favHas(n)){toast('이미 담겨 있어요');return}favToggle(n)};
+  $('fvAdd').onclick=add;$('fvIn').onkeydown=e=>{if(e.key==='Enter')add()};
+  $('fvView').onchange=e=>{FAVV.view=e.target.value;rFav()};
+  $('fvSort').onchange=e=>{FAVV.sort=e.target.value;rFav()};
+  w.querySelectorAll('[data-fopen]').forEach(b=>b.onclick=()=>openUniv({univ:b.dataset.fopen}));
+  w.querySelectorAll('[data-fchart]').forEach(b=>b.onclick=()=>{const n=b.dataset.fchart;CH.q=n;CH.incEtc=true;CH.incMed=true;go('chart')});
+  w.querySelectorAll('[data-fnote]').forEach(t=>t.oninput=()=>{(S.favNote||(S.favNote={}))[t.dataset.fnote]=t.value;autosave()});
+}
 function go(t,keep){if(t!==tab)SEL.clear();tab=t;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));
-  ({student:rStudent,browse:rBrowse,chart:rChart,match:rMatch,review:rReview,report:rReport,wish:rWish,data:rData})[t](); closeColFilter(); updateSelBar(); if(!keep) window.scrollTo(0,0)}
+  ({student:rStudent,fav:rFav,browse:rBrowse,chart:rChart,match:rMatch,review:rReview,report:rReport,wish:rWish,data:rData})[t](); closeColFilter(); updateSelBar(); if(!keep) window.scrollTo(0,0)}
 function header(){
   $('curName').textContent=S.name||'새 학생';
   const n=Object.keys(S.picks).length; $('wishN').hidden=!n; $('wishN').textContent=n;
+  const fn=(S.fav||[]).length; $('favN').hidden=!fn; $('favN').textContent=fn;
 }
 function basisSeg(short){return `<span class="seg" role="group" aria-label="비교 기준">${Object.entries(BASIS).map(([k,v])=>`<button aria-pressed="${basis===k}" data-basis="${k}">${v}${short?'':' 응시자 기준'}</button>`).join('')}</span>`}
 function bindBasis(host,rerender){host.querySelectorAll('[data-basis]').forEach(b=>b.onclick=()=>{basis=b.dataset.basis;rerender()})}
@@ -1926,7 +2014,7 @@ function rBrowse(){
   const card=(name,list,label)=>{const c=[0,0,0,0,0];list.forEach(i=>c[B[basis][i][0]]++);
     const bj=bestJ(list),reg=!label&&list.length?(()=>{const m=new Map();list.forEach(i=>m.set(U[i][5],(m.get(U[i][5])||0)+1));return [...m].sort((a,b)=>b[1]-a[1])[0][0]||''})():'',gs=[...new Set(list.map(i=>gunOf(U[i])))].filter(g=>GUNS.includes(g));
     const num=(j,t)=>`<div style="color:var(--j${j})"><b>${c[j]}</b>${t}</div>`;
-    return `<button class="ucard" style="${bj?`--bc:var(--j${bj})`:''}" data-open-${label?'cat':'univ'}="${esc(label||name)}"><span class="utop"><span class="av" style="--ac:${label?'var(--navy2)':regColor(reg)}">${avTxt(label||name,!!label)}</span><span><b>${esc(name)}</b><span class="usub">${reg?esc(reg)+' ':''}${gs.map(g=>`<span class="${gunCls(g)}">${g}</span>`).join('')}</span></span></span>
+    return `<button class="ucard" style="${bj?`--bc:var(--j${bj})`:''}" data-open-${label?'cat':'univ'}="${esc(label||name)}">${label?'':favStar(name)}<span class="utop"><span class="av" style="--ac:${label?'var(--navy2)':regColor(reg)}">${avTxt(label||name,!!label)}</span><span><b>${esc(name)}</b><span class="usub">${reg?esc(reg)+' ':''}${gs.map(g=>`<span class="${gunCls(g)}">${g}</span>`).join('')}</span></span></span>
     <div class="mini">${miniDist(list)}</div>
     <div class="unums">${num(4,'적정')}${num(3,'예상')}${num(2,'소신')}${num(1,'위험')}</div>
     <span class="ufoot"><span>모집단위 ${list.length}개</span><span>${bj?'보기 ›':'판정 가능 단위 없음'}</span></span></button>`};
@@ -2157,7 +2245,7 @@ function chRow(label,idxs,key,sub,full){
   const iqL=l(s.q1),iqR=l(s.q3);
   const pos=full&&s.st!=null?(s.st<s.q1?['안정','p-s']:s.st<=s.q3?['적정권','p-a']:['상향','p-u']):null;
   const rf=full&&CH_MID!=null?`<span class="rf" style="left:${l(CH_MID)}%"></span>`:'';
-  const head=`<div class="chr" data-ck="${esc(key)}" title="클릭하면 모집단위별 점을 펼쳐요"><div class="chn">${open?'▾':'▸'} ${esc(label)}${sub?`<small>${esc(sub)}</small>`:''}</div>
+  const head=`<div class="chr" data-ck="${esc(key)}" title="클릭하면 모집단위별 점을 펼쳐요"><div class="chn">${open?'▾':'▸'} ${key.startsWith('u:')?favStar(label,1):''}${esc(label)}${sub?`<small>${esc(sub)}</small>`:''}</div>
     <div class="cht">${gl}${rf}<span class="wh" style="left:${l(s.min)}%;width:${Math.max(0,l(s.max)-l(s.min))}%"></span><span class="iq" style="left:${iqL}%;width:${Math.max(0,iqR-iqL)}%"></span><span class="md" style="left:${l(s.md)}%"></span>${s.st!=null?`<span class="st ${pos?pos[1]:''}" style="left:${l(s.st)}%" title="학생 누백 중앙값 상위 ${fmt(s.st,2)}%"></span>`:''}</div>
     <div class="chd" title="모집단위 ${s.n}개 · 적정+예상 ${Math.round(s.ok*100)}%">${pos?`<div class="chl"><span class="lb">대학 위치</span><span class="pos ${pos[1]}" title="◆(학생 누백)가 막대(적정 25~75%)의 ${pos[0]==='안정'?'왼쪽':pos[0]==='적정권'?'안':'오른쪽'}에 있어요">${pos[0]}</span></div>`:''}<div class="chl"><span class="lb">모집단위 판정</span>${[4,3,2,1].filter(j=>s.c[j]).map(j=>`<span class="j${j}">${JL[j]} ${s.c[j]}</span>`).join('')}</div></div></div>`;
   if(!open)return head;
@@ -3404,30 +3492,84 @@ function rvConv(i,P){
   if(g&&!b){st='pass';s='학생에게 유리'}else if(b&&!g){st='warn';s='학생에게 불리'}else if(g&&b){st='info';s='유리·불리 혼재'}else if(ch){st='check';s='변경 있음 · 확인'}else{st='none';s='해당 없음'}
   return {st,s,t:items.filter(x=>x.tone!=='none').map(x=>x.m).join(' / ')||'이 학생에게 해당하는 변경은 없어요',items};
 }
-/* ---- ④ 5개년 입결·경쟁률 추이 ---- */
-function rvTrend(i){
-  const b=B[basis][i],h=b[6],hit=hitOf(i),f=funkOf(i),d=CHG.d[keyOf(i)];
-  if(hit.d<2)return {st:'nodata',s:'–',t:'과거 입결이 2개년 미만이라 추이를 보기 어려워요',hit,f};
+/* ---- ④ 5개년 입결·경쟁률 추이 (v109: 『정시 컨설팅 없이 대학가기』 기준) ----
+   책의 규칙: ⓐ 입결 오르락내리락(작년이 근 3년 평균보다 크게 높았으면 올해 내려가고, 낮았으면 올라간다)
+   ⓑ 5개년 중 혼자 튄 해가 있으면 변동성이 큰 곳 ⓒ 70%컷과 최종컷 간격이 넓으면 충원이 깊게 돈 곳(펑크 조건)
+   ⓓ 경쟁률×입결 5패턴(전전년→전년): 1 뜨는 학과 · 2 위험 · 3 펑크 전조 · 4 평이(안정) · 5 강한 펑크 후보
+   소신·상향 카드는 변동성 크고 올해 입결이 내려갈 곳, 적정·안정 카드는 변동성 작고 평균과 일치하는 곳이 좋다 */
+const RV_PATS={
+  1:{n:'경쟁률↑ 입결↑',d:'요즘 뜨는 인기 학과예요. 올해 경쟁률은 다소 떨어져도 입결은 높게 유지될 가능성이 커요. 다만 작년 입결이 5개년 평균보다 유달리 높았다면 상위권이 겁먹고 빠져 펑크가 날 수도 있어요.'},
+  2:{n:'경쟁률↓ 입결↓',d:'만만해 보이는 위험한 패턴이에요. 작년 입결도 경쟁률도 낮아 올해 소신 지원이 몰리고, 합격하면 대부분 등록해 충원이 거의 없어 입결이 급등할 수 있어요. 소신 지원자에게는 덫이 되니 가능하면 피하세요.'},
+  3:{n:'경쟁률↑ 입결↓',d:'펑크의 전형적인 전조예요. 마감 직전 경쟁률이 낮아 보여 소신 지원이 막판에 몰린 경우가 많아요. 비인기 학과라면 입결이 5개년 평균 수준으로 돌아갈(=내려갈) 가능성이 높아요.'},
+  4:{n:'경쟁률↑ 입결=(또는 둘 다 보합)',d:'특별한 이슈 없는 평이한 학과예요. 변수가 적고 흐름이 안정적이라 적정·안정 카드로 쓰기 좋은 유형이에요.'},
+  5:{n:'경쟁률↓ 입결↑',d:'강한 펑크 후보예요. 지원자는 줄었는데 점수 높은 학생이 줄줄이 합격·등록해 입결이 올랐고, 그 전례 때문에 상위권도 하위권도 지원을 피해 올해 아무도 안 쓰는 상황이 되기 쉬워요.'}
+};
+const RV_EXP={down:'올해 입결 하락 기대',up:'올해 입결 상승 우려',stable:'안정적',mixed:'신호가 엇갈림'};
+function rvTrend(i,j){
+  const b=B[basis][i],h=b[6],h70=b[7]||[],hit=hitOf(i),f=funkOf(i),d=CHG.d[keyOf(i)];
+  const role=j>=3?'safe':'reach',roleTx=role==='safe'?'안정·적정 카드(변동성이 작고 평균과 일치하는 곳이 좋음)':'소신·상향 카드(변동성이 크고 올해 입결이 내려갈 곳이 좋음)';
+  if(hit.d<2)return {st:'nodata',s:'–',t:'과거 입결이 2개년 미만이라 추이를 보기 어려워요',hit,f,role,roleTx,rows:[],pat:0,exp:'stable',vol:false,sig:[],r:null};
   const last=h[0],prev=h.slice(1,4).filter(v=>v!=null),avg=prev.length?prev.reduce((a,x)=>a+x,0)/prev.length:null,r=last!=null&&avg?last/avg:null;
-  const yrs=h.map((v,j)=>v!=null?`${26-j}학년도 ${pct(v)}%`:null).filter(Boolean).join(' · ');
-  let comp='';
-  if(d&&d[3]&&d[2]&&d[3][1]>0&&d[2][1]>0){const x=d[3][1]-d[2][1];comp=`경쟁률 ${fmt(d[2][1],1)} → ${fmt(d[3][1],1)} (${x<0?'하락':x>0?'상승':'동일'})`}
-  const head=`5개년 중 ${hit.n}번 합격권 안`+(r!=null?(r>1.15?' · 최근 입결 하락 추세':r<.87?' · 최근 입결 상승 추세':' · 입결 보합'):'');
-  const t=[head,f.badgeClass==='strong'||f.badgeClass==='candidate'?`펑크 후보 (${f.reasons[0]||''})`:f.badgeClass==='rebound'?'반등 주의 (작년 입결이 낮아 올해 지원이 몰릴 수 있어요)':'',comp,yrs].filter(Boolean).join('\n');
-  let st;
-  if(f.badgeClass==='rebound')st='warn';
-  else if(hit.n===0)st='warn';
-  else if(f.score>=3)st='pass';
-  else if(hit.n>=4&&(r==null||r>=.87)||(hit.n>=2&&r!=null&&r>1.15))st='pass';
-  else st='info';
-  const s=hit.n+'/'+hit.d+'년'+(f.badgeClass==='strong'||f.badgeClass==='candidate'?' · 펑크 후보':f.badgeClass==='rebound'?' · 반등 주의':r!=null&&r>1.15?' · 하락세':r!=null&&r<.87?' · 상승세':'');
-  return {st,s,t,hit,f};
+  const sig=[]; /* {t:'down'|'up'|'stable', m} */
+  /* ⓐ 오르락내리락 */
+  if(r!=null){
+    if(r<.78)sig.push({t:'down',m:`작년(26) 합격권 누백 ${pct(last)}%가 직전 3년 평균 ${pct(avg)}%보다 크게 높았어요 → 입결이 올랐으니 올해는 내려갈 가능성(오르락내리락 법칙)`});
+    else if(r>1.3)sig.push({t:'up',m:`작년(26) 합격권 누백 ${pct(last)}%가 직전 3년 평균 ${pct(avg)}%보다 크게 낮았어요 → 낮은 입결을 보고 지원이 몰려 올해 오를 가능성. 안정 카드라면 이 입결에 속지 마세요`});
+    else sig.push({t:'stable',m:`작년(26) 합격권 누백 ${pct(last)}%는 직전 3년 평균 ${pct(avg)}%와 비슷해요 (평균 대비 ${fmt(r*100,0)}%)`});
+  }
+  /* ⓑ 변동성: 5개년 중 중앙값에서 크게 벗어난 해 */
+  const vs=h.filter(v=>v!=null).slice().sort((a,c)=>a-c),med=vs.length?vs[Math.floor((vs.length-1)/2)]:null;
+  const outl=[];h.forEach((v,k)=>{if(v!=null&&med&&(v/med>1.6||v/med<.62))outl.push(`${26-k}학년도 ${pct(v)}%`)});
+  const vol=outl.length>0;
+  /* ⓒ 70%컷–최종컷 간격 */
+  const gapWide=h70[0]!=null&&last!=null&&h70[0]>last*1.6;
+  /* ⓓ 경쟁률 × 입결 패턴 (전전년 25 → 전년 26) */
+  let pat=0,cdir='',idir='';
+  const c25=d&&d[2]&&d[2][1]>0?+d[2][1]:null,c26=d&&d[3]&&d[3][1]>0?+d[3][1]:null;
+  if(c25&&c26&&h[0]!=null&&h[1]!=null){
+    const cr=c26/c25,ir=h[0]/h[1];
+    cdir=cr>1.05?'up':cr<.95?'down':'eq';idir=ir<.9?'hard':ir>1.1?'easy':'eq'; /* hard=입결↑(누백 작아짐) */
+    if(cdir==='up'&&idir==='hard')pat=1;
+    else if(cdir==='down'&&idir==='easy')pat=2;
+    else if(cdir==='up'&&idir==='easy')pat=3;
+    else if(cdir==='up'&&idir==='eq'||cdir==='eq'&&idir==='eq')pat=4;
+    else if(cdir==='down'&&idir==='hard')pat=5;
+    if(pat===1){if(r!=null&&r<.78)sig.push({t:'down',m:`패턴1(${RV_PATS[1].n}): 그런데 작년 입결이 5개년 평균보다 유달리 높아 상위권이 겁먹고 빠지면 펑크 가능`});else sig.push({t:'stable',m:`패턴1(${RV_PATS[1].n}): 인기 학과라 입결이 높게 유지될 가능성`})}
+    if(pat===2)sig.push({t:'up',m:`패턴2(${RV_PATS[2].n}): 쉬워 보여 소신 지원이 몰리면 입결이 급등할 수 있는 위험 패턴`});
+    if(pat===3)sig.push({t:'down',m:`패턴3(${RV_PATS[3].n}): 펑크 전조 — 입결이 5개년 평균 수준으로 돌아갈(내려갈) 가능성`});
+    if(pat===4)sig.push({t:'stable',m:`패턴4(${RV_PATS[4].n}): 평이한 학과, 변수가 적음`});
+    if(pat===5)sig.push({t:'down',m:`패턴5(${RV_PATS[5].n}): 강한 펑크 후보`});
+  }
+  if(gapWide)sig.push({t:r!=null&&r>1.15?'up':'stable',m:`작년 70%컷(${pct(h70[0])}%)과 최종컷(${pct(last)}%) 간격이 넓어요 → 충원이 깊게 돈 학과(펑크 조건)${r!=null&&r>1.15?'. 펑크 다음 해는 입결이 오르는 경향':''}`});
+  const nd=sig.filter(x=>x.t==='down').length,nu=sig.filter(x=>x.t==='up').length;
+  const exp=nd&&!nu?'down':nu&&!nd?'up':nd&&nu?'mixed':'stable';
+  /* 카드 역할별 판정 */
+  let st,why;
+  if(role==='reach'){
+    if(exp==='up'){st='warn';why='소신·상향 카드인데 올해 입결이 오를 우려가 있어요'}
+    else if(hit.n===0){st='warn';why='5개년 어느 해에도 이 학생 점수가 합격권 안에 든 적이 없어요'}
+    else if(exp==='down'){st='pass';why='올해 입결이 내려갈 신호가 있고, 이 학생 점수가 과거 합격권에 든 적이 있어요'}
+    else if(vol&&hit.n>=2){st='pass';why='변동성이 큰 학과이고, 이 학생 점수가 5개년 중 '+hit.n+'번 합격권에 들었어요'}
+    else{st='info';why='특별한 신호는 없어요'}
+  }else{
+    if(hit.n===0){st='warn';why='5개년 어느 해에도 이 학생 점수가 합격권 안에 든 적이 없어요'}
+    else if(exp==='up'){st='warn';why='안정·적정 카드인데 올해 입결이 오를 우려가 있어요'}
+    else if(vol){st='warn';why='5개년 중 입결이 혼자 튄 해가 있어 변동성이 커요(안정 카드로는 재고)'}
+    else if(exp==='down'&&hit.n>=3){st='pass';why='올해 입결이 내려갈 신호가 있고 5개년 중 '+hit.n+'번 합격권에 들었어요'}
+    else if((exp==='stable')&&hit.n>=3&&!gapWide){st='pass';why='입결 흐름이 평균과 일치하고 변동성이 작으며, 5개년 중 '+hit.n+'번 합격권에 들었어요'}
+    else{st='info';why='뚜렷한 신호는 없어요'}
+  }
+  const lab=`${hit.n}/${hit.d}년 · ${RV_EXP[exp]}${vol?' · 변동 큼':''}`;
+  /* 연도별 표 (최근 → 과거) */
+  const rows=h.map((v,k)=>{const y=26-k,di=3-k,dd=d&&d[di]?d[di]:null;return {y,cut:v,c70:h70[k]!=null?h70[k]:null,comp:dd&&dd[1]>0?+dd[1]:null,fill:dd&&dd[2]!=null?+dd[2]:null,my:b[1],ok:v!=null&&b[1]!=null?b[1]<=v:null}});
+  const t=[`${lab} (${role==='safe'?'안정·적정':'소신·상향'} 카드 기준 ${RV_ST[st][0]})`,why,pat?`경쟁률×입결: 패턴${pat} ${RV_PATS[pat].n}`:'',vol?`튄 해: ${outl.join(', ')}`:''].filter(Boolean).join('\n');
+  return {st,s:lab,t,hit,f,role,roleTx,rows,pat,cdir,idir,exp,vol,outl,gapWide,sig,why,r,avg,c25,c26};
 }
 /* ---- 후보 추리기 + 평가(캐시) ---- */
 const rvKey=i=>basis+':'+i;
 function rvEval(i,P){
   const ck=rvKey(i);if(RV_CACHE.has(ck))return RV_CACHE.get(ck);
-  const b=B[basis][i],e={i,j:b[0],hit:hitOf(i),g:rvGun(i),q:rvQuota(i),c:rvConv(i,P),t:rvTrend(i)};
+  const b=B[basis][i],e={i,j:b[0],hit:hitOf(i),g:rvGun(i),q:rvQuota(i),c:rvConv(i,P),t:rvTrend(i,b[0])};
   e.pass=[e.g,e.q,e.c,e.t].filter(x=>x.st==='pass').length;e.warn=[e.g,e.q,e.c,e.t].filter(x=>x.st==='warn').length;
   RV_CACHE.set(ck,e);return e;
 }
@@ -3626,9 +3768,63 @@ const RVS={lv:{3:1,2:1,1:1},gun:{가:1,나:1,다:1,etc:1},st:{g:0,q:0,c:0,t:0},s
 const RV_DEC=['상향','적정','제외'];
 const RV_ST={pass:['통과','pass'],warn:['주의','warn'],info:['참고','info'],check:['확인','check'],none:['–','none'],nodata:['–','none']};
 const rvLab=x=>x.st==='none'?'변동 없음':x.st==='nodata'?'자료 없음':RV_ST[x.st][0];
-const rvCell=x=>{const [l,c]=RV_ST[x.st]||['–','none'];return `<td class="rvc ${c}" title="${esc(x.t)}">${l==='–'?`<span class="rvx">${esc(x.s)}</span>`:`<span class="rvb ${c}">${l}</span><small>${esc(x.s)}</small>`}</td>`};
+const rvCell=(x,k)=>{const [l,c]=RV_ST[x.st]||['–','none'];return `<td class="rvc ${c} rvck" data-rvcell="${k}" tabindex="0" role="button" title="${esc(x.t)} (눌러서 판단 근거 보기)">${l==='–'?`<span class="rvx">${esc(x.s)}</span>`:`<span class="rvb ${c}">${l}</span><small>${esc(x.s)}</small>`}</td>`};
 const rvInfo=k=>(S.rv&&S.rv[k])||{};
 function rvSet(k,f,v){S.rv=S.rv||{};S.rv[k]={...(S.rv[k]||{}),[f]:v};if(!S.rv[k].jh&&!S.rv[k].mm&&!S.rv[k].dec&&!S.rv[k].memo)delete S.rv[k];autosave()}
+/* ---- 칸을 누르면 열리는 판단 근거 (v109) ---- */
+const RV_TITLES={g:'① 군 이동',q:'② 모집인원',c:'③ 환산 방식',t:'④ 5개년 추이'};
+const RV_RULES={
+  g:['다군 → 가·나군으로 옮겨 오면 <b>통과</b> (다군은 지원자가 몰려 입결이 높은 편이라, 옮겨 오면 입결 하락 예상)','가·나군 → 다군으로 옮겨 가면 <b>주의</b> (입결 상승 가능)','그 밖의 군 이동은 <b>참고</b>, 이동이 없으면 “변동 없음”(통과로 세지 않아요)'],
+  q:['정원이 2명 이상 늘고 15% 이상(또는 5명 이상) 늘면 <b>통과</b> (입결 하락 예상)','정원이 2명 이상 줄고 15% 이상(또는 5명 이상) 줄면 <b>주의</b> (입결 상승 가능)','그보다 작은 변동은 <b>참고</b>, 같으면 “변동 없음”'],
+  c:['환산·가산점 변경을 이 학생의 강·약 영역과 응시 과목에 대 보는 정성 판단이에요(참고용)','유리한 변경만 있으면 <b>통과</b>, 불리한 변경만 있으면 <b>주의</b>, 섞여 있으면 <b>참고</b>, 방향을 모르면 <b>확인</b>'],
+  t:['『정시 컨설팅 없이 대학가기』의 입결 변동 패턴 · 경쟁률과 입결의 관계를 기준으로 해요','<b>입결 오르락내리락</b>: 작년 합격권이 직전 3년 평균보다 크게 높았으면(누백 22% 이상 작아짐) 올해 하락, 크게 낮았으면(30% 이상 커짐) 올해 상승','<b>변동성</b>: 5개년 중 중앙값에서 크게 벗어난 해(1.6배 초과·0.62배 미만)가 있으면 변동성이 큰 학과 · 70%컷과 최종컷 간격이 넓으면 충원이 깊게 돈 학과','<b>경쟁률×입결 5패턴</b>(전전년→전년): 1 뜨는 학과 · 2 위험(피하기) · 3 펑크 전조 · 4 평이(적정·안정용) · 5 강한 펑크 후보','<b>소신·상향 카드</b>는 변동성이 크고 올해 입결이 내려갈 곳이면 <b>통과</b>, 오를 우려나 합격권에 든 적이 없으면 <b>주의</b>','<b>안정·적정 카드</b>는 평균과 일치하고 변동성이 작으며 합격권에 자주 든 곳이면 <b>통과</b>, 변동이 크거나 오를 우려가 있으면 <b>주의</b>','책 저자도 “100% 성립하는 법칙이 아니라 참고용”이라고 해요. 모집인원·요강 변경(②③)과 함께 보세요']
+};
+function rvWhyBody(e,k){
+  const i=e.i,u=U[i],x=e[k],P=rvProf(),b=B[basis][i];
+  const rules=`<div class="rvwb"><h5>판정 기준</h5><ul class="rvl">${RV_RULES[k].map(r=>`<li>${r}</li>`).join('')}</ul></div>`;
+  const res=`<div class="rvwb"><h5>이 모집단위의 판단 <span class="rvb ${RV_ST[x.st][1]}">${rvLab(x)}</span></h5><p>${esc(x.t).replace(/\n/g,'<br>')}</p>${x.src?`<small class="rvsrc">출처 ${esc(x.src)}</small>`:''}</div>`;
+  let body='';
+  if(k==='g'||k==='q'){
+    const cat=k==='g'?'모집군':'모집인원',cr=rvCardRows(i,cat),y=yrOf(i),d=CHG.d[keyOf(i)];
+    let tb='';
+    if(k==='g'){
+      const rr=[];if(y&&y[0]&&y[1])rr.push(['2027 요강 정리',y[0]+'군',y[1]+'군']);
+      cr.rows.forEach(({c,r})=>rr.push([c.t,r[1]||'–',r[2]||'–']));
+      if(rr.length)tb=`<table class="cgt"><thead><tr><th>자료</th><th>작년</th><th>올해(2027)</th></tr></thead><tbody>${rr.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table>`;
+      else tb=`<p class="rvsrc">현재 모집군: ${esc(u[3]||'–')}군 · 이동을 확인할 자료가 없어요</p>`;
+    }else{
+      const ys=['23','24','25','26'];
+      const cells=d?d.map(a=>a&&a[0]!=null?fmt(a[0],0)+'명':'–'):[];
+      const y27=y&&y[3]!=null?y[3]+'명':(u[4]!=null?u[4]+'명':'–');
+      if(d)tb=`<table class="cgt"><thead><tr><th>학년도</th>${ys.map(v=>`<th>${v}</th>`).join('')}<th>27(올해)</th></tr></thead><tbody><tr><th>모집인원</th>${cells.map(v=>`<td>${v}</td>`).join('')}<td><b>${y27}</b></td></tr></tbody></table>`;
+      else tb=`<p class="rvsrc">입결 자료에 이 모집단위의 연도별 정원이 없어요. 올해 모집인원: ${y27}</p>`;
+    }
+    const cards=cr.rows.length?cr.rows.map(({c})=>chgCard(c,true)).join(''):'';
+    body=res+tb+cards+rules;
+  }else if(k==='c'){
+    const items=e.c.items.map(v=>`<li class="${v.tone}">${esc(v.m)}</li>`).join('');
+    const cards=e.c.items.length?[...new Map(e.c.items.map(v=>[v.c,v])).values()].map(v=>chgCard(v.c,v.own)).join(''):'';
+    const prof=P.known?`국어 ${fmt(P.sc.국어,0)} · 수학 ${fmt(P.sc.수학,0)} · 탐구 ${fmt(P.sc.탐구,0)} · 영어 ${P.eg!=null?P.eg+'등급':'–'}`:'학생 성적이 아직 입력되지 않았어요';
+    body=res+`<div class="rvwb"><h5>학생 영역별 백분위</h5><p>${esc(prof)}</p><p class="rvsrc">${P.weak.length?'약한 영역: '+esc(P.weak.join('·')):'약한 영역 없음'} · ${P.strong.length?'강한 영역: '+esc(P.strong.join('·')):'강한 영역 없음'} (평균보다 7점 이상 낮거나 높은 영역, 영어는 3등급 이하/1등급)</p></div>`
+      +(items?`<div class="rvwb"><h5>변경 항목별 판단</h5><ul class="rvl">${items}</ul></div>`:'')+cards+rules;
+  }else{
+    const tr=e.t,pc=tr.pat?`<div class="rvwb"><h5>경쟁률×입결 패턴 <span class="rvb info">패턴 ${tr.pat}</span></h5><p><b>${esc(RV_PATS[tr.pat].n)}</b> — ${esc(RV_PATS[tr.pat].d)}</p><p class="rvsrc">전전년(25) 경쟁률 ${fmt(tr.c25,2)} → 전년(26) ${fmt(tr.c26,2)}, 합격권 누백 ${pct(b[6][1])}% → ${pct(b[6][0])}%</p></div>`:`<div class="rvwb"><h5>경쟁률×입결 패턴</h5><p class="rvsrc">${tr.c25&&tr.c26?'5패턴에 해당하지 않는 조합이에요 (경쟁률 '+fmt(tr.c25,2)+' → '+fmt(tr.c26,2)+')':'경쟁률 자료가 부족해 패턴을 보지 못했어요 (경쟁률은 34개교 자료만 있어요)'}</p></div>`;
+    const tb=tr.rows&&tr.rows.length?`<table class="cgt"><thead><tr><th>학년도</th><th>합격권 누백</th><th>상위 70%</th><th>경쟁률</th><th>충원</th><th>이 학생(${pct(b[1])}%)</th></tr></thead><tbody>${tr.rows.map(r=>`<tr><th>${r.y}</th><td>${r.cut!=null?pct(r.cut)+'%':'–'}</td><td>${r.c70!=null?pct(r.c70)+'%':'–'}</td><td>${r.comp!=null?fmt(r.comp,2):'–'}</td><td>${r.fill!=null?fmt(r.fill,0)+'명':'–'}</td><td>${r.ok==null?'–':r.ok?'<b class="rvokc">합격권 안</b>':'밖'}</td></tr>`).join('')}</tbody></table><p class="rvsrc">누백은 숫자가 작을수록 성적이 높아요. 학생 누백이 그 해 합격권 누백보다 작거나 같으면 “합격권 안”이에요.</p>`:'';
+    const sg=tr.sig&&tr.sig.length?`<div class="rvwb"><h5>읽힌 신호 <small>(${RV_EXP[tr.exp]})</small></h5><ul class="rvl">${tr.sig.map(v=>`<li class="${v.t==='down'?'good':v.t==='up'?'bad':'none'}">${esc(v.m)}</li>`).join('')}${tr.vol?`<li class="bad">변동성: 중앙값에서 크게 벗어난 해 — ${esc(tr.outl.join(', '))}</li>`:'<li class="none">변동성: 5개년 중 튄 해 없음</li>'}</ul></div>`:'';
+    const role=`<div class="rvwb"><h5>카드 역할 기준</h5><p>이 학생에게 ${esc(RV_LV[e.j].n)}권(${RV_LV[e.j].c}) → <b>${esc(tr.roleTx||'')}</b> 으로 평가했어요.</p><p>${esc(tr.why||'')}</p></div>`;
+    body=res+role+tb+pc+sg+rules;
+  }
+  return body;
+}
+function rvWhyOpen(i,k){
+  const P=rvProf(),e=rvEval(i,P),u=U[i];
+  const old=document.getElementById('rvWhy');if(old)old.remove();
+  const el=document.createElement('div');el.id='rvWhy';el.className='rvwov';el.dataset.rvi=i;el.dataset.k=k;
+  el.innerHTML=`<div class="rvwm" role="dialog" aria-modal="true" aria-label="판단 근거"><div class="rvwh"><div><b>${esc(u[0])} ${esc(u[1])}</b><small>${esc(RV_TITLES[k])} · 판단 근거</small></div><button class="btn sm" data-rvwclose aria-label="닫기">닫기</button></div><div class="rvwbody">${rvWhyBody(e,k)}</div></div>`;
+  document.body.appendChild(el);
+  const cb=el.querySelector('[data-rvwclose]');if(cb)cb.focus();
+}
+function rvWhyClose(){const el=document.getElementById('rvWhy');if(el)el.remove()}
 function rvDetail(e){
   const i=e.i,u=U[i],b=B[basis][i],P=rvProf();
   const blk=(h,x)=>`<div class="rvd"><h5>${h} <span class="rvb ${RV_ST[x.st][1]}">${rvLab(x)}</span></h5><p>${esc(x.t).replace(/\n/g,'<br>')}</p>${x.src?`<small class="rvsrc">출처 ${esc(x.src)}</small>`:''}</div>`;
@@ -3701,7 +3897,7 @@ function rReview(){
       <td class="rvn"><button class="rvlink" data-rvopen="${i}"><b>${esc(u[0])}</b> ${esc(u[1])}</button>${hb?'<span class="rvhb">희망</span>':''}${cd.near.has(i)?`<span class="rvhb nr" title="희망 대학 ${esc(cd.near.get(i))}이(가) 막혀서 수준이 비슷한 곳으로 제안">${esc(cd.near.get(i))} 근처</span>`:''}${trkTag(u)}<small>${esc(u[5]||'')}${u[6]&&u[6]!==u[5]?' '+esc(u[6]):''} · 정원 ${cap(u[4])}</small></td>
       <td class="rvj">${rvChip(e.j)}</td>
       <td class="num"><b>${pct(b[1])}</b><small>적정 ${pct(b[3])} · 소신 ${pct(b[5])}</small></td>
-      ${rvCell(e.g)}${rvCell(e.q)}${rvCell(e.c)}${rvCell(e.t)}
+      ${rvCell(e.g,'g')}${rvCell(e.q,'q')}${rvCell(e.c,'c')}${rvCell(e.t,'t')}
       <td class="rvs"><b class="rvp p${e.pass}">${e.pass}</b><small>/4${e.warn?` · 주의 ${e.warn}`:''}</small></td>
       <td><input class="rvin" data-rv="jh" data-k="${esc(k)}" value="${esc(inf.jh||'')}" placeholder="진학사" aria-label="진학사 대조"></td>
       <td><input class="rvin" data-rv="mm" data-k="${esc(k)}" value="${esc(inf.mm||'')}" placeholder="마이맥" aria-label="대성마이맥 대조"></td>
@@ -3741,8 +3937,14 @@ function rvDraft(){
     L[v.dec].push(`${gunOf(u)}군 ${u[0]} ${u[1]} — 학생 누백 ${pct(b[1])}%${e?` · 통과 ${e.pass}/4`:''}${v.jh?` · 진학사 ${v.jh}`:''}${v.mm?` · 마이맥 ${v.mm}`:''}${v.memo?` · ${v.memo}`:''}`)});
   return L;
 }
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&document.getElementById('rvWhy')){rvWhyClose();return}
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('td[data-rvcell]')){const tr=e.target.closest('tr[data-rvi]');if(tr){e.preventDefault();rvWhyOpen(+tr.dataset.rvi,e.target.dataset.rvcell)}}
+});
 document.addEventListener('click',e=>{
   if(tab!=='review')return;
+  if(e.target.closest('[data-rvwclose]')||e.target.id==='rvWhy'){rvWhyClose();return}
+  const ck=e.target.closest('[data-rvcell]');if(ck){const tr=ck.closest('tr[data-rvi]');if(tr){rvWhyOpen(+tr.dataset.rvi,ck.dataset.rvcell);return}}
   const tg=e.target.closest('[data-rvtog]');if(tg){const i=+tg.dataset.rvtog;RVS.open.has(i)?RVS.open.delete(i):RVS.open.add(i);rReview();return}
   const op=e.target.closest('[data-rvopen]');if(op){openDetail(+op.dataset.rvopen);return}
   if(e.target.id==='rvMore'){RVS.lim+=150;rReview();return}
@@ -3796,7 +3998,7 @@ document.addEventListener('change',e=>{
   const t=e.target.closest&&e.target.closest('[data-rvadd]');if(t)rvAddFrom(t);
 });
 
-const PATCHES=[{"v": "v108", "i": ["상담 용어 사전 반영(검토 리스트): 상·하한선 목록을 서울대 > 연고 > 서성한 > 중경외시 > 건동홍숙 > 국숭세단성(국민·숭실·세종·단국·성신여대) > 광명상가(광운·명지·상명·가톨릭·서울과기대) > 한서삼, 여대는 이화여대 > 숙명여대 > 성신여대 > 삼여대(서울·덕성·동덕, 전체 서열에서는 광명상가와 한서삼 사이)로 정리. 진단서의 '건동홍숙부터 어디든'·'삼여대 이상'은 하한선, '서성한까지'는 상한선으로 읽음", "검토 리스트 하한선 보정: 하한선을 '지거국' 같은 라인으로 두면, 그 라인에 속한 대학이거나 라인 중간 수준보다 어렵지 않은 대학만 남김 (공주대·교통대 같은 더 쉬운 일반 국립대가 섞이던 문제)"]},{"v": "v107", "i": ["학생 보고서 지원 후보·최종 지원 상세 카드 맨 앞에 '모집 인원' 칸 추가 (모집군, 수시이월 포함 여부, 지역인재는 요강 인원 함께 표시)"]},{"v": "v105", "i": ["요강 변경사항 66건 보강(홈페이지 '정시 입결 한눈에 보기' 2027 변동사항과 대조, 총 689건·103개 대학). 수치가 달랐던 22건은 기존 값 유지", "희망 대학이 지금 성적으로 전부 후보에서 빠지면(안정·위험·결격 등) 그 대학과 수준이 비슷한 다른 대학의 소신·적정 모집단위를 '근처' 표시로 대신 제안(희망 학과·비희망·상하한선 조건은 그대로 적용, 체크로 끌 수 있음)", "검토 리스트에 '학생 조건' 패널 추가: 상한선·하한선(대학 라인), 희망 대학, 희망 학과·계열·구분, 비희망 학과·계열·구분을 칩으로 관리해 후보를 먼저 추림. 지역은 후보 선정 기준이 아님", "조건은 학생별로 저장. 홈페이지에서 연 경우 사전 진단서 답변을 AI로 읽어 자동으로 채우고(처음 한 번, '다시 읽기' 버튼), AI를 쓸 수 없으면 규칙으로 읽음. 못 알아본 글은 '확인 필요' 칩으로 남김", "결과 필터: 시·도 칩(여러 개 선택, 개수 표시)과 '인서울만'(서울 소재 대학), 검토 단계(① 군 이동 ② 모집인원 ③ 환산 ④ 추이) 통과 여부를 여러 개 동시에 선택(모두 통과 / 하나라도 통과), 주의 있는 곳 제외", "'희망 밖 제안도 보기'를 켜면 희망 조건에 맞는 곳에 '희망' 표시를 달고 먼저 보여줌. 희망 대학 모집단위가 후보에서 빠진 이유(안정·결격·위험 등)를 요약"]},{"v": "v104", "i": ["새 탭 '검토 리스트': 학생 성적으로 후보(연녹·노랑, 위험은 5개년 합격권에 한 번이라도 들어온 곳)를 추리고, 후보마다 ① 군 이동 ② 모집인원 증감 ③ 환산 방식 변경(이 학생에게 유리한지) ④ 5개년 입결·경쟁률 추이를 자동 검토해 통과 개수 순으로 정렬", "진학사·대성마이맥 대조 결과, 최종 판단(상향/적정/제외), 메모를 모집단위마다 적어 학생별로 저장. 상향·적정 판단을 지원희망에 담거나 초안 텍스트로 복사", "색 이름 주의: 이 탭은 상담 용어(파랑=안정, 연녹=적정, 노랑=소신)로 표기하고 프로그램 표기(적정·예상·소신)는 작게 병기. 다른 화면 표기는 그대로", "2027 모집군·모집인원 증감 자료(입결 34개교 2,152개 단위) 내장(tools/yr27_build.py). 환산 방식 판정은 반영비·가산점 변경 문구를 학생 강·약 영역과 응시 과목에 견준 참고용 규칙 판정"]},{"v": "v103", "i": ["정밀 매칭 도구 필터에 '지역인재 모집단위만 보기' 체크박스 추가 (이름에 [지역] 표기가 있는 단위, 서울대 지역균형 포함). 적용 칩·저장 프리셋·초기화에도 반영"]},{"v": "v102", "i": ["지역인재 모집단위에 모집인원·지원 자격(어느 지역 고교 이수·거주 요건)·선발 방식 표시: 거점국립대 9개교(강원·충북·충남·전북·전남·경북·경상국립·부산·제주) 요강 조사분 31개 단위 + 대학 공통 자격", '전형 유형 라벨에 마우스를 올리거나 학과 상세창 \'전형 유형\' 박스에서 확인 (요강 사본 기준, 입학처 원문 확인 필요)']},{"v": "v101", "i": ["대학 둘러보기·성적대 위치에 '분교 라인' 묶음 추가: 고려대(세종)·연세대(미래)·한양대(ERICA)·중앙대(다빈치)·건국대(글로컬)·동국대(WISE)·단국대(천안)·홍익대(세종)·한국외대(글로벌·송도)·상명대(천안) 및 국립대 타캠퍼스(강원대 강릉·원주·삼척, 경북대 상주, 부산대 밀양, 전남대 여수, 창원대 경남거창)"]},{"v": "v100", "i": ["고속성장분석기 20261220판으로 계산 모델 교체 (엑셀 저장값 38,970건 전부 일치, 모집단위 6,494 → 6,495개)", "적정·예상·소신 점수가 소폭 변경(평균 약 -1~-2점), 약 135개 모집단위가 모집군 '수시이월'로 이동, 일부 모집단위 정원·명칭 변경", "예시 학생 점수는 새 파일의 수능입력이 비어 있어 이전 예시 점수로 채움"]},{"v": "v99", "i": ["실장 계정으로 도구를 열면 저장된 학생 목록이 담당 컨설턴트별로 묶여 나옴 (컨설턴트 이름은 표시하지 않고 '담당 1·2…' 번호로만 구분, 담당이 없거나 확인 안 되는 학생은 맨 아래)", "컨설턴트 계정·다운로드본은 기존처럼 한 줄 목록"]},{"v": "v98", "i": ["대학 성적대 위치(차트) 탭 필터에 '수도권 대학만' 추가 (서울·경기·인천 소재, 모집단위 지역 기준)"]},{"v": "v97", "i": ["학교 공개 환산점수 입결 조사분 추가 반영: 공주대(2024~2026) 66개 학과, 군산대(2022~2026) 32개 학과, 한성대(2024~2026) 9개 학과 — 학생 보고서·컨설턴트 환산 점수 탭에서 점수 추이 그래프로 표시 (이번 반영으로 공식 점수 그래프 약 1,705개 모집단위)", "계명·영남·부경·창원·한경국립·한국교통·한국해양·한밭·한국교원·순천대는 학교가 70% 컷을 공개하지 않거나 자료 접속이 안 되어 이번에도 미반영(내 위치 그래프 유지)", "척도가 올해 점수와 크게 다른 연도는 자동 제외"]},{"v": "v96", "i": ["홈페이지에서 학생을 열면 사전 진단서(폼) 답변으로 '학생 요청사항'이 구어체로 자동 입력 (희망 대학·학과, 기피 학과, 선호 지역, 우선순위, 상·하한선, 원서 성향, 재수 의향, 질문·추가 요청)", "요청사항 칸 옆 '📋 폼에서 가져오기' 버튼: 다시 가져오거나, 이미 적은 내용이 있으면 뒤에 덧붙임", "처음 한 번만 자동으로 채우고, 지운 칸을 다시 채우지 않음"]},{"v": "v95", "i": ["보고서 코멘트 칸 사진 붙여넣기: 사진을 복사해 칸을 클릭하고 Ctrl+V(맥 ⌘+V)만 하면 바로 첨부, '📋 붙여넣기' 버튼과 끌어다 놓기도 지원 (파일로 저장할 필요 없음)", "홈페이지에서 연 경우 보고서 컨설턴트 코멘트 칸마다 AI 버튼 추가: ✨ 다듬기(문장만 정리) · ＋ 살 붙이기(도구 안 성적·판정·입결 근거 덧붙임) · 📝 초안(빈 칸 초안) — 미리보기에서 확인·수정 후 '적용'을 눌러야 반영", "AI에는 학생 이름·연락처·학교명을 보내지 않고, 자료에 없는 숫자가 나오면 경고를 표시"]},{"v": "v94", "i": ["학교 공개 환산점수 입결 조사분 반영: 덕성여대(5개년)·인천대(5개년)·경기대(3개년)·가톨릭대(2개년) 113개 학과 — 학생 보고서·컨설턴트 환산 점수 탭에서 점수 추이 그래프로 표시", "동덕여대·서울여대는 공개 자료가 2026학년도 한 해뿐이라 조사 결과만 저장(그래프는 내 위치 유지), 성신여대는 70% 컷이 아닌 평균만 공개해 제외, 가천대는 자료 확보 실패"]},{"v": "v93", "i": ["학생 보고서 5개년 입결 추이: 역산한 추정 환산점수는 더 이상 내보내지 않음", "학교 공개 환산점수(34개교)가 있는 학과는 그 값으로 점수 추이 그래프 유지 (올해 점수와 척도가 다른 해·학교는 자동 제외)", "공개 점수가 없는 학과는 누백 숫자 없이 해마다 합격선 대비 내 위치(합격권 안·근접·소신·상향)를 보여주는 그래프로 대체", "컨설턴트 화면의 5개년 입결 추이 환산 점수 기준 탭도 학생 보고서와 같은 그래프로 통일 (공개 점수가 있으면 추정값 행 삭제, 없으면 내 위치 그래프 + 조사 진행중 배지)", "표 열 설정: 전형 유형 기본 숨김, 과거 5개년 상위 70% 누백 열 추가(기본 표시), 과거 합격권 누백 열 제목 연도(26→22) 바로잡음", "표를 좌우로 스크롤해도 학과 열이 왼쪽에 고정되어 따라옴"]},{"v": "v92", "i": ["홈페이지에서 따로 수정된 내용을 원본에 합침 (지원희망 표 학생 누백 정렬, 3개년 경쟁률 표, 보고서 대학별 바로 이동·선택 출력)"]},{"v": "v91", "i": ["보고서 출력 점검: 작년 대비 변동사항 카드에서 긴 값(영어 환산표 등)이 칸 밖으로 삐져나가던 문제 수정", "인쇄 PDF 아래쪽이 회색으로 나오던 문제 수정(바탕 흰색 고정)", "사진·긴 코멘트가 있어도 쪽이 통째로 밀려 큰 빈칸이 생기지 않도록 쪽 나눔 규칙 정리, 차트 높이·여백 조정으로 쪽 수 감소", "작년 대비 변동사항이 길면 카드 단위로 쪽을 넘기고, 판정 분포·공통 안내 표 폭을 좁은 인쇄 폭에서도 안 넘치게 보정", "인쇄에서 의미 없는 '근거·조사 시점' 접힘 항목 숨김"]},{"v": "v90", "i": ["크게 보기 창의 PDF 버튼이 빈 페이지로 나오던 문제 수정(쪽 번호 포함)", "보고서 탭에 '크게 보기' 버튼 추가 (새 창에 보고서를 크게 띄움: 장 이동 바, 글자 크기 조절, 수업·화면 공유용)"]},{"v": "v89", "i": ["데이터 관리 패치 노트를 최근 3개만 보이고 이전 버전은 접어두기 (펼쳐보기)", "대학 둘러보기: 대학 안으로 들어간 상세 표 화면만 좌우 폭 확대(그룹 카드 화면은 기존 폭 유지)", "상담 메모에 '이 부분은 보고서에 직접 노출됨' 표시 추가, 보고서에 나가지 않는 '컨설턴트 전용 메모' 칸 신설"]},{"v": "v88", "i": ["요강 변경사항 조사 9차: 한양대(ERICA)·신한대·고려대(세종)·한국해양대·전남대(여수) 추가, 동명대는 2026 요강 확보 실패로 '조사 후 미확인' 표시 (103개 대학, 623건)"]},{"v": "v87", "i": ["요강 변경사항 조사 8차: 단국대(천안)·한국외대(글로벌)·강원대(강릉)·신구대·유한대 추가, 동국대(WISE)·연성대는 요강 확보 실패로 '조사 후 미확인' 표시 (97개 대학, 574건)"]},{"v": "v86", "i": ["학생 탭 내보내기를 '이 학생만 내보내기'와 '전체 내보내기'로 분리 (전체는 저장된 학생 전원을 파일 하나로)", "가져오기가 전체 내보내기 파일도 인식해 학생 여러 명을 한 번에 추가", "요강 변경사항 조사 7차: 수원대·경남대·한서대·대진대·남서울대 추가 (90개 대학, 538건)"]},{"v": "v85", "i": ["보고서에 1장 '2027학년도 정시 공통 안내' 추가 (핵심 요약 다음, 기존 장은 2~8장으로 한 칸씩 밀림)", "공통 안내 전문은 PDF 저장·학생 전송 때만 들어가고, 컨설턴트 화면에는 삽입 예정 안내문만 표시", "왼쪽 목차 체크박스로 공통 안내 포함·제외 가능", "'공통 보고서 확인하기'(새 창 미리보기)와 'PDF로 저장'(공통 안내만 따로 저장) 버튼 추가"]},{"v": "v84", "i": ["상단 검색창 왼쪽에 저장 버튼 추가 (어느 탭에서나 현재 학생 저장)"]},{"v": "v83", "i": ["헤더에 현재 버전 표시 (홈페이지 컨설턴트 화면에서도 보임)"]},{"v": "v82", "i": ["요강 변경사항 12개교 추가 (우석·우송·호서·신라·중부·청주·대전대·한림·목원·서원·세명·상지) — 총 85개교"]},{"v": "v81", "i": ["데이터 관리 탭에 버전·패치 노트 칸 추가"]}, {"v": "v80", "i": ["요강 변경사항 12개교 추가 (공주·동의·대구·창원·한남·한경국립·경성·전주·한국교통·군산·배재·한국공학) — 총 73개교 417건", "목포대·한밭대 변경사항이 학과 정보에 안 보이던 문제 수정"]}, {"v": "v79", "i": ["학생 보고서에서도 영어 등급별 감점을 합격선 사다리 아래로 이동"]}, {"v": "v78", "i": ["학과 상세창에 \"undefined\"가 보이고 5개년 입결 추이 차트가 빠졌던 오류 수정"]}, {"v": "v77", "i": ["한밭·목포·고려·홍익 보완 조사 반영 (61개교 356건)", "2026 요강과 비교하지 못한 학교는 학과 정보에 \"조사 후 미확인\" 표시"]}, {"v": "v76", "i": ["요강 변경사항 13개교 추가 (원광·영남·계명·조선·동아·울산·순천향·대구가톨릭·건양·을지·인제·가톨릭관동·부경)"]}, {"v": "v75", "i": ["학과 상세창: 영어 등급별 감점을 합격선 사다리 바로 아래로 이동"]}, {"v": "v74", "i": ["요강 변경사항 26개교 추가 (수도권 사립·지방 거점국립대) — 총 46개교"]}, {"v": "v73", "i": ["학생부 반영·펑크 예측·전형 유형 박스를 항목형(표)으로 정리"]}, {"v": "v72", "i": ["요강 변경사항을 항목별 표(이전→이후)로 표시, 서울 주요 20개 대학 반영"]}, {"v": "v71", "i": ["표 열 순서를 누백 묶음 → 점수 묶음 → 과거 → 기타로 정리, 묶음 구분선 추가", "적정·예상·소신 색 구분(파랑·초록·주황), 예상(%) 열 기본 표시"]}, {"v": "v70", "i": ["수능 반영 박스 개편", "5개년 입결 추이에 누백/환산 점수 보기 전환", "환산 점수 열 추가, 열 설정 버튼 확대"]}, {"v": "v69", "i": ["작년 대비 변동사항 칸 추가(정원·경쟁률·충원·신규 자동 + 직접 입력), 학생 보고서에도 포함"]}, {"v": "v68", "i": ["학과 상세창을 화면 절반 폭으로 확대하고 글씨·표 키움"]}, {"v": "v67", "i": ["보고서 \"환산 불리/유리\" 안내에서 누백 제거"]}, {"v": "v66", "i": ["학생 보고서: 누백 대신 환산 점수 표시, 합격선 사다리·입결 추이 환산 점수로 변경", "보고서 7장 \"지원 후보 모집단위\" 신설"]}, {"v": "v65", "i": ["보고서 사진을 한 줄에 한 장씩 세로로 배치"]}, {"v": "v64", "i": ["홈페이지 연동 기능을 원본에 통합"]}];
+const PATCHES=[{"v": "v111", "i": ["검토 리스트 ④ 5개년 추이를 『정시 컨설팅 없이 대학가기』 기준으로 바꿨어요: 입결 오르락내리락 법칙(작년이 크게 높았으면 올해 하락, 크게 낮았으면 올해 상승), 5개년 변동성, 70%컷·최종컷 간격, 경쟁률×입결 5패턴(뜨는 학과·위험·펑크 전조·평이·강한 펑크 후보)", "소신·상향 카드는 변동성이 크고 올해 입결이 내려갈 곳을 통과로, 안정·적정 카드는 변동이 작고 평균과 일치하는 곳을 통과로 봐요(상승 우려·합격권 0회는 주의)", "검토 리스트의 ①②③④ 칸을 누르면 판정 기준과 이 모집단위의 판단 근거(연도별 입결·경쟁률·충원 표, 모집군·정원 변화, 환산 변경 항목)를 자세히 볼 수 있어요 (닫기·Esc)"]}, {"v": "v110", "i": ["관심 대학 탭을 대학 둘러보기와 같은 카테고리(서연고·서성한·경기권 주요대학·지거국 등)별로 묶어서 표시 (카테고리별/전체 한 줄 보기 전환, 두 카테고리에 걸친 대학은 첫 카테고리에 두고 나머지는 카드 태그로 표시)"]},{"v": "v109", "i": ["학생별 '관심 대학' 설정: 대학 둘러보기 카드·성적대 위치 대학 행의 ☆를 누르면 담기/빼기 (학생마다 따로 저장)", "학생 정보 탭 옆에 새 '관심 대학' 탭: 담은 대학을 카드로 모아 보여줌 (판정 분포·대학 위치·모집단위 수·정원 합·2027 요강 변경 건수, 대학별 메모, 대학 상세·성적대 위치로 바로 이동, 이름으로 바로 추가, 유리한 판정순·대학 위치순·이름순 정렬)"]},{"v": "v108", "i": ["상담 용어 사전 반영(검토 리스트): 상·하한선 목록을 서울대 > 연고 > 서성한 > 중경외시 > 건동홍숙 > 국숭세단성(국민·숭실·세종·단국·성신여대) > 광명상가(광운·명지·상명·가톨릭·서울과기대) > 한서삼, 여대는 이화여대 > 숙명여대 > 성신여대 > 삼여대(서울·덕성·동덕, 전체 서열에서는 광명상가와 한서삼 사이)로 정리. 진단서의 '건동홍숙부터 어디든'·'삼여대 이상'은 하한선, '서성한까지'는 상한선으로 읽음", "검토 리스트 하한선 보정: 하한선을 '지거국' 같은 라인으로 두면, 그 라인에 속한 대학이거나 라인 중간 수준보다 어렵지 않은 대학만 남김 (공주대·교통대 같은 더 쉬운 일반 국립대가 섞이던 문제)"]},{"v": "v107", "i": ["학생 보고서 지원 후보·최종 지원 상세 카드 맨 앞에 '모집 인원' 칸 추가 (모집군, 수시이월 포함 여부, 지역인재는 요강 인원 함께 표시)"]},{"v": "v105", "i": ["요강 변경사항 66건 보강(홈페이지 '정시 입결 한눈에 보기' 2027 변동사항과 대조, 총 689건·103개 대학). 수치가 달랐던 22건은 기존 값 유지", "희망 대학이 지금 성적으로 전부 후보에서 빠지면(안정·위험·결격 등) 그 대학과 수준이 비슷한 다른 대학의 소신·적정 모집단위를 '근처' 표시로 대신 제안(희망 학과·비희망·상하한선 조건은 그대로 적용, 체크로 끌 수 있음)", "검토 리스트에 '학생 조건' 패널 추가: 상한선·하한선(대학 라인), 희망 대학, 희망 학과·계열·구분, 비희망 학과·계열·구분을 칩으로 관리해 후보를 먼저 추림. 지역은 후보 선정 기준이 아님", "조건은 학생별로 저장. 홈페이지에서 연 경우 사전 진단서 답변을 AI로 읽어 자동으로 채우고(처음 한 번, '다시 읽기' 버튼), AI를 쓸 수 없으면 규칙으로 읽음. 못 알아본 글은 '확인 필요' 칩으로 남김", "결과 필터: 시·도 칩(여러 개 선택, 개수 표시)과 '인서울만'(서울 소재 대학), 검토 단계(① 군 이동 ② 모집인원 ③ 환산 ④ 추이) 통과 여부를 여러 개 동시에 선택(모두 통과 / 하나라도 통과), 주의 있는 곳 제외", "'희망 밖 제안도 보기'를 켜면 희망 조건에 맞는 곳에 '희망' 표시를 달고 먼저 보여줌. 희망 대학 모집단위가 후보에서 빠진 이유(안정·결격·위험 등)를 요약"]},{"v": "v104", "i": ["새 탭 '검토 리스트': 학생 성적으로 후보(연녹·노랑, 위험은 5개년 합격권에 한 번이라도 들어온 곳)를 추리고, 후보마다 ① 군 이동 ② 모집인원 증감 ③ 환산 방식 변경(이 학생에게 유리한지) ④ 5개년 입결·경쟁률 추이를 자동 검토해 통과 개수 순으로 정렬", "진학사·대성마이맥 대조 결과, 최종 판단(상향/적정/제외), 메모를 모집단위마다 적어 학생별로 저장. 상향·적정 판단을 지원희망에 담거나 초안 텍스트로 복사", "색 이름 주의: 이 탭은 상담 용어(파랑=안정, 연녹=적정, 노랑=소신)로 표기하고 프로그램 표기(적정·예상·소신)는 작게 병기. 다른 화면 표기는 그대로", "2027 모집군·모집인원 증감 자료(입결 34개교 2,152개 단위) 내장(tools/yr27_build.py). 환산 방식 판정은 반영비·가산점 변경 문구를 학생 강·약 영역과 응시 과목에 견준 참고용 규칙 판정"]},{"v": "v103", "i": ["정밀 매칭 도구 필터에 '지역인재 모집단위만 보기' 체크박스 추가 (이름에 [지역] 표기가 있는 단위, 서울대 지역균형 포함). 적용 칩·저장 프리셋·초기화에도 반영"]},{"v": "v102", "i": ["지역인재 모집단위에 모집인원·지원 자격(어느 지역 고교 이수·거주 요건)·선발 방식 표시: 거점국립대 9개교(강원·충북·충남·전북·전남·경북·경상국립·부산·제주) 요강 조사분 31개 단위 + 대학 공통 자격", '전형 유형 라벨에 마우스를 올리거나 학과 상세창 \'전형 유형\' 박스에서 확인 (요강 사본 기준, 입학처 원문 확인 필요)']},{"v": "v101", "i": ["대학 둘러보기·성적대 위치에 '분교 라인' 묶음 추가: 고려대(세종)·연세대(미래)·한양대(ERICA)·중앙대(다빈치)·건국대(글로컬)·동국대(WISE)·단국대(천안)·홍익대(세종)·한국외대(글로벌·송도)·상명대(천안) 및 국립대 타캠퍼스(강원대 강릉·원주·삼척, 경북대 상주, 부산대 밀양, 전남대 여수, 창원대 경남거창)"]},{"v": "v100", "i": ["고속성장분석기 20261220판으로 계산 모델 교체 (엑셀 저장값 38,970건 전부 일치, 모집단위 6,494 → 6,495개)", "적정·예상·소신 점수가 소폭 변경(평균 약 -1~-2점), 약 135개 모집단위가 모집군 '수시이월'로 이동, 일부 모집단위 정원·명칭 변경", "예시 학생 점수는 새 파일의 수능입력이 비어 있어 이전 예시 점수로 채움"]},{"v": "v99", "i": ["실장 계정으로 도구를 열면 저장된 학생 목록이 담당 컨설턴트별로 묶여 나옴 (컨설턴트 이름은 표시하지 않고 '담당 1·2…' 번호로만 구분, 담당이 없거나 확인 안 되는 학생은 맨 아래)", "컨설턴트 계정·다운로드본은 기존처럼 한 줄 목록"]},{"v": "v98", "i": ["대학 성적대 위치(차트) 탭 필터에 '수도권 대학만' 추가 (서울·경기·인천 소재, 모집단위 지역 기준)"]},{"v": "v97", "i": ["학교 공개 환산점수 입결 조사분 추가 반영: 공주대(2024~2026) 66개 학과, 군산대(2022~2026) 32개 학과, 한성대(2024~2026) 9개 학과 — 학생 보고서·컨설턴트 환산 점수 탭에서 점수 추이 그래프로 표시 (이번 반영으로 공식 점수 그래프 약 1,705개 모집단위)", "계명·영남·부경·창원·한경국립·한국교통·한국해양·한밭·한국교원·순천대는 학교가 70% 컷을 공개하지 않거나 자료 접속이 안 되어 이번에도 미반영(내 위치 그래프 유지)", "척도가 올해 점수와 크게 다른 연도는 자동 제외"]},{"v": "v96", "i": ["홈페이지에서 학생을 열면 사전 진단서(폼) 답변으로 '학생 요청사항'이 구어체로 자동 입력 (희망 대학·학과, 기피 학과, 선호 지역, 우선순위, 상·하한선, 원서 성향, 재수 의향, 질문·추가 요청)", "요청사항 칸 옆 '📋 폼에서 가져오기' 버튼: 다시 가져오거나, 이미 적은 내용이 있으면 뒤에 덧붙임", "처음 한 번만 자동으로 채우고, 지운 칸을 다시 채우지 않음"]},{"v": "v95", "i": ["보고서 코멘트 칸 사진 붙여넣기: 사진을 복사해 칸을 클릭하고 Ctrl+V(맥 ⌘+V)만 하면 바로 첨부, '📋 붙여넣기' 버튼과 끌어다 놓기도 지원 (파일로 저장할 필요 없음)", "홈페이지에서 연 경우 보고서 컨설턴트 코멘트 칸마다 AI 버튼 추가: ✨ 다듬기(문장만 정리) · ＋ 살 붙이기(도구 안 성적·판정·입결 근거 덧붙임) · 📝 초안(빈 칸 초안) — 미리보기에서 확인·수정 후 '적용'을 눌러야 반영", "AI에는 학생 이름·연락처·학교명을 보내지 않고, 자료에 없는 숫자가 나오면 경고를 표시"]},{"v": "v94", "i": ["학교 공개 환산점수 입결 조사분 반영: 덕성여대(5개년)·인천대(5개년)·경기대(3개년)·가톨릭대(2개년) 113개 학과 — 학생 보고서·컨설턴트 환산 점수 탭에서 점수 추이 그래프로 표시", "동덕여대·서울여대는 공개 자료가 2026학년도 한 해뿐이라 조사 결과만 저장(그래프는 내 위치 유지), 성신여대는 70% 컷이 아닌 평균만 공개해 제외, 가천대는 자료 확보 실패"]},{"v": "v93", "i": ["학생 보고서 5개년 입결 추이: 역산한 추정 환산점수는 더 이상 내보내지 않음", "학교 공개 환산점수(34개교)가 있는 학과는 그 값으로 점수 추이 그래프 유지 (올해 점수와 척도가 다른 해·학교는 자동 제외)", "공개 점수가 없는 학과는 누백 숫자 없이 해마다 합격선 대비 내 위치(합격권 안·근접·소신·상향)를 보여주는 그래프로 대체", "컨설턴트 화면의 5개년 입결 추이 환산 점수 기준 탭도 학생 보고서와 같은 그래프로 통일 (공개 점수가 있으면 추정값 행 삭제, 없으면 내 위치 그래프 + 조사 진행중 배지)", "표 열 설정: 전형 유형 기본 숨김, 과거 5개년 상위 70% 누백 열 추가(기본 표시), 과거 합격권 누백 열 제목 연도(26→22) 바로잡음", "표를 좌우로 스크롤해도 학과 열이 왼쪽에 고정되어 따라옴"]},{"v": "v92", "i": ["홈페이지에서 따로 수정된 내용을 원본에 합침 (지원희망 표 학생 누백 정렬, 3개년 경쟁률 표, 보고서 대학별 바로 이동·선택 출력)"]},{"v": "v91", "i": ["보고서 출력 점검: 작년 대비 변동사항 카드에서 긴 값(영어 환산표 등)이 칸 밖으로 삐져나가던 문제 수정", "인쇄 PDF 아래쪽이 회색으로 나오던 문제 수정(바탕 흰색 고정)", "사진·긴 코멘트가 있어도 쪽이 통째로 밀려 큰 빈칸이 생기지 않도록 쪽 나눔 규칙 정리, 차트 높이·여백 조정으로 쪽 수 감소", "작년 대비 변동사항이 길면 카드 단위로 쪽을 넘기고, 판정 분포·공통 안내 표 폭을 좁은 인쇄 폭에서도 안 넘치게 보정", "인쇄에서 의미 없는 '근거·조사 시점' 접힘 항목 숨김"]},{"v": "v90", "i": ["크게 보기 창의 PDF 버튼이 빈 페이지로 나오던 문제 수정(쪽 번호 포함)", "보고서 탭에 '크게 보기' 버튼 추가 (새 창에 보고서를 크게 띄움: 장 이동 바, 글자 크기 조절, 수업·화면 공유용)"]},{"v": "v89", "i": ["데이터 관리 패치 노트를 최근 3개만 보이고 이전 버전은 접어두기 (펼쳐보기)", "대학 둘러보기: 대학 안으로 들어간 상세 표 화면만 좌우 폭 확대(그룹 카드 화면은 기존 폭 유지)", "상담 메모에 '이 부분은 보고서에 직접 노출됨' 표시 추가, 보고서에 나가지 않는 '컨설턴트 전용 메모' 칸 신설"]},{"v": "v88", "i": ["요강 변경사항 조사 9차: 한양대(ERICA)·신한대·고려대(세종)·한국해양대·전남대(여수) 추가, 동명대는 2026 요강 확보 실패로 '조사 후 미확인' 표시 (103개 대학, 623건)"]},{"v": "v87", "i": ["요강 변경사항 조사 8차: 단국대(천안)·한국외대(글로벌)·강원대(강릉)·신구대·유한대 추가, 동국대(WISE)·연성대는 요강 확보 실패로 '조사 후 미확인' 표시 (97개 대학, 574건)"]},{"v": "v86", "i": ["학생 탭 내보내기를 '이 학생만 내보내기'와 '전체 내보내기'로 분리 (전체는 저장된 학생 전원을 파일 하나로)", "가져오기가 전체 내보내기 파일도 인식해 학생 여러 명을 한 번에 추가", "요강 변경사항 조사 7차: 수원대·경남대·한서대·대진대·남서울대 추가 (90개 대학, 538건)"]},{"v": "v85", "i": ["보고서에 1장 '2027학년도 정시 공통 안내' 추가 (핵심 요약 다음, 기존 장은 2~8장으로 한 칸씩 밀림)", "공통 안내 전문은 PDF 저장·학생 전송 때만 들어가고, 컨설턴트 화면에는 삽입 예정 안내문만 표시", "왼쪽 목차 체크박스로 공통 안내 포함·제외 가능", "'공통 보고서 확인하기'(새 창 미리보기)와 'PDF로 저장'(공통 안내만 따로 저장) 버튼 추가"]},{"v": "v84", "i": ["상단 검색창 왼쪽에 저장 버튼 추가 (어느 탭에서나 현재 학생 저장)"]},{"v": "v83", "i": ["헤더에 현재 버전 표시 (홈페이지 컨설턴트 화면에서도 보임)"]},{"v": "v82", "i": ["요강 변경사항 12개교 추가 (우석·우송·호서·신라·중부·청주·대전대·한림·목원·서원·세명·상지) — 총 85개교"]},{"v": "v81", "i": ["데이터 관리 탭에 버전·패치 노트 칸 추가"]}, {"v": "v80", "i": ["요강 변경사항 12개교 추가 (공주·동의·대구·창원·한남·한경국립·경성·전주·한국교통·군산·배재·한국공학) — 총 73개교 417건", "목포대·한밭대 변경사항이 학과 정보에 안 보이던 문제 수정"]}, {"v": "v79", "i": ["학생 보고서에서도 영어 등급별 감점을 합격선 사다리 아래로 이동"]}, {"v": "v78", "i": ["학과 상세창에 \"undefined\"가 보이고 5개년 입결 추이 차트가 빠졌던 오류 수정"]}, {"v": "v77", "i": ["한밭·목포·고려·홍익 보완 조사 반영 (61개교 356건)", "2026 요강과 비교하지 못한 학교는 학과 정보에 \"조사 후 미확인\" 표시"]}, {"v": "v76", "i": ["요강 변경사항 13개교 추가 (원광·영남·계명·조선·동아·울산·순천향·대구가톨릭·건양·을지·인제·가톨릭관동·부경)"]}, {"v": "v75", "i": ["학과 상세창: 영어 등급별 감점을 합격선 사다리 바로 아래로 이동"]}, {"v": "v74", "i": ["요강 변경사항 26개교 추가 (수도권 사립·지방 거점국립대) — 총 46개교"]}, {"v": "v73", "i": ["학생부 반영·펑크 예측·전형 유형 박스를 항목형(표)으로 정리"]}, {"v": "v72", "i": ["요강 변경사항을 항목별 표(이전→이후)로 표시, 서울 주요 20개 대학 반영"]}, {"v": "v71", "i": ["표 열 순서를 누백 묶음 → 점수 묶음 → 과거 → 기타로 정리, 묶음 구분선 추가", "적정·예상·소신 색 구분(파랑·초록·주황), 예상(%) 열 기본 표시"]}, {"v": "v70", "i": ["수능 반영 박스 개편", "5개년 입결 추이에 누백/환산 점수 보기 전환", "환산 점수 열 추가, 열 설정 버튼 확대"]}, {"v": "v69", "i": ["작년 대비 변동사항 칸 추가(정원·경쟁률·충원·신규 자동 + 직접 입력), 학생 보고서에도 포함"]}, {"v": "v68", "i": ["학과 상세창을 화면 절반 폭으로 확대하고 글씨·표 키움"]}, {"v": "v67", "i": ["보고서 \"환산 불리/유리\" 안내에서 누백 제거"]}, {"v": "v66", "i": ["학생 보고서: 누백 대신 환산 점수 표시, 합격선 사다리·입결 추이 환산 점수로 변경", "보고서 7장 \"지원 후보 모집단위\" 신설"]}, {"v": "v65", "i": ["보고서 사진을 한 줄에 한 장씩 세로로 배치"]}, {"v": "v64", "i": ["홈페이지 연동 기능을 원본에 통합"]}];
 const APP_VER=PATCHES[0].v;
 {const t=document.getElementById('verTag');if(t)t.textContent=APP_VER}
 let ASSETS=null, PENDING=null;
@@ -3982,15 +4184,90 @@ async function applyStudentParam(){
   if(changed) await saveStudent(false);
 }
 const LS_STU='medsky_jeongsi_students_v1'+MUID;
+/* ===== 서버 동기화 (MEDSKY 연동) =====
+   서버가 window.MEDSKY_UID 를 주입한 경우(로그인한 컨설턴트가 홈페이지에서 연 도구)에는 학생 정보와 보고서 사진을
+   컨설턴트 계정에 저장한다. 브라우저(localStorage·IndexedDB)는 복사본일 뿐이라 크롬·엣지·다른 노트북에서 같은 목록이 보인다.
+   MEDSKY_UID 가 없는 단독 실행(내려받은 프로그램)은 예전처럼 이 브라우저에만 저장한다.
+   - 쓰기: 먼저 이 브라우저에 저장하고, 서버에는 대기열에 넣어 올린다(실패하면 남겨 두었다가 다시 올린다).
+   - 읽기: 시작할 때, 창으로 돌아올 때, 1분마다 서버 내용을 받아 복사본을 맞춘다. 올리지 못한 것은 건드리지 않는다.
+   - 처음 한 번: 이 브라우저에 이미 있던 학생·사진을 모두 서버로 올린다(기존 데이터 이전). */
+let SYNCAPI=null;
 function localDb(){
+  const SYNC=!!window.MEDSKY_UID, API='/api/consultant/jungsi/tool-sync';
+  const PEND=LS_STU+'_pending', MIG=LS_STU+'_migrated';
   const load=()=>{try{return JSON.parse(localStorage.getItem(LS_STU)||'{}')}catch(e){return {}}};
   const store=o=>localStorage.setItem(LS_STU,JSON.stringify(o));
   const subs=new Set(); const fire=()=>{const o=load();const docs=Object.entries(o).map(([id,b])=>({id,data:()=>b}));subs.forEach(f=>f({docs}))};
+  const lp=()=>{try{return JSON.parse(localStorage.getItem(PEND)||'{}')}catch(e){return {}}};
+  const sp=o=>{try{localStorage.setItem(PEND,JSON.stringify(o))}catch(e){}};
+  const mark=(k,op)=>{if(!SYNC)return;const p=lp();p[k]=op;sp(p);kick()};
+  let running=false,rerun=false,warned=false,deferred=false,kt=null;
+  async function call(method,qs,body){
+    const r=await fetch(API+(qs||''),{method,headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined,credentials:'same-origin',cache:'no-store'});
+    const j=await r.json().catch(()=>null);
+    if(!r.ok||!j||j.ok===false){const e=new Error((j&&j.message)||('HTTP '+r.status));e.status=r.status;throw e}
+    return j;
+  }
+  async function push(){
+    const p=lp();
+    for(const k of Object.keys(p)){
+      const [kind,id]=[k.slice(0,k.indexOf(':')),k.slice(k.indexOf(':')+1)],op=p[k];
+      try{
+        if(kind==='stu'){
+          if(op==='put'){const o=load()[id];if(o)await call('PUT','',{kind:'student',id,data:o,updated:o.updated||Date.now()})}
+          else await call('DELETE','?kind=student&id='+encodeURIComponent(id));
+        }else{
+          if(op==='put'){const d=await idbGet0('img:'+id);if(d)await call('PUT','',{kind:'image',id,data:d,updated:Date.now()})}
+          else await call('DELETE','?kind=image&id='+encodeURIComponent(id));
+        }
+        const q=lp();if(q[k]===op){delete q[k];sp(q)}
+      }catch(e){
+        if(e&&(e.status===400||e.status===413)){const q=lp();delete q[k];sp(q);console.warn('서버 저장 건너뜀',k,e.message)}
+        else throw e;
+      }
+    }
+  }
+  async function pull(){
+    const j=await call('GET'); const o=load(),p=lp(),seen=new Set(); const before=JSON.stringify(o);
+    for(const it of j.items||[]){seen.add(it.id); if(p['stu:'+it.id])continue; if(it.deleted)delete o[it.id]; else if(it.data)o[it.id]=it.data}
+    for(const id of Object.keys(o)) if(!seen.has(id)&&!p['stu:'+id]) delete o[id];
+    if(JSON.stringify(o)!==before||deferred){
+      store(o);
+      /* 입력 중이면 목록을 다시 그리지 않고 다음 동기화 때 반영한다(타이핑이 끊기지 않게) */
+      const ae=document.activeElement; if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)){deferred=true}else{deferred=false;fire()}
+    }
+  }
+  async function migrate(){
+    if(localStorage.getItem(MIG))return;
+    const p=lp(); Object.keys(load()).forEach(id=>{p['stu:'+id]='put'});
+    try{for(const k of await idbKeys()){if(typeof k==='string'&&k.indexOf('img:')===0)p['img:'+k.slice(4)]='put'}}catch(e){}
+    sp(p); localStorage.setItem(MIG,String(Date.now()));
+  }
+  async function cycle(){
+    if(!SYNC)return;
+    if(running){rerun=true;return}
+    running=true;
+    try{ do{rerun=false; await migrate(); await push(); await pull()}while(rerun); warned=false }
+    catch(e){ console.warn('서버 동기화 실패',e); if(!warned&&e&&e.status!==401){warned=true;try{toast('서버에 저장하지 못했어요. 이 브라우저에는 저장돼 있고, 연결되면 자동으로 올라가요')}catch(x){}} }
+    running=false;
+  }
+  function kick(){ clearTimeout(kt); kt=setTimeout(cycle,400) }
+  if(SYNC){
+    SYNCAPI={
+      putImg:id=>mark('img:'+id,'put'), delImg:id=>mark('img:'+id,'del'),
+      getImg:async id=>{try{const j=await call('GET','?kind=image&id='+encodeURIComponent(id));return j.data||undefined}catch(e){return undefined}},
+    };
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')kick()});
+    window.addEventListener('online',kick); window.addEventListener('focus',kick);
+    setInterval(()=>{if(document.visibilityState==='visible')cycle()},60000);
+  }
   const col={
-    add:async b=>{const o=load();const id='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);o[id]=b;store(o);fire();return {id}},
-    doc:id=>({set:async b=>{const o=load();o[id]=b;store(o);fire()},delete:async()=>{const o=load();delete o[id];store(o);fire()}}),
+    add:async b=>{const o=load();const id='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);o[id]=b;store(o);mark('stu:'+id,'put');fire();return {id}},
+    doc:id=>({set:async b=>{const o=load();o[id]=b;store(o);mark('stu:'+id,'put');fire()},delete:async()=>{const o=load();delete o[id];store(o);mark('stu:'+id,'del');fire()}}),
     onSnapshot:cb=>{subs.add(cb);cb({docs:Object.entries(load()).map(([id,b])=>({id,data:()=>b}))});return ()=>subs.delete(cb)},
   };
+  /* 목록은 먼저 이 브라우저의 복사본으로 보여 주고, 서버 내용이 오면 갱신한다 */
+  if(SYNC) setTimeout(cycle,0);
   return {doc:()=>({collection:()=>col}),collection:()=>({doc:()=>({get:async()=>({exists:false}),set:async()=>{}})})};
 }
 function localDownloads(){
@@ -4000,9 +4277,17 @@ function localDownloads(){
 }
 /* 업로드한 고속성장분석기 모델은 용량이 커서 IndexedDB에 보관 */
 function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('medsky_jeongsi',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
-async function idbGet(k){const d=await idb();return new Promise((res,rej)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
-async function idbSet(k,v){const d=await idb();return new Promise((res,rej)=>{const tx=d.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
-async function idbDel(k){const d=await idb();return new Promise((res,rej)=>{const tx=d.transaction('kv','readwrite');tx.objectStore('kv').delete(k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+async function idbGet0(k){const d=await idb();return new Promise((res,rej)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+async function idbKeys(){const d=await idb();return new Promise((res,rej)=>{const q=d.transaction('kv').objectStore('kv').getAllKeys();q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+/* 사진('img:' 키)은 서버 동기화가 켜져 있으면 서버에도 두고, 이 브라우저에 없으면 서버에서 받아 온다 */
+async function idbGet(k){
+  const v=await idbGet0(k);
+  if(v===undefined&&SYNCAPI&&k.indexOf('img:')===0){const r=await SYNCAPI.getImg(k.slice(4));if(r!==undefined){try{await idbSet0(k,r)}catch(e){}return r}}
+  return v;
+}
+async function idbSet0(k,v){const d=await idb();return new Promise((res,rej)=>{const tx=d.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+async function idbSet(k,v){await idbSet0(k,v);if(SYNCAPI&&k.indexOf('img:')===0)SYNCAPI.putImg(k.slice(4))}
+async function idbDel(k){const d=await idb();await new Promise((res,rej)=>{const tx=d.transaction('kv','readwrite');tx.objectStore('kv').delete(k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)});if(SYNCAPI&&k.indexOf('img:')===0)SYNCAPI.delImg(k.slice(4))}
 
 /* ===== init ===== */
 (async function init(){

@@ -393,6 +393,41 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   ok(/condition-parse ob1 gc/.test(c7.req),'AI에는 진단서 id·라인 목록·구분 목록만 보냄 ('+c7.req+')');
   ok(c7.fail,'AI 실패하면 규칙으로 대신 읽음');
 
+  console.log('27. ④ 추이(책 기준)·칸 눌러 판단 근거 보기 (v109)');
+  const w9=await p.evaluate(()=>{
+    const o={};
+    S.rvc=undefined;RV_CACHE.clear();
+    const P=rvProf(),pool=rvPool(),ev=pool.map(i=>rvEval(i,P));
+    /* 패턴이 잡힌 곳, 역할별 판정이 규칙과 맞는지 */
+    const bad=[];
+    ev.forEach(e=>{const t=e.t;if(t.st==='nodata')return;
+      if(t.exp==='up'&&t.st==='pass')bad.push('up-pass '+e.i);
+      if(t.hit.n===0&&t.st==='pass')bad.push('nohit-pass '+e.i);
+      if(t.role==='safe'&&t.vol&&t.st==='pass')bad.push('safe-vol-pass '+e.i);
+      if(t.rows.length!==5)bad.push('rows '+e.i)});
+    o.bad=bad.slice(0,5).join(',');
+    o.pats=[1,2,3,4,5].map(n=>ev.filter(e=>e.t.pat===n).length).join(',');
+    o.roles=[...new Set(ev.map(e=>e.t.role))].sort().join('/');
+    o.has=ev.some(e=>e.t.st==='pass')&&ev.some(e=>e.t.st==='warn');
+    /* 칸 클릭 → 모달 */
+    rReview();
+    const td=document.querySelector('#reviewWrap td[data-rvcell="t"]');
+    o.cells=document.querySelectorAll('#reviewWrap td[data-rvcell]').length;
+    td.click();
+    const m=document.getElementById('rvWhy');
+    o.open=!!m;o.title=m&&/④ 5개년 추이/.test(m.textContent);o.tbl=m&&!!m.querySelector('table');o.rule=m&&/오르락내리락/.test(m.textContent);
+    m&&m.querySelector('[data-rvwclose]').click();o.closed=!document.getElementById('rvWhy');
+    ['g','q','c'].forEach(k=>{document.querySelector('#reviewWrap td[data-rvcell="'+k+'"]').click();const mm=document.getElementById('rvWhy');o[k]=!!mm&&/판정 기준/.test(mm.textContent);document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))});
+    o.esc=!document.getElementById('rvWhy');
+    return o;
+  });
+  ok(!w9.bad,'④ 판정이 규칙과 어긋나지 않음 (상승 우려·합격권 0회는 통과 없음, 안정 카드의 변동 큰 곳은 통과 없음) '+w9.bad);
+  ok(w9.roles==='reach/safe'&&w9.has,'카드 역할(소신·상향/안정·적정)별로 통과·주의가 모두 나옴');
+  ok(/^\d+,\d+,\d+,\d+,\d+$/.test(w9.pats)&&w9.pats!=='0,0,0,0,0','경쟁률×입결 패턴이 잡힘 ('+w9.pats+')');
+  ok(w9.cells>0&&w9.open&&w9.title&&w9.tbl&&w9.rule,'④ 칸을 누르면 연도별 표·기준이 있는 판단 근거가 열림');
+  ok(w9.closed&&w9.esc,'닫기 버튼·Esc로 닫힘');
+  ok(w9.g&&w9.q&&w9.c,'①②③ 칸도 판정 기준과 함께 열림');
+
   console.log('\n오류:',errs.length?errs:'없음');
   await b.close();
   if(fail||errs.length){console.log(`\n실패 ${fail}건`);process.exit(1)}
