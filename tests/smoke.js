@@ -559,6 +559,19 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
     ok(ed.graph&&ed.blank,'입결 표 숫자를 고치면 그래프가 바뀌고, 비우면 그 해가 빠짐');
     ok(ed.saved&&ed.restored,'고친 숫자는 저장되고 ↺ 로 자동값 복원');
   }
+  const mg=await p.evaluate(()=>{
+    go('report');rReport();const R=rpR(),pg=()=>document.querySelector('.rp-apppage');if(!pg())return {none:true};
+    const k=pg().id.replace(/^rpa-/,'');const o={};
+    R.parts={cm:false,chart:false};R.partsU={};rReport();
+    o.old=!pg().querySelector('[data-pt=op1]')&&!pg().querySelector('[data-pt=trend]');
+    R.parts={};R.partsU[k]={figs:false};rReport();o.oldU=!pg().querySelector('[data-pt=kpi]');
+    R.parts={};R.partsU={};rReport();
+    /* 입결이 1개년뿐인 모집단위도 그 해 값은 표에 나온다 */
+    const j=U.findIndex((u,i)=>{const h=B[basis][i][6]||[];return h.filter(v=>v!=null).length===1});
+    o.one=j<0?true:rpTrendRows(j,keyOf(j)).some(r=>r.cut!=null);
+    return o;
+  });
+  if(!mg.none)ok(mg.old&&mg.oldU&&mg.one,'예전 보고서의 빼기 설정(cm·figs·chart)이 새 이름에도 적용, 입결 1개년만 있어도 표에 표시');
 
   console.log('31. 검토 리스트 희망·비희망에 지역 (v116)');
   const rgt=await p.evaluate(()=>{
