@@ -494,38 +494,70 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   ok(ida.chgSame,'34개교 입결 자료 값은 그대로 우선');
   ok(ida.refN>0&&ida.refNoSig&&ida.modal,'26 경쟁률 없는 대학은 25학년도 패턴을 참고로만 보여줌 ('+ida.refN+'곳, 판정 패턴 '+ida.patN+'곳)');
 
-  console.log('30. 보고서 상세 장: 검토 ①~④ 넣기 · 내용 빼기 (v115)');
+  console.log('30. 보고서 상세 장: 6개 섹터 · 내용 빼기 (v118)');
   const pt=await p.evaluate(()=>{
     go('report');rReport();const R=rpR();const o={};
     const pg=()=>document.querySelector('.rp-apppage');
     if(!pg()){return {none:true}}
-    const k=pg().id.replace(/^rpa-/,'');
-    o.rvOff=!pg().querySelector('.rp-rv');                       /* 기본: 검토 안 들어감 */
-    o.hasChart0=!!pg().querySelector('[data-pt=chart]')||true;
-    R.parts.rv1=R.parts.rv2=R.parts.rv3=R.parts.rv4=true;rReport();
-    o.rv4=pg().querySelectorAll('.rp-rv').length;                 /* 전체 켜면 4개 */
-    o.rvTxt=/검토 ① 군 이동/.test(pg().textContent)&&/검토 ④ 5개년 추이/.test(pg().textContent);
-    const x=pg().querySelector('[data-rpblkx$="|rv2"]');o.hasX=!!x;x&&x.click();o.errs=window.__e||null;
-    o.afterX=pg().querySelectorAll('.rp-rv').length;              /* 이 모집단위만 ② 빠짐 → 3 */
+    o.tabs=pg().querySelectorAll('[data-rptab]').length;o.secs=pg().querySelectorAll('.rp-sxp').length;
+    o.rv4=pg().querySelectorAll('.rp-sg').length;o.rvCards=pg().querySelectorAll('.rp-rv').length;
+    o.one=pg().querySelectorAll('.rp-sxp.on').length;
+    const x=pg().querySelector('[data-rpblkx$="|rv2"]');o.hasX=!!x;x&&x.click();
+    o.afterX=pg().querySelectorAll('.rp-rv').length;
     o.restore=!!pg().querySelector('[data-rpblkadd$="|rv2"]');
     if(!o.restore)return o;
     pg().querySelector('[data-rpblkadd$="|rv2"]').click();
     o.back=pg().querySelectorAll('.rp-rv').length;
-    const before=pg().querySelectorAll('.rp-blk').length;
-    const cb=document.querySelector('[data-rpp=hb]');cb.checked=false;cb.onchange();
-    o.hbGone=!pg().querySelector('[data-pt=hb]');
-    const fg=document.querySelector('[data-rpp=figs]');fg.checked=false;fg.onchange();o.figGone=!pg().querySelector('.rp-figs');
-    const cm=document.querySelector('[data-rpp=cm]');cm.checked=false;cm.onchange();
-    o.cmGone=!pg().querySelector('.rp-cm.key');
+    const cb=document.querySelector('[data-rpp=hb]');cb.checked=false;cb.onchange();o.hbGone=!pg().querySelector('[data-pt=hb]');
+    const sx=document.querySelector('[data-rpp=sx6]');sx.checked=false;sx.onchange();o.sx6Gone=!pg().querySelector('.rp-sxp[data-sx="6"]')&&pg().querySelectorAll('[data-rptab]').length===5;
     R.parts={};R.partsU={};rReport();
     return o;
   });
   if(pt.none)ok(true,'(최종 지원·후보가 없어 건너뜀)');
   else{
-    ok(pt.rvOff,'검토 ①~④는 기본으로 안 들어감');
-    ok(pt.rv4===4&&pt.rvTxt,'켜면 검토 ①~④ 가 상세 장에 들어감');
-    ok(pt.afterX===3&&pt.restore&&pt.back===4,'✕ 로 한 모집단위에서만 빼고, 다시 넣을 수 있음');
-    ok(pt.hbGone&&pt.cmGone&&pt.figGone,'왼쪽 체크로 학생부 반영·코멘트를 모든 장에서 뺄 수 있음');
+    ok(pt.tabs===6&&pt.secs===6&&pt.one===1,'상세 장이 탭 6개·섹터 6개로 나뉘고 화면에는 한 섹터만 보임');
+    ok(pt.rv4===4&&pt.rvCards===3,'1번에 검토 ①~④ 신호등, 4번에 ①②③ 상세');
+    ok(pt.afterX===2&&pt.restore&&pt.back===3,'✕ 로 한 모집단위에서만 빼고, 다시 넣을 수 있음');
+    ok(pt.hbGone&&pt.sx6Gone,'왼쪽 체크로 학생부 반영·섹터 전체를 모든 장에서 뺄 수 있음');
+  }
+
+  console.log('33. 상세 장 직접 수정 · 입결 표 수정 → 그래프 반영 (v118)');
+  const ed=await p.evaluate(()=>{
+    go('report');rReport();const o={};const pg=()=>document.querySelector('.rp-apppage');
+    if(!pg())return {none:true};
+    const k=pg().id.replace(/^rpa-/,''),i=idxOf(k);
+    const t=pg().querySelector('[data-rptab$="|1"]');
+    /* 검토 판정 칩: 눌러서 바꾸기 */
+    const c0=pg().querySelector('[data-rpvst$="|1"]').textContent;pg().querySelector('[data-rpvst$="|1"]').click();
+    o.chipChanged=pg().querySelector('[data-rpvst$="|1"]').textContent!==c0;
+    /* 검토 한 줄 수정 */
+    let el=pg().querySelector('[data-rped$="|rvs2"]');el.textContent='직접 쓴 검토 ② 문장';el.dispatchEvent(new Event('input',{bubbles:true}));
+    rReport();o.kept=pg().textContent.includes('직접 쓴 검토 ② 문장');
+    o.reset=!!pg().querySelector('[data-rped$="|rvs2"].rp-user');
+    /* 스크립트 주입은 걸러짐 */
+    el=pg().querySelector('[data-rped$="|rvs3"]');el.innerHTML='<img src=x onerror=alert(1)><script>1</script>안전<b>굵게</b>';el.dispatchEvent(new Event('input',{bubbles:true}));
+    rReport();o.safe=!pg().querySelector('[data-rped$="|rvs3"] img,[data-rped$="|rvs3"] script')&&pg().textContent.includes('안전');
+    /* 입결 표 수정 → 그래프 */
+    const cell=pg().querySelector('[data-rpt$="|24|comp"]');const before=pg().querySelector('.rp-tsv').innerHTML;
+    cell.textContent='9.9';cell.dispatchEvent(new Event('input',{bubbles:true}));
+    o.graph=pg().querySelector('.rp-tsv').innerHTML!==before&&pg().querySelector('.rp-tsv').innerHTML.includes('9.9');
+    const c2=pg().querySelector('[data-rpt$="|23|comp"]');c2.textContent='';c2.dispatchEvent(new Event('input',{bubbles:true}));
+    o.blank=!pg().querySelector('.rp-tsv').innerHTML.includes('>4.8<');
+    rReport();o.saved=pg().querySelector('[data-rpt$="|24|comp"]').textContent==='9.9';
+    pg().querySelector('[data-rpedr$="|t"]').click();
+    o.restored=pg().querySelector('[data-rpt$="|24|comp"]').textContent!=='9.9';
+    delete rpR().u[k];
+    /* 한 줄 의견·타 프로그램 */
+    o.op=['x2:','x3:','x4:','x5:','x6:'].every(q=>!!pg().querySelector('[data-rpc="'+q+k+'"]')||pg().innerHTML.includes(q+k.slice(0,6)));
+    return o;
+  });
+  if(ed.none)ok(true,'(최종 지원·후보가 없어 건너뜀)');
+  else{
+    ok(ed.chipChanged,'검토 판정 칩을 눌러 바꿀 수 있음');
+    ok(ed.kept&&ed.reset,'검토 한 줄을 직접 고치면 다시 그려도 유지됨');
+    ok(ed.safe,'붙여넣은 이미지·스크립트는 걸러짐');
+    ok(ed.graph&&ed.blank,'입결 표 숫자를 고치면 그래프가 바뀌고, 비우면 그 해가 빠짐');
+    ok(ed.saved&&ed.restored,'고친 숫자는 저장되고 ↺ 로 자동값 복원');
   }
 
   console.log('31. 검토 리스트 희망·비희망에 지역 (v116)');
