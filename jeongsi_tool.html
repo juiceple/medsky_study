@@ -3379,7 +3379,7 @@ function rReport0(){
   rpPageStyle(name);
   w.classList.toggle('rp-wrapfull',RP_FS);
   $('rpFull').onclick=()=>{RP_FS=!RP_FS;rReport()};
-  $('rpView').onclick=rpViewer;
+  $('rpView').onclick=()=>rpViewer();
   $('rpSave').onclick=()=>saveStudent(true);
   $('rpPrint').onclick=()=>rpViewer(true);
   if($('rpSend'))$('rpSend').onclick=()=>sendReportToStudent($('rpSend'),name);
@@ -3429,23 +3429,23 @@ function stuSay(text,figs){
 function stuUnit(i,g,figs){
   const u=U[i],b=B[basis][i],k=keyOf(i),e=rvEval(i,rvProf()),O=rpUS(k),R=rpR(),T=key=>R.c[key]||'';
   const nm=String(S.name||'').replace(/\s*학생$/,'').trim()||'학생',who=`${esc(nm)} 학생`;
-  const jl=STU_JL[b[0]]||'',unitNm=`${esc(u[0])} ${esc(u[1])}`;
+  const on=id=>rpPartOn(k,id),jl=STU_JL[b[0]]||'',unitNm=`${esc(u[0])} ${esc(u[1])}`;
   const rows=rpTrendRows(i,k).slice(-3),hasSc=rows.some(r=>r.sc!=null),hasTr=rows.some(r=>r.sc!=null||r.comp!=null||r.cap!=null||r.fill!=null);
   const pages=[];
   const mkTop=`<div class="stu-top"><span>${who} · ${unitNm}</span><span class="stu-logo">MED<i>SKY</i></span></div>`;
   const hero=(l1,l2,sub)=>`<span class="stu-g">${g}군</span><h1>${l1}<br><em>${l2}</em></h1>${sub?`<p class="s-sub">${sub}</p>`:''}`;
   /* 1페이지 */
-  const opinion=stuSay((S.notes[k]||{}).comment,figs['n:'+k]);
-  const sl=stuSlide(u[15],u[17],u[18],u[19]);
-  pages.push(`${hero(unitNm,jl?`${jl} 지원 구간이에요`:'',`${esc(u[5]||'')} · 모집 ${u[4]==null?'–':u[4]<1?'미정':u[4]+'명'}`)}
-    <div class="s-sec"><div class="s-nums"><div class="s-n s-hl"><div class="s-l">내 점수</div><div class="s-v">${fmt(u[15],1)}<u>점</u></div></div><div class="s-n"><div class="s-l">안정 점수</div><div class="s-v">${fmt(u[17],1)}<u>점</u></div></div><div class="s-n"><div class="s-l">적정 점수</div><div class="s-v">${fmt(u[18],1)}<u>점</u></div></div><div class="s-n"><div class="s-l">소신 점수</div><div class="s-v">${fmt(u[19],1)}<u>점</u></div></div></div></div>
+  const opinion=on('sx1')&&on('op1')?stuSay((S.notes[k]||{}).comment,figs['n:'+k]):'';
+  const kp=on('sx1')&&on('kpi'),sl=kp?stuSlide(u[15],u[17],u[18],u[19]):'';
+  if(kp||opinion)pages.push(`${hero(unitNm,jl?`${jl} 지원 구간이에요`:'',`${esc(u[5]||'')} · 모집 ${u[4]==null?'–':u[4]<1?'미정':u[4]+'명'}`)}
+    ${kp?`<div class="s-sec"><div class="s-nums"><div class="s-n s-hl"><div class="s-l">내 점수</div><div class="s-v">${fmt(u[15],1)}<u>점</u></div></div><div class="s-n"><div class="s-l">안정 점수</div><div class="s-v">${fmt(u[17],1)}<u>점</u></div></div><div class="s-n"><div class="s-l">적정 점수</div><div class="s-v">${fmt(u[18],1)}<u>점</u></div></div><div class="s-n"><div class="s-l">소신 점수</div><div class="s-v">${fmt(u[19],1)}<u>점</u></div></div></div></div>`:''}
     ${sl?`<div class="s-sec"><h2>내 점수는 여기쯤이에요<small>안정·적정·소신 점수와 비교한 위치예요</small></h2><div class="s-card">${sl}</div></div>`:''}
     ${opinion?`<div class="s-sec"><h2>컨설턴트가 말씀드려요</h2>${opinion}</div>`:''}`);
   /* 2페이지 */
-  const c3=stuSay(T('x3:'+k),figs['x3:'+k]);
-  if(hasTr||c3)pages.push(`${hero('최근 3개년','입결과 경쟁률',hasSc?'학교가 공개한 상위 70% 합격자 환산 점수예요':'')}
-    ${hasSc?`<div class="s-sec"><div class="s-card" style="padding:18px 18px 8px">${stuLine(rows,u[15])}</div></div>`:(hasTr?`<div class="s-sec"><div class="s-card">${posLine(i,3)}</div></div>`:'')}
-    ${rows.some(r=>r.comp!=null||r.cap!=null||r.fill!=null)?`<div class="s-sec"><h2>경쟁률과 모집 인원<small>숫자로만 보여드려요</small></h2><div class="s-two">${stuBars('경쟁률',rows,[{k:'comp'}],1)}${stuBars('정원 · 충원 (명)',rows,[{k:'cap',c:'lo'},{k:'fill',c:'hi'}],0,'<div style="font-size:12px;color:#8b95a1;margin-top:-2px"><b style="color:#dcd6f5">■</b> 정원 &nbsp;<b style="color:#8e7cf3">■</b> 충원</div>')}</div></div>`:''}
+  const s3=on('sx3'),tr=s3&&on('trend'),c3=s3&&on('op3')?stuSay(T('x3:'+k),figs['x3:'+k]):'';
+  if((tr&&hasTr)||c3)pages.push(`${hero('최근 3개년','입결과 경쟁률',hasSc?'학교가 공개한 상위 70% 합격자 환산 점수예요':'')}
+    ${tr&&hasSc?`<div class="s-sec"><div class="s-card" style="padding:18px 18px 8px">${stuLine(rows,u[15])}</div></div>`:(tr&&hasTr?`<div class="s-sec"><div class="s-card">${posLine(i,3)}</div></div>`:'')}
+    ${tr&&rows.some(r=>r.comp!=null||r.cap!=null||r.fill!=null)?`<div class="s-sec"><h2>경쟁률과 모집 인원<small>숫자로만 보여드려요</small></h2><div class="s-two">${stuBars('경쟁률',rows,[{k:'comp'}],1)}${stuBars('정원 · 충원 (명)',rows,[{k:'cap',c:'lo'},{k:'fill',c:'hi'}],0,'<div style="font-size:12px;color:#8b95a1;margin-top:-2px"><b style="color:#dcd6f5">■</b> 정원 &nbsp;<b style="color:#8e7cf3">■</b> 충원</div>')}</div></div>`:''}
     ${c3?`<div class="s-sec"><h2>컨설턴트가 말씀드려요</h2>${c3}</div>`:''}`);
   /* 3페이지: 성적 반영 방식 + 올해 달라진 점 */
   const r=u[13]||[],num=r.length>=3&&r.every(x=>typeof x==='number'),dec=areaDecode(u[11]),t=+u[12],ev=u[14];
@@ -3454,19 +3454,19 @@ function stuUnit(i,g,figs){
   const row=(kk,v)=>v?`<div><span class="s-k">${kk}</span><span class="s-v">${v}</span></div>`:'';
   const engTxt=Array.isArray(ev)&&ev.some(x=>x!=null)?[1,2,3].map(gd=>`${gd}등급 ${ev[gd-1]==null?'–':fmt(ev[gd-1],1)}`).join(' · '):'';
   const rows3=[row('반영 영역',dec?dec.map(esc).join(' / '):esc(u[11]||'')),row('점수 방식',esc(SC_MODE[u[10]]||u[10]||'')),row('탐구',t===0?'반영 안 함':(t?t+'과목':'')),row('영어 등급별 점수',engTxt),row('선택과목',u[9]&&u[9]!=='자유선택'?esc(u[9]):''),row('모집 방식',u[8]&&u[8]!=='통합선발'?esc(u[8]):'')].join('');
-  const pick=n=>{const v=O.rf&&O.rf[n]!=null?O.rf[n]:rpRfAuto(e,n);return String(v||'')};
-  const q=pick(2),gv=pick(1),chgCards=[];
-  if(q&&q!=='확인 불가')chgCards.push(`<div class="s-n"><div class="s-l">모집 인원</div><div class="s-v">${esc(q.replace(/^전년\s*/,'작년 '))}</div></div>`);
-  if(gv&&gv!=='확인 불가'){const mm=gv.match(/^([가나다])→([가나다])$/);chgCards.push(`<div class="s-n"><div class="s-l">모집군</div><div class="s-v">${mm?`작년 ${mm[1]}군 → 올해 ${mm[2]}군`:`${g}군 (작년과 동일)`}</div></div>`)}
-  const extra=String((S.notes[k]||{}).chg||'').trim();
+  const pick=n=>{if(n===2&&O.ed&&O.ed.rf2!=null){const d=document.createElement('div');d.innerHTML=rpClean(O.ed.rf2);return (d.textContent||'').trim()}const v=O.rf&&O.rf[n]!=null?O.rf[n]:rpRfAuto(e,n);return String(v||'')};
+  const s4=on('sx4'),s5=on('sx5'),q=pick(2),gv=pick(1),chgCards=[];
+  if(s4&&on('rv2')&&q&&q!=='확인 불가')chgCards.push(`<div class="s-n"><div class="s-l">모집 인원</div><div class="s-v">${esc(q.replace(/^전년\s*/,'작년 '))}</div></div>`);
+  if(s4&&on('rv1')&&gv&&gv!=='확인 불가'){const mm=gv.match(/^([가나다])→([가나다])$/);chgCards.push(`<div class="s-n"><div class="s-l">모집군</div><div class="s-v">${mm?`작년 ${mm[1]}군 → 올해 ${mm[2]}군`:`${g}군 (작년과 동일)`}</div></div>`)}
+  const extra=s4&&on('chg')?String((S.notes[k]||{}).chg||'').trim():'';
   if(extra)chgCards.push(`<div class="s-n" style="grid-column:1/-1"><div class="s-l">추가로 확인한 변경점</div><div class="s-v" style="font-size:16px;font-weight:600;line-height:1.7">${stuPara(extra)}</div></div>`);
-  const c4=stuSay(T('x4:'+k),figs['x4:'+k]),c5=stuSay(T('x5:'+k),figs['x5:'+k]);
-  pages.push(`${hero('성적 반영 방식과','올해 달라진 점','')}
-    <div class="s-sec"><h2>성적 반영 방식<small>수능 성적을 이렇게 계산해요</small></h2><div class="s-card">${bar}<div class="stu-rows">${rows3}</div></div>${c5?`<div style="margin-top:14px">${c5}</div>`:''}</div>
+  const c4=s4&&on('op4')?stuSay(T('x4:'+k),figs['x4:'+k]):'',c5=s5&&on('op5')?stuSay(T('x5:'+k),figs['x5:'+k]):'',sun=s5&&on('sun');
+  if(sun||c5||chgCards.length||c4)pages.push(`${hero(sun?'성적 반영 방식과':'올해',sun?'올해 달라진 점':'달라진 점','')}
+    ${sun||c5?`<div class="s-sec">${sun?`<h2>성적 반영 방식<small>수능 성적을 이렇게 계산해요</small></h2><div class="s-card">${bar}<div class="stu-rows">${rows3}</div></div>`:''}${c5?`<div style="margin-top:14px">${c5}</div>`:''}</div>`:''}
     ${chgCards.length||c4?`<div class="s-sec"><h2>올해 달라진 점<small>모집요강에서 확인한 내용이에요</small></h2>${chgCards.length?`<div class="s-chk">${chgCards.join('')}</div>`:''}${c4?`<div style="margin-top:14px">${c4}</div>`:''}</div>`:''}
     <div class="s-disc">이 보고서는 MEDSKY 정시 합격 분석 도구의 계산 결과와 컨설턴트 의견을 정리한 자료예요. 학교가 공개한 입결과 모집요강을 바탕으로 하며, 해마다 환산식과 모집 인원이 달라질 수 있어요. <b>최종 지원은 확정된 모집요강을 확인한 뒤 결정해 주세요.</b></div>`);
   /* 뒷 페이지: 타 프로그램 분석 (사진 수만큼) */
-  const f6=figs['x6:'+k]||[],t6=T('x6:'+k);
+  const o6=on('sx6')&&on('op6'),f6=o6?(figs['x6:'+k]||[]):[],t6=o6?T('x6:'+k):'';
   if(f6.length||String(t6).trim()){
     const chunks=[];for(let a=0;a<f6.length;a+=2)chunks.push(f6.slice(a,a+2));if(!chunks.length)chunks.push([]);
     chunks.forEach((c,ci)=>pages.push(`${hero('다른 프로그램','분석 결과',ci===0?'다른 프로그램 화면을 함께 확인했어요':'')}${c.length?`<div class="s-sec"><div class="s-ph2">${c.join('')}</div></div>`:''}${ci===chunks.length-1&&String(t6).trim()?`<div class="s-sec">${stuSay(t6,[])}</div>`:''}`));

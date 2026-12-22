@@ -716,6 +716,16 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
     const c=document.getElementById('rpDoc').cloneNode(true);c.querySelectorAll('.no-print,script').forEach(n=>n.remove());stuApply(c);
     const t=c.querySelector('.stu')?c.querySelector('.stu').textContent:'';
     return {pages:c.querySelectorAll('.stu-p').length,noTabs:!c.querySelector('.rp-sxtabs'),clean:!/누백|펑크|공용 의견|검토 ①|확인 불가/.test(t),cm:/종합TEST/.test(t)&&/입결TEST/.test(t)&&/타TEST/.test(t),slider:!!c.querySelector('.stu-p svg')}});
+  const stu2=await p.evaluate(()=>{
+    const pg=document.querySelector('.rp-apppage');if(!pg)return {none:true};const k=pg.id.replace(/^rpa-/,''),R=rpR();
+    const clone=()=>{rReport();const c=document.getElementById('rpDoc').cloneNode(true);c.querySelectorAll('.no-print,script').forEach(n=>n.remove());stuApply(c);return c.querySelector('.stu')?c.querySelector('.stu').textContent:''};
+    R.partsU[k]={op1:0};const t1=clone();
+    R.partsU[k]={sx6:0};const t2=clone();
+    R.partsU[k]={sx3:0};const t3=clone();
+    R.partsU[k]={};rpUS(k).ed.rf2='<b>작년 10명 → 올해 99명</b>';const t4=clone();delete rpUS(k).ed.rf2;
+    delete R.partsU[k];rReport();
+    return {op1:!/종합TEST/.test(t1)&&/입결TEST/.test(t1),sx6:!/타TEST/.test(t2),sx3:!/입결TEST/.test(t3)&&!/최근 3개년/.test(t3),rf2:/올해 99명/.test(t4)}});
+  if(!stu2.none)ok(stu2.op1&&stu2.sx6&&stu2.sx3,'컨설턴트가 뺀 의견·섹터는 학생용에도 나가지 않음'),ok(stu2.rf2,'고친 모집 인원 비교가 학생용에 반영됨');
   if(!stu.none){ok(stu.pages>=4,'학생용 3페이지 + 타 프로그램 페이지');ok(stu.noTabs&&stu.clean,'학생용에 섹터 탭·누백·검토·공용 의견이 없음');ok(stu.cm&&stu.slider,'종합·입결·타 프로그램 의견이 연결되고 그래프가 그려짐')}
 
   console.log('\n오류:',errs.length?errs:'없음');
