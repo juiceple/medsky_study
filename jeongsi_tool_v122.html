@@ -3041,7 +3041,7 @@ function rpCumSvg(rows,me){
   const meL=me!=null?`<line x1="${pl}" x2="${W-pr}" y1="${yp(me)}" y2="${yp(me)}" class="me"/><text x="${W-pr}" y="${yp(me)+(yp(me)<pt+26?22:-8)}" text-anchor="end" class="tx big me halo">이 학생 ${fmt(me,1)}%</text>`:'';
   const grid=[0,1,2,3].map(g=>{const v=lo+(hi-lo)*g/3;return `<line x1="${pl}" x2="${W-pr}" y1="${yp(v)}" y2="${yp(v)}" class="grid"/><text x="${pl}" y="${yp(v)-4}" class="tx mut">${fmt(v,0)}%</text>`}).join('');
   const ax=rows.map((r,q)=>`<text x="${xs(q)}" y="${H-12}" text-anchor="middle" class="tx big">${r.y}학년도</text>`).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" class="rp-tsv rp-wide rp-cum" role="img" aria-label="합격권 누백(내부용)"><text x="${pl}" y="24" class="ttl big">합격권 누백 % (작을수록 높은 성적) · 내부용</text>${grid}<line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" class="axis"/>${meL}${line('cut','l1',false)}${line('c70','l2',true)}${ax}</svg><div class="rp-tlg"><span><i class="l1"></i>합격권(최종)</span><span><i class="l2"></i>상위 70%</span><span><i class="me"></i>이 학생</span></div>`;
+  return `<svg viewBox="0 0 ${W} ${H}" class="rp-tsv rp-wide rp-cum" role="img" aria-label="합격권 누백"><text x="${pl}" y="24" class="ttl big">합격권 누백 % (작을수록 높은 성적)</text>${grid}<line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" class="axis"/>${meL}${line('cut','l1',false)}${line('c70','l2',true)}${ax}</svg><div class="rp-tlg"><span><i class="l1"></i>합격권(최종)</span><span><i class="l2"></i>상위 70%</span><span><i class="me"></i>이 학생</span></div>`;
 }
 /* 연도 범위: 보고서(학생)에는 항상 최근 3개년, 내부용은 3개년/5개년 선택 */
 const rpYrN=k=>rpUS(k).yr===3?3:5;
@@ -3066,7 +3066,7 @@ function rpTrendTable(k,rows,mode){
 }
 function rpTrendHtml(i,k){
   const rows=rpTrendRows(i,k),o=rpUS(k),edited=Object.keys(o.t).length>0,mode=o.tm==='cum'?'cum':'score',n=rpYrN(k);
-  return `<div class="rp-trend" data-rptr="${esc(k)}"><div class="rp-tm no-print" role="group" aria-label="입결 표시 기준"><button type="button" class="${mode==='score'?'on':''}" data-rptm="${esc(k)}|score">환산 점수 기준</button><button type="button" class="${mode==='cum'?'on':''}" data-rptm="${esc(k)}|cum">누백 기준 (내부용)</button><span class="rp-tmsp"></span><button type="button" class="${n===3?'on':''}" data-rpyr="${esc(k)}|3">최근 3개년</button><button type="button" class="${n===5?'on':''}" data-rpyr="${esc(k)}|5">5개년</button><small>누백 숫자와 5개년 보기는 내부용이에요. 학생에게 보내는 보고서·열람용·PDF에는 최근 3개년 환산 점수만 나가요</small></div>
+  return `<div class="rp-trend" data-rptr="${esc(k)}"><div class="rp-tm no-print" role="group" aria-label="입결 표시 기준"><button type="button" class="${mode==='score'?'on':''}" data-rptm="${esc(k)}|score">환산 점수 기준</button><button type="button" class="${mode==='cum'?'on':''}" data-rptm="${esc(k)}|cum">누백 기준</button><span class="rp-tmsp"></span><button type="button" class="${n===3?'on':''}" data-rpyr="${esc(k)}|3">최근 3개년</button><button type="button" class="${n===5?'on':''}" data-rpyr="${esc(k)}|5">5개년</button></div>
     <div class="rp-tcharts">${rpTrendCharts(i,k,rows)}</div>
     <div class="rp-tmain">${rpTrendMain(i,k,rows)}</div>
     <div class="rp-ttab">${rpTrendTable(k,rows,mode)}</div>
@@ -3077,7 +3077,7 @@ function rpTrendSig(i,e){
   if(pt)h+=`<p class="rp-rvp"><b>경쟁률×입결 ${tr.pat?'':'(참고) '}패턴 ${pt}</b> ${esc(RV_PATS[pt].n)} — ${esc(RV_PATS[pt].d)}</p>`;
   if(tr.sig&&tr.sig.length)h+=`<ul class="rl">${tr.sig.map(v=>`<li>${esc(v.m)}</li>`).join('')}</ul>`;
   h+=`<p class="rp-rvp"><b>판단</b> ${esc(String(tr.t||'').replace(/\n/g,' '))}</p>`;
-  return `<div class="rsec"><h4>추이 신호·패턴 <small class="no-print" style="font-weight:400;color:var(--muted)">내부용 · 학생 보고서에는 나오지 않아요</small></h4>${h}</div>`;
+  return `<div class="rsec"><h4>추이 신호·패턴</h4>${h}</div>`;
 }
 function rpHitHtml(i,e){
   const h=hitOf(i),rows=(e.t.rows||[]).filter(r=>r.ok!=null);
