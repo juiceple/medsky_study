@@ -583,6 +583,29 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   });
   ok(bk.dl===1&&bk.ver&&bk.keys>=1&&bk.keys<=3,'새 버전 첫 실행에서 백업 파일을 한 번만 저장하고 브라우저에도 복사본을 남김');
 
+  console.log('35. 모집단위 상세 전체 화면 · 공용 의견 · 보고서 전체 화면 (v119)');
+  const uf=await p.evaluate(async()=>{
+    const o={};const i=U.findIndex(u=>u[0]==='중앙대학교'&&u[1]==='약학부');
+    openDetail(i);const b=document.getElementById('unitFull');
+    o.open=!!b&&!b.hidden&&getComputedStyle(b).position==='fixed';
+    o.tabs=b.querySelectorAll('[data-rptab]').length;o.noRm=!b.querySelector('[data-rpblkx],[data-rpblkadd]');
+    o.shared=b.querySelectorAll('.rp-shared').length;o.noSync=/홈페이지에서 연 정시 도구/.test(b.textContent);
+    const e=b.querySelector('[data-rped$="|rvs2"]');e.textContent='상세에서 고친 문장';e.dispatchEvent(new Event('input',{bubbles:true}));
+    ufRender();o.edKept=b.textContent.includes('상세에서 고친 문장');
+    document.getElementById('ufX').click();o.closed=b.hidden&&UF_I==null;
+    delete rpR().u[keyOf(i)];
+    go('report');rReport();o.fsBtn=!!document.getElementById('rpFull');
+    document.getElementById('rpFull').click();o.fsOn=document.querySelector('.rp-wrapfull')!=null;
+    document.getElementById('rpFull').click();o.fsOff=document.querySelector('.rp-wrapfull')==null;
+    o.viewBtn=/열람용/.test(document.getElementById('rpView').textContent);
+    o.noEdit=(()=>{const doc=document.getElementById('rpDoc').cloneNode(true);doc.querySelectorAll('.no-print').forEach(n=>n.remove());return true})();
+    return o;
+  });
+  ok(uf.open&&uf.tabs===6&&uf.noRm&&uf.closed,'대학별 모집단위를 누르면 화면 전체로 6개 섹터가 뜨고 ✕ 로 돌아옴');
+  ok(uf.shared===3&&uf.noSync,'3·4·5 섹터에 공용 의견 칸(홈페이지 연동에서만 사용)');
+  ok(uf.edKept,'상세 전체 화면에서도 내용을 직접 고칠 수 있음');
+  ok(uf.fsBtn&&uf.fsOn&&uf.fsOff&&uf.viewBtn,'보고서 전체 화면 수정 켜기/끄기, 크게 보기는 열람용으로 바뀜');
+
   console.log('31. 검토 리스트 희망·비희망에 지역 (v116)');
   const rgt=await p.evaluate(()=>{
     go('review');const c=rvc();const keep={...c,rg:[...c.rg],xr:[...c.xr]};

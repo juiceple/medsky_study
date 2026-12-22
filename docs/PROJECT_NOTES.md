@@ -505,3 +505,11 @@
 - 검토 ①~④ 판정 칩 `data-rpvst`(눌러 순환), 자동값과 같아지면 override 삭제.
 - 대학 상세 drawer(`bodyParts`)는 아직 구 구조 — 다음 단계에서 같은 섹터로 교체 예정.
 - smoke 30·33 갱신/추가.
+
+
+## v119 — 모집단위 상세 전체 화면 · 공용 의견 · 보고서 전체 화면
+- `openDetail(i)` → `ufOpen`: `#unitFull` 전체 화면 오버레이. `rpApp` 을 `RP_DET=true` 로 호출(빼기 버튼·빠진 내용 바 없음, 모든 조각 표시, 3·4·5 섹터는 `rpShared`).
+- 입력 바인딩은 `rpBindInputs(w)` 로 분리(보고서·오버레이 공용). 다시 그리기는 `rpRefresh()`.
+- 공용 의견: 홈페이지 `api/consultant/jungsi/unit-opinions`(GET key / PUT / DELETE id), 테이블 `jungsi.unit_opinions`(마이그레이션 20261222140000). 학생 보고서(.no-print)에는 포함되지 않음.
+- 보고서: `RP_FS`(전체 화면 수정), `크게 보기` → `열람용으로 보기`(rpViewer, 새 창 읽기 전용).
+- smoke 35 추가.
