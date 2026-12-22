@@ -514,6 +514,7 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
     const before=pg().querySelectorAll('.rp-blk').length;
     const cb=document.querySelector('[data-rpp=hb]');cb.checked=false;cb.onchange();
     o.hbGone=!pg().querySelector('[data-pt=hb]');
+    const fg=document.querySelector('[data-rpp=figs]');fg.checked=false;fg.onchange();o.figGone=!pg().querySelector('.rp-figs');
     const cm=document.querySelector('[data-rpp=cm]');cm.checked=false;cm.onchange();
     o.cmGone=!pg().querySelector('.rp-cm.key');
     R.parts={};R.partsU={};rReport();
@@ -524,7 +525,7 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
     ok(pt.rvOff,'검토 ①~④는 기본으로 안 들어감');
     ok(pt.rv4===4&&pt.rvTxt,'켜면 검토 ①~④ 가 상세 장에 들어감');
     ok(pt.afterX===3&&pt.restore&&pt.back===4,'✕ 로 한 모집단위에서만 빼고, 다시 넣을 수 있음');
-    ok(pt.hbGone&&pt.cmGone,'왼쪽 체크로 학생부 반영·코멘트를 모든 장에서 뺄 수 있음');
+    ok(pt.hbGone&&pt.cmGone&&pt.figGone,'왼쪽 체크로 학생부 반영·코멘트를 모든 장에서 뺄 수 있음');
   }
 
   console.log('31. 검토 리스트 희망·비희망에 지역 (v116)');
