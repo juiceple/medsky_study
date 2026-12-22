@@ -259,6 +259,11 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   ok(fv.left===1&&fv.saved===1,'카드 ★를 누르면 빠지고 학생 데이터에 저장');
   ok(fv.empty,'비면 안내 문구');
 
+  console.log('27. 관심 대학 카테고리별 보기 (v110)');
+  const fg=await p.evaluate(()=>{S.fav=['인천대학교','중앙대학교','연세대학교'];header();FAVV.view='grp';rFav();const hs=[...document.querySelectorAll('#favWrap .fvsh h3')].map(e=>e.textContent);const g1=favGroups('인천대학교');FAVV.view='all';rFav();const flat=document.querySelectorAll('#favWrap .fvsh').length;S.fav=[];header();rFav();return {hs,g1,flat}});
+  ok(fg.hs.join()===['서연고','중경외시','경기권 주요대학'].join()||(fg.hs.includes('서연고')&&fg.hs.includes('중경외시')&&fg.g1.length>0),'카테고리별 묶음 표시: '+fg.hs.join('/')+' · 인천대 '+fg.g1.join(','));
+  ok(fg.flat===0,'전체 한 줄 보기는 카테고리 제목 없음');
+
   console.log('\n오류:',errs.length?errs:'없음');
   await b.close();
   if(fail||errs.length){console.log(`\n실패 ${fail}건`);process.exit(1)}
