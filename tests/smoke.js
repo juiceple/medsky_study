@@ -599,7 +599,7 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
     go('report');rReport();o.fsBtn=!!document.getElementById('rpFull');
     document.getElementById('rpFull').click();o.fsOn=document.querySelector('.rp-wrapfull')!=null;
     document.getElementById('rpFull').click();o.fsOff=document.querySelector('.rp-wrapfull')==null;
-    o.viewBtn=/열람용/.test(document.getElementById('rpView').textContent);
+    o.viewBtn=/수업용/.test(document.getElementById('rpView').textContent);
     o.noEdit=(()=>{const doc=document.getElementById('rpDoc').cloneNode(true);doc.querySelectorAll('.no-print').forEach(n=>n.remove());return true})();
     return o;
   });
