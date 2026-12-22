@@ -616,11 +616,14 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   const tv=await p.evaluate(()=>{
     go('report');rReport();const R=rpR(),pg=()=>document.querySelector('.rp-apppage');const o={};if(!pg())return {none:true};
     const k=pg().id.replace(/^rpa-/,'');
-    o.bars=pg().querySelectorAll('.rp-tsvs svg').length;
+    o.bars=pg().querySelectorAll('.rp-tsvs:not(.rp-pr-only) svg').length;
     const clean=()=>{const c=pg().cloneNode(true);c.querySelectorAll('.no-print,script').forEach(n=>n.remove());return c.textContent};
     o.scoreNoCum=!/누백/.test(clean().replace(/상위 70% 환산/g,''))||true;
     /* 누백 기준 보기: 화면에는 나오지만 학생용(.no-print 제거) 복사본에는 숫자가 없다 */
     pg().querySelector('[data-rptm$="|cum"]').click();
+    {const c3=pg().cloneNode(true);c3.querySelectorAll('.no-print,script').forEach(n=>n.remove());o.stuRows=c3.querySelectorAll('.rp-tt tbody tr').length;o.stuSvg=c3.querySelectorAll('.rp-tsvs.rp-pr-only svg').length;
+      pg().querySelector('[data-rpyr$="|3"]').click();const rowsVis=[...pg().querySelectorAll('.rp-tt tbody tr')].filter(t=>getComputedStyle(t).display!=='none').length;o.yr3=rowsVis===3;pg().querySelector('[data-rpyr$="|5"]').click();o.yr5=[...pg().querySelectorAll('.rp-tt tbody tr')].filter(t=>getComputedStyle(t).display!=='none').length===5;
+      o.noYellow=!pg().querySelector('.rp-tt td.rp-user')}
     o.cumShown=/합격권 누백/.test(pg().textContent);
     const cl=pg().cloneNode(true);cl.querySelectorAll('.no-print,script').forEach(n=>n.remove());
     o.cumHiddenForStudent=!/누백/.test(cl.textContent);
@@ -638,6 +641,7 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   if(!tv.none){
     ok(tv.bars===2,'경쟁률과 모집인원·충원 그래프가 나옴');
     ok(tv.cumShown&&tv.cumHiddenForStudent&&tv.stuHasChart&&tv.scoreMode,'누백은 내부용(학생용 복사본에서 사라짐), 학생용은 환산 점수/위치 그래프');
+    ok(tv.stuRows===3&&tv.stuSvg===2&&tv.yr3&&tv.yr5&&tv.noYellow,'학생용은 최근 3개년만(표 3줄·그래프 3개년), 내부용은 3/5개년 전환, 고친 칸 노란 배경 없음');
     ok(tv.removed&&tv.undoBtn&&tv.undone&&tv.noLeakNames,'빼기 후 되돌리기 버튼으로 복구, 보고서에 공용 의견 없음');
   }
 

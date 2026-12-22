@@ -526,3 +526,9 @@
 ## v121 — 보고서 전체 화면·열람용 탭
 - `.rp-wrapfull` 이 `.wrap`(max-width 1240px)에 갇혀 좁게 뜨던 문제: `max-width:none!important` 로 창 전체를 쓰고 `.rp-doc` max-width 1280·zoom 1.12.
 - 섹터 탭 막대(`.rp-sxtabs`)에서 `no-print` 를 뺐다(인쇄에서는 CSS 로 숨김). `rpViewer` 가 탭을 유지하고 작은 스크립트로 섹터를 전환. 학생 전달(`sendReportToStudent`)은 서버 HTML 에 스크립트가 못 돌아 기존대로 모든 섹터를 이어서 보여준다.
+
+
+## v122 — 입결 3개년/5개년·그래프 개선
+- `S.report.u[key].yr`(3|5, 기본 5): 내부용 표시 범위. 학생용은 항상 최근 3개년: 내부용 요소는 `.no-print`, 학생용은 `.rp-pr-only`(rpTrendCharts·rpTrendMain), 표의 22·23학년도 줄은 `no-print`(3개년이면 `rp-yoff` 로 화면에서도 숨김). 상세 오버레이(`#ufDoc`)에서는 `.rp-pr-only` 숨김, 이미지 저장(`.uf-cap`)에서는 학생용만.
+- `posLine(i,nY)`: 연도 수 인자, 세로 범위를 데이터에 맞게 동적 조정, 760×300. `rpCumSvg` 900×420(위=높은 성적, 상위 70%는 위쪽·최종은 아래쪽 라벨, 흰 테두리 글자).
+- `.rp-apppage .chart svg{max-height:140px}` 때문에 보고서에서 위치 그래프가 눌려 보이던 문제를 `.rp-trend` 안에서 해제.
