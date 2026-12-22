@@ -474,6 +474,26 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   const rgw=await p.evaluate(()=>{go('wish');rWish();const h=document.getElementById('wishWrap').innerHTML;if(!Object.keys(S.picks).length)togglePick(0);rWish();const h2=document.getElementById('wishWrap').innerHTML;return /지역<\/th>/.test(h2)});
   ok(rgw,'지원희망 표에 지역 열');
 
+  console.log('29. IDA 4개년 자료로 경쟁률·충원 전국 확대 (v114)');
+  const ida=await p.evaluate(()=>{
+    const o={};o.n=Object.keys(IDAX).length;
+    let outside=0,withC=0,ref=0,pat=0,chgSame=true,total=0;
+    U.forEach((u,i)=>{const k=keyOf(i),cm=cmpOf(i);total++;
+      if(!CHG.d[k]&&IDAX[k]){outside++;if(Object.keys(cm).length)withC++;}
+      if(CHG.d[k]){ /* 34개교 값은 그대로(23~26) */
+        for(let y=2023;y<=2026;y++){const c=CHG.d[k][y-2023];if(c&&c[1]>0&&cm[y]&&Math.abs(cm[y][1]-c[1])>1e-9)chgSame=false}}});
+    o.outside=outside;o.withC=withC;o.chgSame=chgSame;
+    const P=rvProf();const ev=rvPool().map(i=>rvEval(i,P));
+    o.refN=ev.filter(e=>e.t.patRef).length;o.patN=ev.filter(e=>e.t.pat).length;
+    o.refNoSig=ev.filter(e=>e.t.patRef&&!e.t.pat).length===o.refN;
+    const e1=ev.find(e=>e.t.patRef);if(e1){go('review');rvWhyOpen(e1.i,'t');const m=document.getElementById('rvWhy');o.modal=!!m&&/26학년도 경쟁률 자료가 없어/.test(m.textContent);rvWhyClose()}
+    return o;
+  });
+  ok(ida.n>3000,'IDA 연결 모집단위 3천 개 이상 ('+ida.n+')');
+  ok(ida.outside>1500&&ida.withC===ida.outside,'34개교 밖 모집단위도 경쟁률·충원 연도 자료가 생김 ('+ida.outside+')');
+  ok(ida.chgSame,'34개교 입결 자료 값은 그대로 우선');
+  ok(ida.refN>0&&ida.refNoSig&&ida.modal,'26 경쟁률 없는 대학은 25학년도 패턴을 참고로만 보여줌 ('+ida.refN+'곳, 판정 패턴 '+ida.patN+'곳)');
+
   console.log('\n오류:',errs.length?errs:'없음');
   await b.close();
   if(fail||errs.length){console.log(`\n실패 ${fail}건`);process.exit(1)}
