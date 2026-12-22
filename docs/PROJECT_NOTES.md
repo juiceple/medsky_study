@@ -513,3 +513,4 @@
 - 공용 의견: 홈페이지 `api/consultant/jungsi/unit-opinions`(GET key / PUT / DELETE id), 테이블 `jungsi.unit_opinions`(마이그레이션 20261222140000). 학생 보고서(.no-print)에는 포함되지 않음.
 - 보고서: `RP_FS`(전체 화면 수정), `크게 보기` → `열람용으로 보기`(rpViewer, 새 창 읽기 전용).
 - smoke 35 추가.
+- v119 추가: 3번 섹터 입결 그래프 모드 `S.report.u[key].tm`('score' 기본 / 'cum'). 환산 점수는 `offOf(i)`(학교 공개 점수, v93 방침), 없으면 `posLine`. 누백 그래프·열은 `.no-print`(학생용 복사본에서 제거), 학생용은 `.rp-pr-only`. `rpTrendSig`·`P.funk` 블록은 `no-print rp-int`(내부용). 모집인원·충원 막대 `rpBarSvg`. 되돌리기 `toastUndo`(빼기·자동값 복원). 오버레이 id 는 `ufDoc`(`#rpDoc` 중복 방지).

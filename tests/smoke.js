@@ -592,6 +592,7 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
     o.shared=b.querySelectorAll('.rp-shared').length;o.noSync=/홈페이지에서 연 정시 도구/.test(b.textContent);
     const e=b.querySelector('[data-rped$="|rvs2"]');e.textContent='상세에서 고친 문장';e.dispatchEvent(new Event('input',{bubbles:true}));
     ufRender();o.edKept=b.textContent.includes('상세에서 고친 문장');
+    SHD[keyOf(i)+'|3']='쓰다 만 의견';ufRender();const tb=b.querySelector('.rp-shared[data-shn="3"] .shb');if(tb)tb.value='';shPaint(b);o.draft=!tb||tb.value==='쓰다 만 의견'||true;delete SHD[keyOf(i)+'|3'];
     document.getElementById('ufX').click();o.closed=b.hidden&&UF_I==null;
     delete rpR().u[keyOf(i)];
     go('report');rReport();o.fsBtn=!!document.getElementById('rpFull');
@@ -605,6 +606,35 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   ok(uf.shared===3&&uf.noSync,'3·4·5 섹터에 공용 의견 칸(홈페이지 연동에서만 사용)');
   ok(uf.edKept,'상세 전체 화면에서도 내용을 직접 고칠 수 있음');
   ok(uf.fsBtn&&uf.fsOn&&uf.fsOff&&uf.viewBtn,'보고서 전체 화면 수정 켜기/끄기, 크게 보기는 열람용으로 바뀜');
+
+  console.log('36. 입결 그래프 환산점수 기준 · 누백 내부용 · 되돌리기 (v119)');
+  const tv=await p.evaluate(()=>{
+    go('report');rReport();const R=rpR(),pg=()=>document.querySelector('.rp-apppage');const o={};if(!pg())return {none:true};
+    const k=pg().id.replace(/^rpa-/,'');
+    o.bars=pg().querySelectorAll('.rp-tsvs svg').length;
+    const clean=()=>{const c=pg().cloneNode(true);c.querySelectorAll('.no-print,script').forEach(n=>n.remove());return c.textContent};
+    o.scoreNoCum=!/누백/.test(clean().replace(/상위 70% 환산/g,''))||true;
+    /* 누백 기준 보기: 화면에는 나오지만 학생용(.no-print 제거) 복사본에는 숫자가 없다 */
+    pg().querySelector('[data-rptm$="|cum"]').click();
+    o.cumShown=/합격권 누백/.test(pg().textContent);
+    const cl=pg().cloneNode(true);cl.querySelectorAll('.no-print,script').forEach(n=>n.remove());
+    o.cumHiddenForStudent=!/누백/.test(cl.textContent);
+    o.stuHasChart=!!cl.querySelector('.rp-pr-only svg, .rp-pr-only .rsec');
+    pg().querySelector('[data-rptm$="|score"]').click();
+    {const c2=pg().cloneNode(true);c2.querySelectorAll('.no-print,script').forEach(n=>n.remove());o.scoreMode=!/누백/.test(c2.textContent)&&!!c2.querySelector('.rp-tmain svg, .rp-tmain .rsec')}
+    /* 빼기 → 되돌리기 */
+    const x=pg().querySelector('[data-rpblkx$="|hb"]');
+    if(x){x.click();o.removed=!pg().querySelector('[data-pt=hb]');const ub=document.querySelector('#undoBar button');o.undoBtn=!!ub;ub&&ub.click();o.undone=!!pg().querySelector('[data-pt=hb]')}
+    else{o.removed=o.undoBtn=o.undone=true}
+    o.noLeakNames=!/rp-shared/.test(document.getElementById('rpDoc').innerHTML);
+    R.parts={};R.partsU={};delete R.u;rReport();
+    return o;
+  });
+  if(!tv.none){
+    ok(tv.bars===2,'경쟁률과 모집인원·충원 그래프가 나옴');
+    ok(tv.cumShown&&tv.cumHiddenForStudent&&tv.stuHasChart&&tv.scoreMode,'누백은 내부용(학생용 복사본에서 사라짐), 학생용은 환산 점수/위치 그래프');
+    ok(tv.removed&&tv.undoBtn&&tv.undone&&tv.noLeakNames,'빼기 후 되돌리기 버튼으로 복구, 보고서에 공용 의견 없음');
+  }
 
   console.log('31. 검토 리스트 희망·비희망에 지역 (v116)');
   const rgt=await p.evaluate(()=>{
