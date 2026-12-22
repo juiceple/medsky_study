@@ -527,6 +527,24 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
     ok(pt.hbGone&&pt.cmGone,'왼쪽 체크로 학생부 반영·코멘트를 모든 장에서 뺄 수 있음');
   }
 
+  console.log('31. 검토 리스트 희망·비희망에 지역 (v116)');
+  const rgt=await p.evaluate(()=>{
+    go('review');const c=rvc();const keep={...c,rg:[...c.rg],xr:[...c.xr]};
+    const o={};
+    o.cls=[rvClass('경남'),rvClass('인서울'),rvClass('수도권'),rvClass('경상남도'),rvClass('연대')].map(x=>x?x.k+':'+JSON.stringify(x.v):null);
+    rvAddText(c,false,'경남, 수도권');o.rg=c.rg.join(',');
+    rReview();o.chip=!!document.querySelector('.rvch [data-rvcx="rg"]');
+    const pool=rvPool();o.n=pool.length;o.bad=pool.filter(i=>!c.rg.includes(U[i][5])).length;
+    c.rg=[];rvAddText(c,true,'서울');o.xr=c.xr.join(',');
+    const p2=rvPool();o.badX=p2.filter(i=>U[i][5]==='서울').length;o.n2=p2.length;
+    rvcReset(c);c.rg=keep.rg;c.xr=keep.xr;rReview();
+    return o;
+  });
+  ok(rgt.cls.join('|')==='rg:"경남"|rg:"서울"|rgs:["서울","경기","인천"]|rg:"경남"|sc:"연세대"','지역 이름 읽기 (경남·인서울·수도권·경상남도, 대학은 그대로)');
+  ok(rgt.rg==='경남,서울,경기,인천'&&rgt.chip,'희망 칸에 지역을 넣으면 칩으로 들어감');
+  ok(rgt.n>0&&rgt.bad===0,'희망 지역이 있으면 그 지역 모집단위만 남음 ('+rgt.n+'개)');
+  ok(rgt.xr==='서울'&&rgt.badX===0&&rgt.n2>0,'비희망 지역은 빠짐');
+
   console.log('\n오류:',errs.length?errs:'없음');
   await b.close();
   if(fail||errs.length){console.log(`\n실패 ${fail}건`);process.exit(1)}
