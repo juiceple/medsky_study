@@ -521,3 +521,8 @@
 - `ufExport`: 오버레이를 html2canvas 로 이미지 저장(`.uf-cap` 으로 모든 섹터 펼침, `.no-print` 제외).
 - v120: `.rp-appbar .gbig` 군 큰 표시(30px, 군 색). 이미지 저장 때 `ufExport` 가 textarea 높이를 다시 계산(안 보이던 섹터 60px 고정 문제).
 - v120: 검토 ①~④ 요약 `rpRfAuto/rpRfChip/rpRfHead/rpRfDesc`(S.report.u[key].rf). 자동값: ① `e.g.s` 파싱 ② `e.q.t` 파싱 ③ `e.c.items` 의 good/bad 개수 ④ `e.t.exp`(down→펑크, up→반등, stable→평이, mixed·자료없음→확인 불가). 옛 판정 칩(`data-rpvst`)은 화면에서 쓰지 않음.
+
+
+## v121 — 보고서 전체 화면·열람용 탭
+- `.rp-wrapfull` 이 `.wrap`(max-width 1240px)에 갇혀 좁게 뜨던 문제: `max-width:none!important` 로 창 전체를 쓰고 `.rp-doc` max-width 1280·zoom 1.12.
+- 섹터 탭 막대(`.rp-sxtabs`)에서 `no-print` 를 뺐다(인쇄에서는 CSS 로 숨김). `rpViewer` 가 탭을 유지하고 작은 스크립트로 섹터를 전환. 학생 전달(`sendReportToStudent`)은 서버 HTML 에 스크립트가 못 돌아 기존대로 모든 섹터를 이어서 보여준다.

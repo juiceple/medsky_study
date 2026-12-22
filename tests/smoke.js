@@ -641,6 +641,18 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
     ok(tv.removed&&tv.undoBtn&&tv.undone&&tv.noLeakNames,'빼기 후 되돌리기 버튼으로 복구, 보고서에 공용 의견 없음');
   }
 
+  console.log('37. 보고서 전체 화면 수정은 창 전체 폭, 열람용은 섹터 탭 (v121)');
+  const fsx=await p.evaluate(()=>{
+    go('report');rReport();const o={};if(!document.querySelector('.rp-apppage'))return {none:true};
+    RP_FS=true;rReport();const w=document.getElementById('reportWrap').getBoundingClientRect();
+    o.fullW=Math.abs(w.width-innerWidth)<2&&w.x<2;RP_FS=false;rReport();
+    /* 열람용 복사본: no-print 를 걷어낸 뒤에도 섹터 탭 막대가 남고 활성 섹터는 하나 */
+    const c=document.getElementById('rpDoc').cloneNode(true);c.querySelectorAll('.no-print,script').forEach(n=>n.remove());
+    const pg=c.querySelector('.rp-apppage');o.tabs=pg.querySelectorAll('.rp-sxtabs button').length===6;o.oneOn=pg.querySelectorAll('.rp-sxp.on').length===1;
+    return o;
+  });
+  if(!fsx.none){ok(fsx.fullW,'전체 화면 수정이 창 전체 폭을 씀');ok(fsx.tabs&&fsx.oneOn,'열람용(학생 전달 복사본)에도 6개 섹터 탭이 남고 한 섹터만 보임');}
+
   console.log('31. 검토 리스트 희망·비희망에 지역 (v116)');
   const rgt=await p.evaluate(()=>{
     go('review');const c=rvc();const keep={...c,rg:[...c.rg],xr:[...c.xr]};
