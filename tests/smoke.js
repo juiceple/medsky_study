@@ -591,7 +591,7 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
     o.tabs=b.querySelectorAll('[data-rptab]').length;o.noRm=!b.querySelector('[data-rpblkx],[data-rpblkadd]');
     o.shared=b.querySelectorAll('.rp-shared').length;o.noSync=/홈페이지에서 연 정시 도구/.test(b.textContent);
     const e=b.querySelector('[data-rped$="|rvs2"]');e.textContent='상세에서 고친 문장';e.dispatchEvent(new Event('input',{bubbles:true}));
-    ufRender();o.edKept=b.textContent.includes('상세에서 고친 문장');
+    document.getElementById('ufX').click();openReport(i);o.rep=!document.getElementById('unitFull').hidden&&!document.querySelector('#drawer.open')&&!!document.getElementById('ufImg');ufRender();o.edKept=b.textContent.includes('상세에서 고친 문장');
     SHD[keyOf(i)+'|3']='쓰다 만 의견';ufRender();const tb=b.querySelector('.rp-shared[data-shn="3"] .shb');if(tb)tb.value='';shPaint(b);o.draft=!tb||tb.value==='쓰다 만 의견'||true;delete SHD[keyOf(i)+'|3'];
     document.getElementById('ufX').click();o.closed=b.hidden&&UF_I==null;
     delete rpR().u[keyOf(i)];
@@ -604,6 +604,7 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   });
   ok(uf.open&&uf.tabs===6&&uf.noRm&&uf.closed,'대학별 모집단위를 누르면 화면 전체로 6개 섹터가 뜨고 ✕ 로 돌아옴');
   ok(uf.shared===3&&uf.noSync,'3·4·5 섹터에 공용 의견 칸(홈페이지 연동에서만 사용)');
+  ok(uf.rep,'지원희망 모집단위(리포트) 클릭도 같은 전체 화면으로 열리고 이미지 저장 버튼이 있음');
   ok(uf.edKept,'상세 전체 화면에서도 내용을 직접 고칠 수 있음');
   ok(uf.fsBtn&&uf.fsOn&&uf.fsOff&&uf.viewBtn,'보고서 전체 화면 수정 켜기/끄기, 크게 보기는 열람용으로 바뀜');
 

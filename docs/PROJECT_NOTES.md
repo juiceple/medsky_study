@@ -514,3 +514,8 @@
 - 보고서: `RP_FS`(전체 화면 수정), `크게 보기` → `열람용으로 보기`(rpViewer, 새 창 읽기 전용).
 - smoke 35 추가.
 - v119 추가: 3번 섹터 입결 그래프 모드 `S.report.u[key].tm`('score' 기본 / 'cum'). 환산 점수는 `offOf(i)`(학교 공개 점수, v93 방침), 없으면 `posLine`. 누백 그래프·열은 `.no-print`(학생용 복사본에서 제거), 학생용은 `.rp-pr-only`. `rpTrendSig`·`P.funk` 블록은 `no-print rp-int`(내부용). 모집인원·충원 막대 `rpBarSvg`. 되돌리기 `toastUndo`(빼기·자동값 복원). 오버레이 id 는 `ufDoc`(`#rpDoc` 중복 방지).
+
+
+## v120 — 모집단위 클릭 화면 통일
+- `openReport(i)` → `ufOpen(i)` (예전 반쪽 리포트 팝업·`exportImage` 제거). 모집단위를 누르는 모든 경로(`openDetail`·`openReport`)가 `#unitFull` 전체 화면으로 열림.
+- `ufExport`: 오버레이를 html2canvas 로 이미지 저장(`.uf-cap` 으로 모든 섹터 펼침, `.no-print` 제외).
