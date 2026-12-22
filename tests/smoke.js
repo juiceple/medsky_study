@@ -626,11 +626,11 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
       o.stuHidden=[...pg().querySelectorAll('.rp-pr-only')].every(n=>getComputedStyle(n).display==='none');
       o.noYellow=!pg().querySelector('.rp-tt td.rp-user')}
     o.cumShown=/합격권 누백/.test(pg().textContent);
-    const cl=pg().cloneNode(true);cl.querySelectorAll('.no-print,script').forEach(n=>n.remove());
+    const cl=pg().cloneNode(true);cl.querySelectorAll('.no-print,.rp-cls-only,script').forEach(n=>n.remove());
     o.cumHiddenForStudent=!/누백/.test(cl.textContent);
     o.stuHasChart=!!cl.querySelector('.rp-pr-only svg, .rp-pr-only .rsec');
     pg().querySelector('[data-rptm$="|score"]').click();
-    {const c2=pg().cloneNode(true);c2.querySelectorAll('.no-print,script').forEach(n=>n.remove());o.scoreMode=!/누백/.test(c2.textContent)&&!!c2.querySelector('.rp-tmain svg, .rp-tmain .rsec')}
+    {const c2=pg().cloneNode(true);c2.querySelectorAll('.no-print,.rp-cls-only,script').forEach(n=>n.remove());o.scoreMode=!/누백/.test(c2.textContent)&&!!c2.querySelector('.rp-tmain svg, .rp-tmain .rsec')}
     /* 빼기 → 되돌리기 */
     const x=pg().querySelector('[data-rpblkx$="|hb"]');
     if(x){x.click();o.removed=!pg().querySelector('[data-pt=hb]');const ub=document.querySelector('#undoBar button');o.undoBtn=!!ub;ub&&ub.click();o.undone=!!pg().querySelector('[data-pt=hb]')}

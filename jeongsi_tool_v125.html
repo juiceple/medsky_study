@@ -3206,7 +3206,7 @@ function rpApp(i,g,n,head,cand){
     return `<div class="rp-rv"><div class="rp-rvh">${rpRfHead(k,e,m)}</div>${rpRfDesc(m)}<div class="rp-rfdt"><small>자세한 내용</small>${rpEd(k,'rvb'+m,auto)}</div></div>`};
   const slr=stuN(u[15])!=null?stuSlide(u[15],u[17],u[18],u[19]):'';
   const cmpRows=rpTrendRows(i,k).slice(-3),hasCmp=cmpRows.some(r=>r.comp!=null||r.cut!=null||r.c70!=null);
-  const cmp3=rpPartOn(k,'cmp3')&&hasCmp?rpBlk(k,'cmp3',`<h4 class="rp-sub">최근 3개년 경쟁률<span class="no-print">과 누백</span><small class="no-print">누백은 작을수록 높은 성적입니다</small></h4><div class="stu stu-inl"><div class="s-two">${stuBars('경쟁률 (:1)',cmpRows,[{k:'comp'}],1)}<div class="no-print">${stuCum(cmpRows)}</div></div></div>`):'';
+  const cmp3=rpPartOn(k,'cmp3')&&hasCmp?rpBlk(k,'cmp3',`<h4 class="rp-sub">최근 3개년 경쟁률<span class="rp-cls-only">과 누백</span><small class="rp-cls-only">누백은 작을수록 높은 성적입니다</small></h4><div class="stu stu-inl"><div class="s-two">${stuBars('경쟁률 (:1)',cmpRows,[{k:'comp'}],1)}<div class="rp-cls-only">${stuCum(cmpRows)}</div></div></div>`):'';
   const S1=[rpPartOn(k,'kpi')?rpBlk(k,'kpi',`<div class="rp-box rp-glance">${rpEd(k,'kpi',kpi)}${slr?`<h4 class="rp-sub">내 점수의 위치<small>안정·적정·소신 점수와 비교한 위치입니다</small></h4><div class="rp-slide">${slr}</div>`:''}</div>`):'',cmp3,rpPartOn(k,'op1')?rpBlk(k,'op1',`<div class="rp-cm key${imgList('n:'+k).length?' has-img':''}"><div class="rp-cmh">✎ 컨설턴트 종합 의견${aiBar('n',k,'모집단위 종합 의견')}</div>${rpTa(`data-rpn="${esc(k)}"`,c,'이 모집단위에 대한 판단과 전략을 한두 줄로 적어주세요',3)}${rpTw(`data-rpnt="${esc(k)}"`,c)}${rpImgs('n:'+k)}</div>`):''];
   const pn=posNoteHtml(i);
   const S2=[rpPartOn(k,'ladder')?rpBlk(k,'ladder',rpEd(k,'ladder',P.ladder)):'',rpPartOn(k,'hit')?rpBlk(k,'hit',rpEd(k,'hit',rpHitHtml(i,e))):'',rpPartOn(k,'pos')&&pn?rpBlk(k,'pos',rpEd(k,'pos',pn)):'',rpPartOn(k,'eng')?rpBlk(k,'eng',rpEd(k,'eng',P.eng)):'',rpPartOn(k,'op2')?rpOp(k,2,'섹터 한 줄 의견','내 성적 위치에 대한 의견을 한 줄로 적어주세요'):''];
@@ -3590,7 +3590,7 @@ function rpViewer(o){
   const clone=doc.cloneNode(true);
   clone.querySelectorAll('.no-print,script').forEach(n=>n.remove());
   clone.querySelectorAll('[contenteditable]').forEach(n=>n.removeAttribute('contenteditable'));
-  if(stuMode)stuApply(clone);
+  if(stuMode){clone.querySelectorAll('.rp-cls-only').forEach(n=>n.remove());stuApply(clone)}
   clone.classList.add('cn-show');clone.id='rpDoc';
   const nav=[...doc.querySelectorAll('.rp-page')].map(()=>0); /* 목차: 장 머리의 번호·제목을 읽어 앵커로 */
   const heads=[...clone.querySelectorAll('.rp-sh')].filter(h=>!h.closest('.rp-apppage'));
@@ -3626,6 +3626,7 @@ async function sendReportToStudent(btn,name){
   const clone=doc.cloneNode(true);
   clone.querySelectorAll('.no-print,script').forEach(n=>n.remove());
   clone.querySelectorAll('[contenteditable]').forEach(n=>n.removeAttribute('contenteditable'));
+  clone.querySelectorAll('.rp-cls-only').forEach(n=>n.remove());
   stuApply(clone);
   clone.classList.add('cn-show');
   const css=[...document.querySelectorAll('style')].filter(st=>st.id!=='rpPageStyle').map(st=>st.textContent).join('\n');
