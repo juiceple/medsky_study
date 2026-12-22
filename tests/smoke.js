@@ -573,6 +573,16 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   });
   if(!mg.none)ok(mg.old&&mg.oldU&&mg.one,'예전 보고서의 빼기 설정(cm·figs·chart)이 새 이름에도 적용, 입결 1개년만 있어도 표에 표시');
 
+  console.log('34. 업데이트 전 자동 백업 (v118)');
+  const bk=await p.evaluate(async()=>{
+    S.name=S.name||'백업시험';await saveStudent(false);localStorage.removeItem('medsky_bk_ver'+MUID);
+    let dl=0;const old=DL;DL={save:async()=>{dl++}};
+    await autoBackup();await autoBackup();DL=old;
+    const keys=(await idbKeys()).filter(k=>String(k).startsWith('backup:'));
+    return {dl,ver:localStorage.getItem('medsky_bk_ver'+MUID)===APP_VER,keys:keys.length};
+  });
+  ok(bk.dl===1&&bk.ver&&bk.keys>=1&&bk.keys<=3,'새 버전 첫 실행에서 백업 파일을 한 번만 저장하고 브라우저에도 복사본을 남김');
+
   console.log('31. 검토 리스트 희망·비희망에 지역 (v116)');
   const rgt=await p.evaluate(()=>{
     go('review');const c=rvc();const keep={...c,rg:[...c.rg],xr:[...c.xr]};
