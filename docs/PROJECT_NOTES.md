@@ -532,3 +532,10 @@
 - `S.report.u[key].yr`(3|5, 기본 5): 내부용 표시 범위. 학생용은 항상 최근 3개년: 내부용 요소는 `.no-print`, 학생용은 `.rp-pr-only`(rpTrendCharts·rpTrendMain), 표의 22·23학년도 줄은 `no-print`(3개년이면 `rp-yoff` 로 화면에서도 숨김). 상세 오버레이(`#ufDoc`)에서는 `.rp-pr-only` 숨김, 이미지 저장(`.uf-cap`)에서는 학생용만.
 - `posLine(i,nY)`: 연도 수 인자, 세로 범위를 데이터에 맞게 동적 조정, 760×300. `rpCumSvg` 900×420(위=높은 성적, 상위 70%는 위쪽·최종은 아래쪽 라벨, 흰 테두리 글자).
 - `.rp-apppage .chart svg{max-height:140px}` 때문에 보고서에서 위치 그래프가 눌려 보이던 문제를 `.rp-trend` 안에서 해제.
+
+## v123 — 학생용 모집단위 3페이지
+- 컨설턴트 화면(섹터 7 6개 탭·검토·누백·공용 의견)은 그대로. 학생 출력(`rpViewer`·`sendReportToStudent`)만 복사본에서 `stuApply(clone)` 로 `.rp-apppage` 내용을 `stuUnit(i,g,figs)` 결과로 교체한다. 인쇄 버튼(`rpPrint`)은 `rpViewer(true)`.
+- 페이지: ① 점수 4칸·`stuSlide` 위치·종합 의견(`S.notes[k].comment`) ② `stuLine`(상위70% 환산점수 3개년)+`stuBars`+섹터3 의견(`x3:`) ③ 성적 반영 방식(`u[13]`·`areaDecode`·`SC_MODE`·`u[14]`)+올해 달라진 점(`rpRfAuto`/`rp.rf`, `notes.chg`, `x4:`/`x5:`) + 책임 한계 문구. `x6:` 의견·사진이 있으면 뒤에 2장씩.
+- 용어: 판정코드 4→안정, 3→적정, 2→소신(`STU_JL`). `u[17]`=안정 점수, `u[18]`=적정, `u[19]`=소신.
+- CSS 는 `.stu`/`.s-*` 범위. 인쇄는 `@media print` 로 페이지당 A4 한 장, 학생 페이지 꼬리글은 숨기고 문서 꼬리글(n / N)을 쓴다.
+

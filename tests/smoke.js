@@ -707,6 +707,17 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   if(sp.none)ok(true,'(상세 장이 없어 건너뜀)');
   else{ok(sp.add,'사진을 넣어도 보던 자리 유지');ok(sp.del,'사진을 지워도 보던 자리 유지');ok(sp.part&&sp.apps,'내용·전체 체크를 눌러도 본문·목차 위치 유지');ok(sp.focus,'다시 그린 뒤에도 쓰던 칸의 커서 유지')}
 
+  console.log('38. 학생용 모집단위 페이지: 판단 정보 제외 · 의견 연결 (v123)');
+  const stu=await p.evaluate(()=>{
+    const f=(n,g)=>U.findIndex(u=>u[0]===n&&gunOf(u)===g);const a=f('중앙대학교','가');if(a<0)return {none:true};
+    if(S.picks[keyOf(a)]==null)togglePick(a);S.finals={가:keyOf(a)};go('report');rReport();
+    const pg=document.querySelector('.rp-apppage');if(!pg)return {none:true};const k=pg.id.replace(/^rpa-/,'');
+    S.notes[k]=S.notes[k]||{};S.notes[k].comment='종합TEST';rpR().c['x3:'+k]='입결TEST';rpR().c['x6:'+k]='타TEST';rReport();
+    const c=document.getElementById('rpDoc').cloneNode(true);c.querySelectorAll('.no-print,script').forEach(n=>n.remove());stuApply(c);
+    const t=c.querySelector('.stu')?c.querySelector('.stu').textContent:'';
+    return {pages:c.querySelectorAll('.stu-p').length,noTabs:!c.querySelector('.rp-sxtabs'),clean:!/누백|펑크|공용 의견|검토 ①|확인 불가/.test(t),cm:/종합TEST/.test(t)&&/입결TEST/.test(t)&&/타TEST/.test(t),slider:!!c.querySelector('.stu-p svg')}});
+  if(!stu.none){ok(stu.pages>=4,'학생용 3페이지 + 타 프로그램 페이지');ok(stu.noTabs&&stu.clean,'학생용에 섹터 탭·누백·검토·공용 의견이 없음');ok(stu.cm&&stu.slider,'종합·입결·타 프로그램 의견이 연결되고 그래프가 그려짐')}
+
   console.log('\n오류:',errs.length?errs:'없음');
   await b.close();
   if(fail||errs.length){console.log(`\n실패 ${fail}건`);process.exit(1)}
