@@ -51,8 +51,8 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   const heads=(await p.locator('#mt thead th').allInnerTexts()).join('|');
   ok(heads.includes('과거 합격권 누백')&&heads.includes('과거 상위 70% 누백')&&['26','25','24','23','22'].every(y=>heads.includes(y)),'과거 5개년 합격권·상위 70% 누백 열이 기본으로 보임');ok(!heads.includes('전형 유형'),'전형 유형 열은 기본 숨김');ok(await p.evaluate(()=>!!document.querySelector('#mt td.mj')&&!!document.querySelector('#mt th.mj')),'학과 열 고정(sticky) 클래스 적용');
   const before=(await p.locator('#mt thead th').allInnerTexts()).length;
-  await p.click('#mCols');await p.check('.colmenu [data-cm=region]');await p.waitForTimeout(300);
-  ok((await p.locator('#mt thead th').allInnerTexts()).length===before+1,'열 추가');
+  await p.click('#mCols');await p.check('.colmenu [data-cm=trait]');await p.waitForTimeout(300);
+  ok(heads.includes('지역'),'지역 열은 기본으로 보임');ok((await p.locator('#mt thead th').allInnerTexts()).length===before+1,'열 추가');
   await p.evaluate(()=>{const T=TM;saveHide('match',COL_DEFAULT_HIDE)});
 
   console.log('10. 보고서');
@@ -468,6 +468,11 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   ok(rgf.chBar>0&&rgf.ch>0&&rgf.ch<rgf.chBar,'성적대 위치: 인서울만 ('+rgf.chBar+'→'+rgf.ch+')');
   const mfp=rgf.mf.split('/');ok(+mfp[1]>0&&+mfp[1]<+mfp[0]&&mfp[2]==='true'&&rgf.mfClr,'정밀 매칭: 인서울만 ('+rgf.mf+')');
   const fvp=rgf.fv.split('/');ok(+fvp[0]>=2&&+fvp[1]>0&&+fvp[1]<+fvp[0],'관심 대학: 인서울만 ('+rgf.fv+')');
+
+  const rgr=await p.evaluate(()=>{go('report');rReport();const d=document.querySelector('.rp-doc');return {n:d?d.querySelectorAll('.rp-rg').length:0,t:d?[...d.querySelectorAll('.rp-rg')].map(x=>x.textContent).join(','):''}});
+  ok(rgr.n>0,'보고서에 대학 지역이 표시됨 ('+rgr.t+')');
+  const rgw=await p.evaluate(()=>{go('wish');rWish();const h=document.getElementById('wishWrap').innerHTML;if(!Object.keys(S.picks).length)togglePick(0);rWish();const h2=document.getElementById('wishWrap').innerHTML;return /지역<\/th>/.test(h2)});
+  ok(rgw,'지원희망 표에 지역 열');
 
   console.log('\n오류:',errs.length?errs:'없음');
   await b.close();
