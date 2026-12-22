@@ -428,6 +428,47 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   ok(w9.closed&&w9.esc,'닫기 버튼·Esc로 닫힘');
   ok(w9.g&&w9.q&&w9.c,'①②③ 칸도 판정 기준과 함께 열림');
 
+  console.log('28. 공통 지역 필터 (v112)');
+  const rgf=await p.evaluate(()=>{
+    const o={};const isSeoul=l=>l.every(i=>U[i][5]==='서울');
+    /* 대학 둘러보기 */
+    go('browse');BR.mode='groups';BR.reg.clear();BR.seoul=false;rBrowse();
+    const all=document.querySelectorAll('#browseWrap .ucard').length;
+    o.bar=!!document.querySelector('#browseWrap [data-rgs="BR"]')&&document.querySelectorAll('#browseWrap [data-rgc="BR"]').length>=10;
+    document.querySelector('#browseWrap [data-rgs="BR"]').click();
+    o.brSeoul=document.querySelectorAll('#browseWrap .ucard').length;o.brAll=all;
+    document.querySelector('#browseWrap [data-rgx="BR"]').click();
+    document.querySelector('#browseWrap [data-rgc="BR"][data-v="부산"]').click();
+    o.brBusan=document.querySelectorAll('#browseWrap .ucard').length;
+    /* 상세(전체 목록) */
+    BR.reg.clear();BR.seoul=false;openUniv({cat:'간호'});const n0=unitsOf({cat:'간호'}).length;
+    BR.reg=new Set(['부산','대구']);const l1=unitsOf({cat:'간호'});o.detOk=l1.length>0&&l1.length<n0&&l1.every(i=>['부산','대구'].includes(U[i][5]));
+    rBrowse();o.detBar=!!document.querySelector('#browseWrap [data-rgc="BR"]');
+    BR.reg.clear();BR.seoul=false;BR.mode='groups';
+    /* 성적대 위치 */
+    go('chart');CH.reg.clear();CH.seoul=false;rChart();const c0=document.querySelectorAll('#chartWrap [data-cg]').length;
+    document.querySelector('#chartWrap [data-rgs="CH"]').click();o.chBar=c0;o.ch=document.querySelectorAll('#chartWrap [data-cg]').length;
+    document.querySelector('#chartWrap [data-rgx="CH"]').click();
+    /* 정밀 매칭 */
+    go('match');mfClear();rMatch();const m0=matchList().length;
+    document.querySelector('[data-rgs="MF"]').click();const ml=matchList();o.mf=[m0,ml.length,ml.every(i=>U[i][5]==='서울')].join('/');
+    mfClear();rMatch();o.mfClr=matchList().length===m0;
+    /* 관심 대학 */
+    const names=[...new Set(U.filter(u=>!isPro(u)).map(u=>u[0]))].slice(0,400);
+    const seo=names.find(n=>U.find(u=>u[0]===n)[5]==='서울'),pus=names.find(n=>U.find(u=>u[0]===n)[5]==='부산');
+    S.fav=S.fav||[];const keep=JSON.stringify(S.fav||[]);
+    [seo,pus].forEach(n=>{if(!favHas(n))favToggle&&favToggle(n)});
+    go('fav');FAVV.reg.clear();FAVV.seoul=false;rFav();const f0=document.querySelectorAll('#favWrap .fvc').length;
+    const sb=document.querySelector('#favWrap [data-rgs="FV"]');sb&&sb.click();o.fv=[f0,document.querySelectorAll('#favWrap .fvc').length].join('/');
+    return o;
+  });
+  ok(rgf.bar&&rgf.brSeoul>0&&rgf.brSeoul<rgf.brAll,'대학 둘러보기: 인서울만 (카드 '+rgf.brAll+'→'+rgf.brSeoul+')');
+  ok(rgf.brBusan>0&&rgf.brBusan<rgf.brAll,'대학 둘러보기: 시·도 칩 (부산 '+rgf.brBusan+')');
+  ok(rgf.detOk&&rgf.detBar,'대학 상세(전체 목록)도 지역으로 거름');
+  ok(rgf.chBar>0&&rgf.ch>0&&rgf.ch<rgf.chBar,'성적대 위치: 인서울만 ('+rgf.chBar+'→'+rgf.ch+')');
+  const mfp=rgf.mf.split('/');ok(+mfp[1]>0&&+mfp[1]<+mfp[0]&&mfp[2]==='true'&&rgf.mfClr,'정밀 매칭: 인서울만 ('+rgf.mf+')');
+  const fvp=rgf.fv.split('/');ok(+fvp[0]>=2&&+fvp[1]>0&&+fvp[1]<+fvp[0],'관심 대학: 인서울만 ('+rgf.fv+')');
+
   console.log('\n오류:',errs.length?errs:'없음');
   await b.close();
   if(fail||errs.length){console.log(`\n실패 ${fail}건`);process.exit(1)}
