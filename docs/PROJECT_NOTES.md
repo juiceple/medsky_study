@@ -520,3 +520,4 @@
 - `openReport(i)` → `ufOpen(i)` (예전 반쪽 리포트 팝업·`exportImage` 제거). 모집단위를 누르는 모든 경로(`openDetail`·`openReport`)가 `#unitFull` 전체 화면으로 열림.
 - `ufExport`: 오버레이를 html2canvas 로 이미지 저장(`.uf-cap` 으로 모든 섹터 펼침, `.no-print` 제외).
 - v120: `.rp-appbar .gbig` 군 큰 표시(30px, 군 색). 이미지 저장 때 `ufExport` 가 textarea 높이를 다시 계산(안 보이던 섹터 60px 고정 문제).
+- v120: 검토 ①~④ 요약 `rpRfAuto/rpRfChip/rpRfHead/rpRfDesc`(S.report.u[key].rf). 자동값: ① `e.g.s` 파싱 ② `e.q.t` 파싱 ③ `e.c.items` 의 good/bad 개수 ④ `e.t.exp`(down→펑크, up→반등, stable→평이, mixed·자료없음→확인 불가). 옛 판정 칩(`data-rpvst`)은 화면에서 쓰지 않음.

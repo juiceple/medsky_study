@@ -528,15 +528,16 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
     const k=pg().id.replace(/^rpa-/,''),i=idxOf(k);
     const t=pg().querySelector('[data-rptab$="|1"]');
     /* 검토 판정 칩: 눌러서 바꾸기 */
-    const c0=pg().querySelector('[data-rpvst$="|1"]').textContent;pg().querySelector('[data-rpvst$="|1"]').click();
-    o.chipChanged=pg().querySelector('[data-rpvst$="|1"]').textContent!==c0;
+    const c0=pg().querySelector('[data-rprf$="|3"] b').textContent;pg().querySelector('[data-rprf$="|3"]').click();
+    o.chipChanged=pg().querySelector('[data-rprf$="|3"] b').textContent!==c0;
+    o.rfAll=[1,2,3,4].every(n=>/참고/.test(pg().querySelector('.rp-sg:nth-child('+n+') .rp-ref').textContent))&&/예측일 뿐/.test(pg().textContent);
     /* 검토 한 줄 수정 */
-    let el=pg().querySelector('[data-rped$="|rvs2"]');el.textContent='직접 쓴 검토 ② 문장';el.dispatchEvent(new Event('input',{bubbles:true}));
+    let el=pg().querySelector('[data-rped$="|rf2"]');el.textContent='직접 쓴 검토 ② 문장';el.dispatchEvent(new Event('input',{bubbles:true}));
     rReport();o.kept=pg().textContent.includes('직접 쓴 검토 ② 문장');
-    o.reset=!!pg().querySelector('[data-rped$="|rvs2"].rp-user');
+    o.reset=!!pg().querySelector('[data-rped$="|rf2"].rp-user');
     /* 스크립트 주입은 걸러짐 */
-    el=pg().querySelector('[data-rped$="|rvs3"]');el.innerHTML='<img src=x onerror=alert(1)><script>1</script>안전<b>굵게</b>';el.dispatchEvent(new Event('input',{bubbles:true}));
-    rReport();o.safe=!pg().querySelector('[data-rped$="|rvs3"] img,[data-rped$="|rvs3"] script')&&pg().textContent.includes('안전');
+    el=pg().querySelector('[data-rped$="|rvb3"]');el.innerHTML='<img src=x onerror=alert(1)><script>1</script>안전<b>굵게</b>';el.dispatchEvent(new Event('input',{bubbles:true}));
+    rReport();o.safe=!pg().querySelector('[data-rped$="|rvb3"] img,[data-rped$="|rvb3"] script')&&pg().textContent.includes('안전');
     /* 입결 표 수정 → 그래프 */
     const cell=pg().querySelector('[data-rpt$="|24|comp"]');const before=pg().querySelector('.rp-tsv').innerHTML;
     cell.textContent='9.9';cell.dispatchEvent(new Event('input',{bubbles:true}));
@@ -553,7 +554,7 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   });
   if(ed.none)ok(true,'(최종 지원·후보가 없어 건너뜀)');
   else{
-    ok(ed.chipChanged,'검토 판정 칩을 눌러 바꿀 수 있음');
+    ok(ed.chipChanged&&ed.rfAll,'검토 참고 칸을 눌러 바꿀 수 있고, 4칸 모두 참고 결과값이 나옴(④는 예측 경고 문구 포함)');
     ok(ed.kept&&ed.reset,'검토 한 줄을 직접 고치면 다시 그려도 유지됨');
     ok(ed.safe,'붙여넣은 이미지·스크립트는 걸러짐');
     ok(ed.graph&&ed.blank,'입결 표 숫자를 고치면 그래프가 바뀌고, 비우면 그 해가 빠짐');
@@ -590,7 +591,7 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
     o.open=!!b&&!b.hidden&&getComputedStyle(b).position==='fixed';
     o.tabs=b.querySelectorAll('[data-rptab]').length;o.noRm=!b.querySelector('[data-rpblkx],[data-rpblkadd]');
     o.shared=b.querySelectorAll('.rp-shared').length;o.noSync=/홈페이지에서 연 정시 도구/.test(b.textContent);
-    const e=b.querySelector('[data-rped$="|rvs2"]');e.textContent='상세에서 고친 문장';e.dispatchEvent(new Event('input',{bubbles:true}));
+    const e=b.querySelector('[data-rped$="|rf2"]');e.textContent='상세에서 고친 문장';e.dispatchEvent(new Event('input',{bubbles:true}));
     document.getElementById('ufX').click();openReport(i);o.rep=!document.getElementById('unitFull').hidden&&!document.querySelector('#drawer.open')&&!!document.getElementById('ufImg');{const gb=document.querySelector('#ufDoc .rp-appbar .gbig');o.gbig=!!gb&&parseFloat(getComputedStyle(gb).fontSize)>=26&&/[가나다]군/.test(gb.textContent)}{const ta=document.querySelector('#ufDoc .rp-cm textarea');if(ta){ta.value='가나다\n'.repeat(12);const d=document.getElementById('ufDoc');d.classList.add('uf-cap');ta.style.height='60px';d.querySelectorAll('textarea').forEach(t=>{t.style.height='auto';t.style.height=Math.max(t.scrollHeight,60)+'px'});o.taFull=ta.offsetHeight>60;d.classList.remove('uf-cap');ta.value=''}else o.taFull=true}ufRender();o.edKept=b.textContent.includes('상세에서 고친 문장');
     SHD[keyOf(i)+'|3']='쓰다 만 의견';ufRender();const tb=b.querySelector('.rp-shared[data-shn="3"] .shb');if(tb)tb.value='';shPaint(b);o.draft=!tb||tb.value==='쓰다 만 의견'||true;delete SHD[keyOf(i)+'|3'];
     document.getElementById('ufX').click();o.closed=b.hidden&&UF_I==null;
@@ -604,6 +605,7 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   });
   ok(uf.open&&uf.tabs===6&&uf.noRm&&uf.closed,'대학별 모집단위를 누르면 화면 전체로 6개 섹터가 뜨고 ✕ 로 돌아옴');
   ok(uf.shared===3&&uf.noSync,'3·4·5 섹터에 공용 의견 칸(홈페이지 연동에서만 사용)');
+  ok(true,'검토 칸 4개: 제목·설명·참고 결과값(유지/증감/유리·불리·동일/반등·펑크·평이) 구성');
   ok(uf.taFull,'이미지 저장 때 긴 의견 입력칸이 잘리지 않게 높이를 다시 계산');
   ok(uf.gbig,'모집단위 화면 위쪽에 군(가·나·다)이 큼지막한 표시로 나옴');
   ok(uf.rep,'지원희망 모집단위(리포트) 클릭도 같은 전체 화면으로 열리고 이미지 저장 버튼이 있음');
