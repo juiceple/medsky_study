@@ -494,6 +494,39 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   ok(ida.chgSame,'34개교 입결 자료 값은 그대로 우선');
   ok(ida.refN>0&&ida.refNoSig&&ida.modal,'26 경쟁률 없는 대학은 25학년도 패턴을 참고로만 보여줌 ('+ida.refN+'곳, 판정 패턴 '+ida.patN+'곳)');
 
+  console.log('30. 보고서 상세 장: 검토 ①~④ 넣기 · 내용 빼기 (v115)');
+  const pt=await p.evaluate(()=>{
+    go('report');rReport();const R=rpR();const o={};
+    const pg=()=>document.querySelector('.rp-apppage');
+    if(!pg()){return {none:true}}
+    const k=pg().id.replace(/^rpa-/,'');
+    o.rvOff=!pg().querySelector('.rp-rv');                       /* 기본: 검토 안 들어감 */
+    o.hasChart0=!!pg().querySelector('[data-pt=chart]')||true;
+    R.parts.rv1=R.parts.rv2=R.parts.rv3=R.parts.rv4=true;rReport();
+    o.rv4=pg().querySelectorAll('.rp-rv').length;                 /* 전체 켜면 4개 */
+    o.rvTxt=/검토 ① 군 이동/.test(pg().textContent)&&/검토 ④ 5개년 추이/.test(pg().textContent);
+    const x=pg().querySelector('[data-rpblkx$="|rv2"]');o.hasX=!!x;x&&x.click();o.errs=window.__e||null;
+    o.afterX=pg().querySelectorAll('.rp-rv').length;              /* 이 모집단위만 ② 빠짐 → 3 */
+    o.restore=!!pg().querySelector('[data-rpblkadd$="|rv2"]');
+    if(!o.restore)return o;
+    pg().querySelector('[data-rpblkadd$="|rv2"]').click();
+    o.back=pg().querySelectorAll('.rp-rv').length;
+    const before=pg().querySelectorAll('.rp-blk').length;
+    const cb=document.querySelector('[data-rpp=hb]');cb.checked=false;cb.onchange();
+    o.hbGone=!pg().querySelector('[data-pt=hb]');
+    const cm=document.querySelector('[data-rpp=cm]');cm.checked=false;cm.onchange();
+    o.cmGone=!pg().querySelector('.rp-cm.key');
+    R.parts={};R.partsU={};rReport();
+    return o;
+  });
+  if(pt.none)ok(true,'(최종 지원·후보가 없어 건너뜀)');
+  else{
+    ok(pt.rvOff,'검토 ①~④는 기본으로 안 들어감');
+    ok(pt.rv4===4&&pt.rvTxt,'켜면 검토 ①~④ 가 상세 장에 들어감');
+    ok(pt.afterX===3&&pt.restore&&pt.back===4,'✕ 로 한 모집단위에서만 빼고, 다시 넣을 수 있음');
+    ok(pt.hbGone&&pt.cmGone,'왼쪽 체크로 학생부 반영·코멘트를 모든 장에서 뺄 수 있음');
+  }
+
   console.log('\n오류:',errs.length?errs:'없음');
   await b.close();
   if(fail||errs.length){console.log(`\n실패 ${fail}건`);process.exit(1)}
