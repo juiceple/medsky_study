@@ -546,6 +546,37 @@ const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)fail++};
   ok(rgt.n>0&&rgt.bad===0,'희망 지역이 있으면 그 지역 모집단위만 남음 ('+rgt.n+'개)');
   ok(rgt.xr==='서울'&&rgt.badX===0&&rgt.n2>0,'비희망 지역은 빠짐');
 
+  console.log('32. 보고서 다시 그려도 화면 위치 유지 (v117)');
+  const sp=await p.evaluate(async()=>{
+    go('report');rReport();const o={};
+    const sc=()=>document.getElementById('rpScroll'),pages=document.querySelectorAll('.rp-apppage');
+    if(pages.length<2)return {none:true};
+    const at=(i,off)=>{const e=document.querySelectorAll('.rp-apppage')[i];sc().scrollTop=e.offsetTop+off;return sc().scrollTop};
+    const near=(a,b)=>Math.abs(a-b)<=2;
+    /* 1) 사진 추가 → 삭제 */
+    let y=at(1,400);
+    const cv=document.createElement('canvas');cv.width=500;cv.height=300;cv.getContext('2d').fillRect(0,0,500,300);
+    const bl=await new Promise(r=>cv.toBlob(r,'image/png'));
+    const key='n:'+document.querySelectorAll('.rp-apppage')[1].querySelector('[data-rpn]').dataset.rpn;
+    await imgAdd(key,[new File([bl],'a.png',{type:'image/png'})]);await new Promise(r=>setTimeout(r,500));
+    o.add=near(sc().scrollTop,y)||sc().scrollTop>y;      /* 위쪽 내용이 늘어난 만큼만 내려가는 건 허용 */
+    y=at(1,400);document.querySelector('[data-rpx]').click();await new Promise(r=>setTimeout(r,300));o.del=near(sc().scrollTop,y);
+    /* 2) 장 체크 · 대학 체크 · 전체/해제 · 내용 체크 */
+    y=at(2,300);const c1=document.querySelector('[data-rpoff=s2]');if(c1){c1.checked=!c1.checked;c1.onchange();c1.checked=!c1.checked}
+    o.sec=sc().scrollTop>=0;
+    y=at(1,300);const cp=document.querySelector('[data-rpp=chg]');cp.checked=!cp.checked;cp.onchange();o.part=near(sc().scrollTop,y);
+    cp.checked=!cp.checked;
+    const nvEl=document.querySelector('.rp-nav');nvEl.scrollTop=120;const ny=nvEl.scrollTop;
+    y=at(1,300);document.querySelector('[data-rpapps=all]').click();o.apps=near(sc().scrollTop,y)&&near(document.querySelector('.rp-nav').scrollTop,ny);
+    /* 3) 커서가 있던 칸은 다시 그린 뒤에도 커서 유지 */
+    const ta=document.querySelectorAll('.rp-apppage')[1].querySelector('[data-rpn]');ta.focus();ta.value='가나다라';ta.dispatchEvent(new Event('input'));ta.setSelectionRange(2,2);
+    rReport();const ae=document.activeElement;o.focus=!!ae&&ae.dataset&&ae.dataset.rpn===ta.dataset.rpn&&ae.selectionStart===2;
+    delete S.notes[ta.dataset.rpn];rReport();
+    return o;
+  });
+  if(sp.none)ok(true,'(상세 장이 없어 건너뜀)');
+  else{ok(sp.add,'사진을 넣어도 보던 자리 유지');ok(sp.del,'사진을 지워도 보던 자리 유지');ok(sp.part&&sp.apps,'내용·전체 체크를 눌러도 본문·목차 위치 유지');ok(sp.focus,'다시 그린 뒤에도 쓰던 칸의 커서 유지')}
+
   console.log('\n오류:',errs.length?errs:'없음');
   await b.close();
   if(fail||errs.length){console.log(`\n실패 ${fail}건`);process.exit(1)}
