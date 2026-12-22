@@ -519,3 +519,4 @@
 ## v120 — 모집단위 클릭 화면 통일
 - `openReport(i)` → `ufOpen(i)` (예전 반쪽 리포트 팝업·`exportImage` 제거). 모집단위를 누르는 모든 경로(`openDetail`·`openReport`)가 `#unitFull` 전체 화면으로 열림.
 - `ufExport`: 오버레이를 html2canvas 로 이미지 저장(`.uf-cap` 으로 모든 섹터 펼침, `.no-print` 제외).
+- v120: `.rp-appbar .gbig` 군 큰 표시(30px, 군 색). 이미지 저장 때 `ufExport` 가 textarea 높이를 다시 계산(안 보이던 섹터 60px 고정 문제).
