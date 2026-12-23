@@ -555,3 +555,9 @@
 
 ## v127 — 복구용 읽기 전용 보강
 - Codex 지적(P1/P2) 반영: NOSYNC 에서 `idbSet/idbDel`(img:) 무시, `shHydrate` 중단, `AI_ON` 꺼짐, `sendReportToStudent` 차단, 그리고 `window.fetch` 로 `/api/` 요청을 전부 거부.
+
+## v128 — 작성·화면·계산 데이터 저장 (홈페이지 v127 반영)
+- 홈페이지(medsky_homepage #772)의 v127 수정을 원본 v127 위에 3-way 병합했다. 번호가 겹쳐 v128 로 올렸다.
+- 메모 3칸·이름·새 학생 자동 저장, 화면을 벗어날 때 저장, 공용 의견 임시 저장.
+- 화면 설정은 `view_<학생id>`·`view__account`, 직접 올린 모델은 `model_<ts>_<n>`+`model_meta` 로 `tool-sync` 의 image 저장소에 둔다.
+- 홈페이지 파일은 아직 v128 이 아니다(원본 v127 의 복구용 읽기 전용 보강이 빠져 있음). `sync-jungsi-tool.mjs` 로 반영하면 맞춰진다.
