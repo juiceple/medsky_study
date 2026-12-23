@@ -552,3 +552,6 @@
 ## v126 — 복구용 읽기 전용 모드 (?nosync=1)
 - 학생 데이터가 서버 내용으로 덮여 사라졌다는 제보(2026-12-23)로 추가. `NOSYNC` 이면 `SYNC`·`SH_SYNC`·`autoBackup` 이 꺼지고, `col.add/doc.set/doc.delete` 는 저장하지 않고 토스트만 띄운다. 맨 위에 빨간 안내 띠.
 - 일반 주소의 `pull()` 은 서버에 없는 로컬 학생을 지우고 서버본으로 덮어쓴다(서버 우선). 올리지 못한 최신 로컬본이 있으면 사라질 수 있어 별도 개선이 필요하다.
+
+## v127 — 복구용 읽기 전용 보강
+- Codex 지적(P1/P2) 반영: NOSYNC 에서 `idbSet/idbDel`(img:) 무시, `shHydrate` 중단, `AI_ON` 꺼짐, `sendReportToStudent` 차단, 그리고 `window.fetch` 로 `/api/` 요청을 전부 거부.
