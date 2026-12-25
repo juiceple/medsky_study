@@ -4741,13 +4741,13 @@ let ASSETS=null, PENDING=null;
 /* ===== 컨설턴트 인사이트 =====
    컨설턴트가 대학별로 발견한 특이사항을 직접 적어 모든 컨설턴트가 함께 본다(서버: /api/consultant/jungsi/insights).
    모집단위 화면의 공용 의견(3·4·5 섹터)도 같은 화면에서 대학별로 모아 보여 준다. */
-const INS={items:[],ops:[],loaded:false,err:'',editId:null,q:'',who:'',op:true,du:'',db:'',busy:false};
+const INS={items:[],ops:[],loaded:false,at:0,err:'',editId:null,q:'',who:'',op:true,du:'',db:'',busy:false};
 const INS_SEC={3:'입결·경쟁률 추이',4:'올해 달라진 점',5:'전형 방법'};
 async function insFetch(){
   try{const r=await fetch('/api/consultant/jungsi/insights',{credentials:'same-origin',cache:'no-store'}),j=await r.json();
     if(!r.ok||!j.ok)throw new Error(j.message||'불러오지 못했어요');INS.items=j.items||[];INS.ops=j.opinions||[];INS.err=''}
   catch(e){INS.err=String(e.message||e)}
-  INS.loaded=true;
+  INS.loaded=true;INS.at=INS.err?0:Date.now();
 }
 function insEntries(){
   const q=INS.q.trim().toLowerCase();
@@ -4756,7 +4756,7 @@ function insEntries(){
   return a.filter(x=>(!INS.who||x.consultant===INS.who)&&(!q||(x.univ+' '+x.body+' '+(x.unit||'')).toLowerCase().includes(q)));
 }
 function insListHtml(){
-  if(INS.err)return `<p class="intro">인사이트를 불러오지 못했어요. (${esc(INS.err)})</p>`;
+  if(INS.err)return `<p class="intro">인사이트를 불러오지 못했어요. (${esc(INS.err)}) <button type="button" class="btn sm" id="insRetry">다시 불러오기</button></p>`;
   const es=insEntries(),g=new Map();
   es.forEach(x=>{const k=x.univ||'(대학 미지정)';(g.get(k)||g.set(k,[]).get(k)).push(x)});
   if(!g.size)return `<p class="intro">${INS.items.length||INS.ops.length?'조건에 맞는 내용이 없어요.':'아직 등록된 인사이트가 없어요. 위에서 첫 인사이트를 남겨 주세요.'}</p>`;
@@ -4771,6 +4771,7 @@ function rInsight(){
   if(!INS.loaded){
     w.innerHTML=head+`<div class="card ins-box"><div class="skeleton" style="height:150px;border-radius:8px"></div></div><div class="ins-grp"><div class="skeleton" style="height:22px;width:160px;border-radius:6px;margin-bottom:8px"></div><div class="skeleton" style="height:84px;border-radius:8px;margin-bottom:8px"></div><div class="skeleton" style="height:84px;border-radius:8px"></div></div>`;
     insFetch().then(()=>{if(tab==='insight')rInsight()});return}
+  if(Date.now()-INS.at>5000&&!INS.busy)insFetch().then(()=>{if(tab==='insight'&&$('insList')){$('insList').innerHTML=insListHtml()}});
   const univs=[...new Set(U.map(u=>u[0]))].sort((a,b)=>a.localeCompare(b,'ko')),names=[...new Set(INS.items.map(x=>x.consultant).concat(INS.ops.map(x=>x.consultant)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'));
   w.innerHTML=head+`<p class="intro">상담하며 발견한 대학별 특이사항을 적어 두면 모든 컨설턴트가 함께 봐요. 모집단위 화면에 남긴 공용 의견도 대학별로 같이 모아 보여 줘요.</p>
   <div class="card ins-box"><div class="ins-row"><div><label for="insU">대학</label><input id="insU" class="insin" list="insUL" maxlength="60" placeholder="예: 경희대학교" autocomplete="off" value="${esc(INS.du)}"><datalist id="insUL">${univs.map(u=>`<option value="${esc(u)}">`).join('')}</datalist></div></div>
@@ -4787,6 +4788,7 @@ function rInsight(){
     if(t.id==='insW'){INS.who=t.value;list()}else if(t.id==='insO'){INS.op=t.checked;list()}});
   w.addEventListener('click',async e=>{
     const b=e.target.closest('button');if(!b)return;
+    if(b.id==='insRetry'){INS.loaded=false;rInsight();return}
     if(b.id==='insCancel'){INS.editId=null;INS.du='';INS.db='';rInsight();return}
     const ed=b.dataset.insedit;
     if(ed){const x=INS.items.find(i=>i.id===ed);if(!x)return;INS.editId=ed;INS.du=x.university;INS.db=x.body;rInsight();window.scrollTo(0,0);return}
