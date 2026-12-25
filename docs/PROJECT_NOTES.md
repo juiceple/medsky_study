@@ -556,6 +556,17 @@
 ## v127 — 복구용 읽기 전용 보강
 - Codex 지적(P1/P2) 반영: NOSYNC 에서 `idbSet/idbDel`(img:) 무시, `shHydrate` 중단, `AI_ON` 꺼짐, `sendReportToStudent` 차단, 그리고 `window.fetch` 로 `/api/` 요청을 전부 거부.
 
+## v129 — 컨설턴트 인사이트 탭 (+ 복구용 읽기 전용 보강 포함)
+
+- 위 메뉴 맨 끝에 `컨설턴트 인사이트` 탭(`data-tab="insight"`, `rInsight()`, 상태 `INS`).
+  대학별 특이사항을 직접 적어 모든 정시 담당 컨설턴트가 함께 본다. 고치기·지우기는 본인 글만.
+- 서버: `/api/consultant/jungsi/insights` (GET 인사이트 + 모집단위 공용 의견 전체 / PUT 새로 쓰기·고치기 / DELETE).
+  테이블 `jungsi.consultant_insights` (마이그레이션 `20261224000000_jungsi_consultant_insights.sql`).
+- 모집단위 공용 의견(`unit_opinions`, 섹터 3·4·5)은 같은 화면에서 대학별로 모아 보여 준다(`모집단위 의견도 함께 보기` 체크).
+- 홈페이지 밖에서 연 도구(`MEDSKY_UID` 없음)와 `?nosync=1` 에서는 안내 문구만 보이고 서버와 통신하지 않는다.
+- `afterCalc()` 가 인사이트 탭을 다시 그리지 않게 제외(쓰던 글이 사라지지 않게).
+- v128(복구용 읽기 전용 보강: 사진 저장·삭제, 학생 전달, 공용 의견, AI, `/api/` fetch 차단)이 홈페이지 `main` 에는 빠져 있어 이 버전에 함께 들어간다.
+
 ## v128 — 작성·화면·계산 데이터 저장 (홈페이지 v127 반영)
 - 홈페이지(medsky_homepage #772)의 v127 수정을 원본 v127 위에 3-way 병합했다. 번호가 겹쳐 v128 로 올렸다.
 - 메모 3칸·이름·새 학생 자동 저장, 화면을 벗어날 때 저장, 공용 의견 임시 저장.
