@@ -4878,6 +4878,7 @@ function ycRows(list,D,M){
       <td style="white-space:nowrap">${D.avg==null?'–':fd(M.d*(e.v-D.avg))}</td><td><button type="button" class="btn sm" data-ycpick="${e.i}">${picked?'담음 ✓':'담기'}</button></td></tr>`}).join('');
 }
 function rYear(){
+  YC.pend=false;
   const w=$('yearWrap'),M=YM[YC.m],us=ycUnivs();
   if(!YC.uni||!us.includes(YC.uni)){const pk=Object.keys(S.picks)[0],pu=pk?pk.split('|')[0]:'';YC.uni=us.includes(pu)?pu:(us.includes('서강대학교')?'서강대학교':us[0])}
   const D=ycData(),list=D.lists[YC.v]||D.all,vname=(YC_VIEWS.find(x=>x[0]===YC.v)||[])[1];
@@ -4897,12 +4898,17 @@ function rYear(){
 (function(){
   const w=$('yearWrap');
   /* 대학 검색: 누르면 입력칸이 비어 전체 목록이 뜨고, 글자를 치면 걸러진다. 고른 값(또는 일부만 쓰고 Enter)이 대학 이름과 맞으면 바뀐다 */
+  w.addEventListener('pointerdown',e=>{if(e.target.closest('button,[data-ycopen],input[type=checkbox]'))YC.pd=true},true);
+  document.addEventListener('pointerup',()=>setTimeout(()=>{YC.pd=false;if(YC.pend){YC.pend=false;if(tab==='year')rYear()}},60),true);
   w.addEventListener('focusin',e=>{const t=e.target;if(t.id==='ycU'){t.dataset.prev=t.value;t.placeholder=t.value||'대학 이름을 입력하세요';t.value=''}});
   w.addEventListener('focusout',e=>{const t=e.target;if(t.id==='ycU'&&t.value==='')t.value=t.dataset.prev||YC.uni});
   w.addEventListener('change',e=>{const t=e.target;if(t.id==='ycU'){
       const q=t.value.trim(),us=ycUnivs(),hit=us.find(n=>n===q)||us.find(n=>n.startsWith(q))||us.find(n=>n.includes(q));
       if(!q||!hit){toast(q?'찾는 대학이 없어요. 이름을 다시 확인해 주세요':'대학 이름을 입력하세요');t.value=YC.uni;return}
-      YC.uni=hit;YC.lim=150;rYear()}else if(t.id==='ycG'){YC.gen=t.checked;YC.lim=150;rYear()}});
+      YC.uni=hit;YC.lim=150;
+      /* 다른 버튼을 누르다가 입력칸을 벗어난 경우에는 지금 다시 그리지 않는다(그리면 그 버튼의 클릭이 사라진다). 그 버튼의 클릭이 곧 다시 그린다 */
+      if(YC.pd){YC.pend=true;t.value=hit;return}
+      rYear()}else if(t.id==='ycG'){YC.gen=t.checked;YC.lim=150;rYear()}});
   w.addEventListener('click',e=>{const b=e.target.closest('button,[data-ycopen]');if(!b)return;
     if(b.dataset.ycm){YC.m=b.dataset.ycm;YC.lim=150;rYear()}
     else if(b.dataset.ycy){YC.y=+b.dataset.ycy;YC.lim=150;rYear()}
