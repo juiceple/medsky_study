@@ -556,6 +556,11 @@
 ## v127 — 복구용 읽기 전용 보강
 - Codex 지적(P1/P2) 반영: NOSYNC 에서 `idbSet/idbDel`(img:) 무시, `shHydrate` 중단, `AI_ON` 꺼짐, `sendReportToStudent` 차단, 그리고 `window.fetch` 로 `/api/` 요청을 전부 거부.
 
+## v131 — 학생용 보고서 안내 문구 박스 삭제
+
+- 학생용 보고서 `올해 달라진 점` 페이지 맨 아래 `.s-disc` 안내 문구 박스를 삭제.
+  (`.stu .s-disc` CSS 는 그대로 둠. 편집·인쇄용 보고서의 `.rp-foot` 문구는 별개라 건드리지 않음.)
+
 ## v130 — 연도별 변동 탭
 
 - 위 메뉴 `연도별 변동`(`data-tab="year"`, `rYear()`, 상태 `YC`). 대학·학년도를 고르면 그 해 입결 높은 순 / 가장 높은·낮은 학과 /
