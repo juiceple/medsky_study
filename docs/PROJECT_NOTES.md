@@ -556,6 +556,14 @@
 ## v127 — 복구용 읽기 전용 보강
 - Codex 지적(P1/P2) 반영: NOSYNC 에서 `idbSet/idbDel`(img:) 무시, `shHydrate` 중단, `AI_ON` 꺼짐, `sendReportToStudent` 차단, 그리고 `window.fetch` 로 `/api/` 요청을 전부 거부.
 
+## v135 — 학생용 보고서 인쇄 시 사진 잘림 수정
+
+- 증상: 학생용 보고서(말풍선 모양, `stuUnit`)를 PDF로 인쇄하면 컨설턴트 의견 아래의 사진(요강 안내 화면 등)이 쪽 끝에서 잘렸다.
+- 원인: 인쇄 CSS 가 `.stu-p`(학생용 한 장)를 `height:262mm; overflow:hidden` 으로 고정해, 의견이 길어 내용이 한 쪽을 넘으면 넘친 부분을 그대로 잘라냈다.
+- 수정(`@media print` 의 `.stu-p`): `min-height:262mm; height:auto; overflow:visible; break-inside:auto` — 내용이 한 쪽을 넘으면 다음 쪽으로 이어 찍는다(쪽 번호·학생 이름은 `@page` 여백 상자라 그대로). `figure`·`.s-card`·`.s-n`·표 행은 `break-inside:avoid`(쪼개지지 않고 통째로 다음 쪽), 제목은 `break-after:avoid`, 말풍선은 `orphans/widows:3`.
+- 확인: 예시 학생 6개 모집단위에 긴 의견+사진을 넣고 학생용 보기를 PDF 로 인쇄해 사진 테두리로 검사 — 수정 전 사진 6개가 아래 테두리 없이 잘림, 수정 후 사진 18개 전부 온전(잘린 쪽 0). 쪽 수 37→52(넘친 내용이 다음 쪽으로 이어짐).
+- 참고: 수업용(편집) 보고서의 사진은 원래 `break-inside:avoid` 라 같은 방법으로 검사했을 때 잘림이 없었다.
+
 ## v134 — 고속성장분석기 20261227판 반영 + 군 이동 표시
 
 - 새 파일(`202611고속성장분석기실채점20261227.xlsb`, date 20261227, 실채점판)로 계산 모델 교체. 방법은 v100 과 같다: 데이터 관리 탭의 `analyzeFile` 을 헤드리스(Playwright)로 돌려 만든 모델을 gzip+base64 로 `<script id="model">` 에 내장.
