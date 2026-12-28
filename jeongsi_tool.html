@@ -4910,7 +4910,10 @@ const IPG={st:0,rows:null};
 const IPG_ALIAS={'한국외국어대학교':'한국외대','이화여자대학교':'이화여대','숙명여자대학교':'숙명여대','서울과학기술대학교':'서울과기대'};
 const IPG_YEARS=[2021,2022,2023,2024,2025,2026];
 function ipgLoad(){
-  if(IPG.st)return;IPG.st=1;
+  if(IPG.st)return;
+  /* 내려받은 파일을 컴퓨터에서 열면(file:) 홈페이지의 자료 주소를 쓸 수 없다 */
+  if(!/^https?:$/.test(location.protocol)){IPG.st=-2;return}
+  IPG.st=1;
   const done=st=>{IPG.st=st;if(tab==='year'&&$('ycRes'))$('ycRes').innerHTML=ycResHtml()};
   try{fetch('/data/jungsi-ipgyeol.json?v=4',{credentials:'same-origin'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{if(!Array.isArray(j))throw 0;IPG.rows=j;done(2)}).catch(()=>done(-1))}catch(e){done(-1)}
 }
@@ -4927,7 +4930,8 @@ function ycLegacy(){
 }
 function ycLegacyHtml(){
   if(YC.v!=='all')return '';
-  if(IPG.st===-1)return '<p class="yc-note">예전 이름·통합·분리 학과의 입결 자료를 불러오지 못했어요. 인터넷에 연결된 상태에서 다시 열어 주세요.</p>';
+  if(IPG.st===-2)return '<p class="yc-note">이름이 바뀌었거나 통합·분리된 학과의 예전 입결은 홈페이지에서 연 화면에서만 볼 수 있어요. 내려받은 파일로 열면 표시되지 않아요.</p>';
+  if(IPG.st===-1)return '<p class="yc-note">예전 이름·통합·분리 학과의 입결 자료를 불러오지 못했어요. 화면을 새로고침해 주세요.</p>';
   if(!IPG.rows)return IPG.st===1?'<p class="yc-note">예전 이름·통합·분리 학과의 입결 자료를 불러오는 중이에요…</p>':'';
   const L=ycLegacy(),fx=v=>YC.lm==='pr'?String(+(+v).toFixed(2)):(+v).toFixed(1);
   const seg=`<div class="yc-bar" role="group" aria-label="예전 입결 기준">${[['sc','환산점수 70% 컷'],['pr','백분위 70% 평균']].map(([k,t])=>`<button type="button" class="yb" aria-pressed="${YC.lm===k}" data-yclm="${k}">${t}</button>`).join('')}</div>`;
@@ -4953,6 +4957,7 @@ function rYear(){
   YC.pend=false;
   const w=$('yearWrap'),M=YM[YC.m],us=ycUnivs();
   if(!YC.uni||!us.includes(YC.uni)){const pk=Object.keys(S.picks)[0],pu=pk?pk.split('|')[0]:'';YC.uni=us.includes(pu)?pu:(us.includes('서강대학교')?'서강대학교':us[0])}
+  ipgLoad();
   w.innerHTML=`<h2 class="sec" style="margin-top:0">연도별 변동 <span style="margin-left:10px;vertical-align:middle">${basisSeg(true)}</span></h2>
   <p class="intro">한 대학·한 학년도를 골라, 그 해 입결이 높았던 학과와 같은 학과의 이전 학년도 평균보다 많이 오른(폭등)·내린(펑크) 학과를 한눈에 봐요. 학과 이름을 누르면 상세 화면이 열려요.</p>
   <div class="yc-seg" role="group" aria-label="기준">${Object.entries(YM).map(([k,m])=>`<button type="button" aria-pressed="${YC.m===k}" data-ycm="${k}">${m.t} 기준</button>`).join('')}</div>
@@ -4961,7 +4966,6 @@ function rYear(){
   <div class="yc-bar" role="group" aria-label="계열">${YC_TRK.map(([k,t])=>`<button type="button" class="yb" aria-pressed="${YC.t===k}" data-yct="${k}">${t}</button>`).join('')}</div>
   <div class="yc-bar">${YC_VIEWS.map(([k,t])=>`<button type="button" class="yb" aria-pressed="${YC.v===k}" data-ycv="${k}">${t}</button>`).join('')}</div>
   <div id="ycRes">${ycResHtml()}</div>`;
-  ipgLoad();
   bindBasis(w,rYear);
 }
 (function(){
