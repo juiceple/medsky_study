@@ -4109,11 +4109,16 @@ function engRow(u,row){
   const sg=v=>v==null?'–':(v>0?'+':'')+fmt(v,1);
   const tracks=unitTracks(u),inT=x=>(x.t||['전체']).some(t=>tracks.has(t));
   const base=String(u[1]||'').replace(/[(（].*$/,'').trim(),re=base.length>=3?new RegExp('(^|[^가-힣])'+base.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')):null;
+  /* 도구가 이 학과에 쓰는 국·수·탐 비율(엔진 값)과 같은 요강 줄만 이 학과 것으로 본다. 계열 이름만으로 고르면 다른 학과 비율이 붙는다 */
+  const tr3=Array.isArray(u[13])&&u[13].length>=3&&u[13].every(x=>typeof x==='number')?u[13]:null;
+  const same=x=>{if(!x.r)return false;const k=x.r['국']||0,m=x.r['수']||0,t=x.r['탐']||0,sm=k+m+t;if(!sm)return false;return Math.abs(k/sm-tr3[0])<0.015&&Math.abs(m/sm-tr3[1])<0.015&&Math.abs(t/sm-tr3[2])<0.015};
+  const pickR=arr=>{arr=arr||[];if(!tr3)return arr.filter(inT);const nm=x=>re&&(re.test(x.g||'')||re.test(x.q||''));
+    const a1=arr.filter(x=>same(x)&&inT(x)&&nm(x));if(a1.length)return a1;const a2=arr.filter(x=>same(x)&&inT(x));if(a2.length)return a2;return arr.filter(same)};
   const pick=arr=>{const c=(arr||[]).filter(inT);const nm=re?c.filter(x=>re.test(x.g||'')||re.test(x.q||'')):[];return nm.length?nm:c};
   /* 요강 영역별 반영비율: 이 학과 이름이 적힌 줄이 있으면 그것만, 없으면 계열에 맞는 줄 (같은 숫자는 한 번만) */
   const KN={국:'국어',수:'수학',영:'영어',탐:'탐구',한:'한국사'};
   const rl=[],seen=new Set();
-  for(const x of pick(er&&er.r)){let pp=x.p;if(!x.r&&pp){try{const o=JSON.parse(pp);if(o&&typeof o==='object')pp=Object.entries(o).map(([k,v])=>`${KN[k]||k} ${v}`).join(' · ')+'점'}catch(e){}}
+  for(const x of pickR(er&&er.r)){let pp=x.p;if(!x.r&&pp){try{const o=JSON.parse(pp);if(o&&typeof o==='object')pp=Object.entries(o).map(([k,v])=>`${KN[k]||k} ${v}`).join(' · ')+'점'}catch(e){}}
     const t=x.r?Object.entries(x.r).map(([k,v])=>`${KN[k]||k} ${v}%`).join(' · '):'배점 '+pp;if(seen.has(t+x.g))continue;seen.add(t+x.g);rl.push({t,x})}
   const shown=rl.slice(0,4),more=rl.length-shown.length;
   const el=pick(er&&er.e).slice(0,2);
@@ -4121,11 +4126,12 @@ function engRow(u,row){
   const eng0=shown.find(y=>y.x.r&&y.x.r['영']!=null);
   let head;
   if(!inArea)head='<b>영어는 반영 영역에 없어요</b>';
-  else if(!shown.length&&!el.length)head='<b>이 학과의 영어 반영 비율을 요강에서 아직 못 찾았어요</b> · 요강을 꼭 확인하세요';
+  else if(!shown.length&&!el.length)head=`<b>이 학과의 영어 반영 비율을 요강에서 ${er&&tr3&&(er.r||[]).length?'확실히 연결하지 못했어요 (도구의 국·수·탐 비율과 맞는 요강 줄이 없어요)':'아직 못 찾았어요'}</b> · 요강을 꼭 확인하세요`;
   else{const m=el[0]&&el[0].m;const rt=eng0&&shown.every(y=>y.x.r&&y.x.r['영']===eng0.x.r['영'])?eng0.x.r['영']:null;head=rt!=null?`영어는 요강에서 <b>반영비율 ${rt}%</b> · ${m==='비율+등급점수'||!m?'등급별 환산점수로':esc(MT[m]||MT['기타'])} 반영해요`:`영어는 요강에서 <b>${esc(MT[m]||MT['기타'])}</b> 반영해요`}
   const q=(shown.map(y=>`<div class="bq"><b>${y.x.g?esc(y.x.g)+' · ':''}${esc(y.t)}</b> <span class="bn">“${esc(y.x.q)}”${y.x.v===0?' · 표를 글자로 이어 읽은 값이에요':''}</span></div>`).join('')
     +(more>0?`<div class="bn">…외 ${more}건</div>`:'')
     +el.map(x=>`<div class="bq">“${esc(x.q)}”${x.n?`<span class="bn"> · ${esc(x.n)}</span>`:''}${x.v===0?'<span class="bn"> · 표를 글자로 이어 읽은 값이에요</span>':''}</div>`).join(''));
+  if(inArea&&!shown.length&&el.length&&er&&tr3&&(er.r||[]).length)head+=' · <span style="color:#b45309">영역별 반영비율은 이 학과와 확실히 연결하지 못했어요(도구의 국·수·탐 비율과 맞는 요강 줄이 없어요). 요강을 확인하세요</span>';
   const hd=`<div class="bonus"><div style="margin-bottom:5px;font-size:13px;line-height:1.5">${head}</div>${q}</div>`;
   if(!hasA||!inArea)return row('영어 반영',hd,true);
   const mx=a.filter(v=>v!=null).reduce((m,v)=>Math.min(m,v),0);
