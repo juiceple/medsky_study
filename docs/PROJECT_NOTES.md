@@ -556,6 +556,13 @@
 ## v127 — 복구용 읽기 전용 보강
 - Codex 지적(P1/P2) 반영: NOSYNC 에서 `idbSet/idbDel`(img:) 무시, `shHydrate` 중단, `AI_ON` 꺼짐, `sendReportToStudent` 차단, 그리고 `window.fetch` 로 `/api/` 요청을 전부 거부.
 
+## v144 — 원서 조합·상세 이동·사후 피드백
+
+- **원서 조합**: `S.report.combos=[{id,t,g:{가,나,다:모집단위key}}]`. 원서 전략 장에서 ＋로 추가, 군별로 지원희망(`rpIds()`) 중에서 고른다. 아무 대학도 안 골랐으면 학생 화면에는 나가지 않는다(`rp-cls-only`).
+- **상세 이동**: 대학 상자는 `rpUA(key,클래스,내용)` 로 만든다. 상세 페이지(`#rpa-<key>`)가 있으면 `<a data-rpu>`, 없으면 일반 상자. 학생 열람 화면(스크립트 불가 iframe)에서는 홈페이지 프레임(`tool-report-frame.tsx`)이 `[data-rpu]`·`[data-rpback]` 클릭을 받아 이동하고, 누르기 전 스크롤 위치를 스택에 쌓아 돌아가기에서 되돌린다. 크게 보기 창(`rpViewer`)도 같은 방식.
+- **사후 피드백 장(`sf`)**: `S.report.fb=[{id,type(add|more|act),d,k,q,a}]`. 비어 있으면 학생 화면·목차에서 빠지고 장 번호도 세지 않는다.
+- **소견 가독성**: `rpParaB`(빈 줄=문단), `.rp-twin` 한 줄 44em 제한·글자 16px·줄간격 2.
+
 ## v143 — 학생 보고서 개선(목차·접기·지역 탭·판정 조정)
 
 - **목차**: 보고서 첫머리(`rp-toc`, 학생 화면 전용 `rp-stu-only`)에 장 목록. 학생 열람 화면에서는 홈페이지 프레임이 `[data-rpgo]` 클릭을 받아 이동시킨다. 장 번호는 `RP_NUM` 으로 빠진 장을 건너뛰어 매긴다.
