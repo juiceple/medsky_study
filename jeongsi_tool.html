@@ -3717,6 +3717,8 @@ function buildReportSnapshotHtml(quiet){
 /* 도구에서 연 학생이 이 도구를 연 학생(oid)과 같은지 확인. 다르면 엉뚱한 학생에게 나가지 않게 막는다 */
 function reportTargetOk(quiet){
   const oid=window.MEDSKY_ONBOARDING_ID;if(!oid)return null;
+  /* 자동 반영(quiet)은 확인창이 없으므로 이름이 아니라 학생 기록에 저장된 신청 건 번호가 같을 때만 허용한다(동명이인 방지) */
+  if(quiet&&S.onboardingId!==oid)return null;
   const nm=x=>String(x||'').replace(/\s*학생$/,'').replace(/\s+/g,'').trim();
   if(nm(S.name)!==nm(window.MEDSKY_ONBOARDING_STUDENT)){if(quiet)return null;alert(`지금 열린 학생(${S.name||'이름 없음'})은 이 도구를 연 학생(${window.MEDSKY_ONBOARDING_STUDENT||'?'})과 달라요.\n전달은 담당 학생 화면의 분석 도구 버튼으로 연 학생에게만 할 수 있어요.`);return null}
   return oid;
@@ -3731,7 +3733,7 @@ async function sendReportToStudent(btn,name){
     saveStudent(true);
     const res=await fetch('/api/consultant/jungsi/report-snapshot',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({onboardingId:oid,html})});
     const data=await res.json().catch(()=>({}));
-    if(res.ok&&data.ok!==false){RPUB=true;RS_AT=Date.now();reportSyncPaint()}
+    if(res.ok&&data.ok!==false){RPUB=true;RS_AT=Date.now();if(!S.onboardingId){S.onboardingId=oid;autosave()}reportSyncPaint()}
     alert(data.message||(res.ok?'전달했어요.':'전달하지 못했어요. 잠시 뒤 다시 시도해주세요.'));
   }catch(e){alert('전달하지 못했어요. 네트워크를 확인해주세요.')}
   finally{btn.disabled=false;btn.textContent=old}
@@ -3757,6 +3759,7 @@ async function reportSyncRun(){
   RS_BUSY=true;
   try{
     if(tab!=='report'||UF_I!=null)rReport(); /* 보고서 화면이 아닐 때는 보이지 않게 다시 그려서 최신으로 맞춘다 */
+    {const t0=Date.now(),d=$('rpDoc');while(d&&Date.now()-t0<5000&&[...d.querySelectorAll('img[data-iid]')].some(i=>!i.getAttribute('src')&&!i.style.minHeight))await new Promise(r=>setTimeout(r,150))} /* 다시 그린 사진이 채워질 때까지 기다린다 */
     const html=buildReportSnapshotHtml(true);if(!html)return;
     const res=await fetch('/api/consultant/jungsi/report-snapshot',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({onboardingId:oid,html,notify:false})});
     const d=await res.json().catch(()=>({}));
@@ -3784,7 +3787,7 @@ async function issueReportLink(btn,name,ev){
     const r1=await fetch('/api/consultant/jungsi/report-snapshot',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({onboardingId:oid,html,notify:false})});
     const d1=await r1.json().catch(()=>({}));
     if(!r1.ok||d1.ok===false){alert(d1.message||'보고서를 저장하지 못했어요. 잠시 뒤 다시 시도해주세요.');return}
-    RPUB=true;RS_AT=Date.now();reportSyncPaint();
+    RPUB=true;RS_AT=Date.now();if(!S.onboardingId){S.onboardingId=oid;autosave()}reportSyncPaint();
     const r2=await fetch('/api/consultant/jungsi/report-link',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({onboardingId:oid,action:rotate?'rotate':'issue'})});
     const d2=await r2.json().catch(()=>({}));
     if(!r2.ok||!d2.url){alert(d2.message||'링크를 만들지 못했어요. 잠시 뒤 다시 시도해주세요.');return}
