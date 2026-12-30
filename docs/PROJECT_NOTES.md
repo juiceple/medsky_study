@@ -556,6 +556,10 @@
 ## v127 — 복구용 읽기 전용 보강
 - Codex 지적(P1/P2) 반영: NOSYNC 에서 `idbSet/idbDel`(img:) 무시, `shHydrate` 중단, `AI_ON` 꺼짐, `sendReportToStudent` 차단, 그리고 `window.fetch` 로 `/api/` 요청을 전부 거부.
 
+## v148 — 성적표 절대평가 백분위
+
+- 영어·한국사·제2외국어 백분위 = `round(100 − 상위 누적)`(수능 성적 입력 화면의 `subjInfo().cum`). 이전의 등급 구간 중앙값 추정(수능입력 시트 pct)은 쓰지 않는다. 영어 2등급(누적 30.36%) → 70, 한국사 1등급(19.74%) → 80.
+
 ## v147 — 열 때 자동 다시 반영
 
 - `S.report.syncedV`: 이 학생 보고서를 학생 화면에 마지막으로 반영한 도구 버전(`APP_VER`). 반영 성공(자동·전달·링크 발급) 때 `reportStamp()` 가 적는다.
