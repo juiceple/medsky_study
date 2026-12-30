@@ -3965,12 +3965,13 @@ async function sendReportToStudent(btn,name){
   const oid=reportTargetOk();if(!oid)return;
   if(!confirm(`${name} 학생에게 이 보고서를 전달할까요?\n처음 전달하면 학생에게 안내 알림톡이 나가요. 이미 전달했다면 학생 화면의 내용만 바뀌어요.`))return;
   const html=buildReportSnapshotHtml();if(!html)return;
+  const S0=S;
   const old=btn.textContent;btn.disabled=true;btn.textContent='전달 중…';
   try{
     saveStudent(true);
     const res=await fetch('/api/consultant/jungsi/report-snapshot',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({onboardingId:oid,html})});
     const data=await res.json().catch(()=>({}));
-    if(res.ok&&data.ok!==false){RPUB=true;RS_AT=Date.now();if(!S.onboardingId){S.onboardingId=oid;autosave()}reportStamp();reportSyncPaint()}
+    if(res.ok&&data.ok!==false){RPUB=true;RS_AT=Date.now();if(!S.onboardingId){S.onboardingId=oid;autosave()}reportStamp(S0);reportSyncPaint()}
     alert(data.message||(res.ok?'전달했어요.':'전달하지 못했어요. 잠시 뒤 다시 시도해주세요.'));
   }catch(e){alert('전달하지 못했어요. 네트워크를 확인해주세요.')}
   finally{btn.disabled=false;btn.textContent=old}
@@ -3992,7 +3993,8 @@ function reportSyncSoon(){
   clearTimeout(RS_T);RS_T=setTimeout(reportSyncRun,4000);reportSyncPaint('wait');
 }
 /* 이 학생의 보고서를 학생 화면에 마지막으로 반영한 도구 버전을 학생 자료에 적어 둔다(새 버전이 나온 뒤 처음 열 때 한 번 다시 반영하려고) */
-function reportStamp(){const R=S.report;if(!R||R.syncedV===APP_VER)return;R.syncedV=APP_VER;RS_QUIET=true;autosave()}
+function reportStamp(S0){if(S0&&S0!==S)return; /* 요청 중에 다른 학생으로 넘어갔으면 새로 연 학생에게 찍지 않는다 */
+  const R=S.report;if(!R||R.syncedV===APP_VER)return;R.syncedV=APP_VER;RS_QUIET=true;autosave()}
 /* 열 때 자동 다시 저장: 공개한 보고서가 예전 도구 버전으로 저장돼 있으면, 학생을 연 뒤 한 번만 새 버전으로 다시 반영한다(알림톡 없음) */
 function reportVerCheck(){
   if(!RPUB||NOSYNC||!window.MEDSKY_ONBOARDING_ID||RS_BUSY||RS_T)return;
@@ -4006,6 +4008,7 @@ async function reportSyncRun(){
   RS_T=null;
   if(RS_BUSY){RS_AGAIN=true;return}
   const oid=reportTargetOk(true);if(!oid)return;
+  const S0=S;
   RS_BUSY=true;
   try{
     if(tab!=='report'||UF_I!=null)rReport(); /* 보고서 화면이 아닐 때는 보이지 않게 다시 그려서 최신으로 맞춘다 */
@@ -4014,7 +4017,7 @@ async function reportSyncRun(){
     const res=await fetch('/api/consultant/jungsi/report-snapshot',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({onboardingId:oid,html,notify:false})});
     const d=await res.json().catch(()=>({}));
     if(!res.ok||d.ok===false)throw new Error('x');
-    RS_ERR=false;RS_AT=Date.now();reportStamp();
+    RS_ERR=false;RS_AT=Date.now();reportStamp(S0);
   }catch(e){RS_ERR=true;RS_AGAIN=true}
   finally{
     RS_BUSY=false;reportSyncPaint();
@@ -4031,13 +4034,14 @@ async function issueReportLink(btn,name,ev){
   const rotate=!!(ev&&ev.shiftKey);
   if(!confirm(rotate?`${name} 학생의 기존 링크를 막고 새 링크를 만들까요?\n이전에 보낸 링크는 열리지 않아요.`:`${name} 학생에게 보낼 보고서 링크를 만들까요?\n지금 보고서 내용이 저장돼요(알림톡은 나가지 않아요).`))return;
   const html=buildReportSnapshotHtml();if(!html)return;
+  const S0=S;
   const old=btn.textContent;btn.disabled=true;btn.textContent='링크 만드는 중…';
   try{
     saveStudent(true);
     const r1=await fetch('/api/consultant/jungsi/report-snapshot',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({onboardingId:oid,html,notify:false})});
     const d1=await r1.json().catch(()=>({}));
     if(!r1.ok||d1.ok===false){alert(d1.message||'보고서를 저장하지 못했어요. 잠시 뒤 다시 시도해주세요.');return}
-    RPUB=true;RS_AT=Date.now();if(!S.onboardingId){S.onboardingId=oid;autosave()}reportStamp();reportSyncPaint();
+    RPUB=true;RS_AT=Date.now();if(!S.onboardingId){S.onboardingId=oid;autosave()}reportStamp(S0);reportSyncPaint();
     const r2=await fetch('/api/consultant/jungsi/report-link',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({onboardingId:oid,action:rotate?'rotate':'issue'})});
     const d2=await r2.json().catch(()=>({}));
     if(!r2.ok||!d2.url){alert(d2.message||'링크를 만들지 못했어요. 잠시 뒤 다시 시도해주세요.');return}
