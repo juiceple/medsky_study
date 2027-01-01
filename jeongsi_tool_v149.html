@@ -5496,7 +5496,7 @@ function ycLegacyHtml(){
 function ycWatchHtml(D){
   const M=YM[YC.m],ids=YW.map(idxOf).filter(i=>i!=null&&!isPro(U[i])),yi=YC.y-22,YRS=[22,23,24,25,26];
   const addBtn=`<button type="button" class="btn sm" data-ycwall="1" title="지금 표에 보이는 학과를 모두 모니터링에 넣어요">보이는 학과 모두 모니터링</button>`;
-  if(!ids.length)return `<div class="yw"><div class="yw-h"><b>모니터링 학과 순위 비교</b><div class="sp">${D.all.length?addBtn:''}</div></div><div class="yw-e">아래 표에서 학과의 <b>모니터링</b> 버튼을 누르면, 고른 학과끼리만 순위를 매겨 연도별로 보여 줘요.<br>학교 전체 누백이 같이 올라도 그 안에서 어느 학과가 더 올랐는지 알 수 있어요. (학과 검색에 “컴퓨터, 전기”처럼 쉼표로 여러 개를 쓰고 ‘보이는 학과 모두 모니터링’을 눌러도 돼요)</div></div>`;
+  if(!ids.length)return `<div class="yw"><div class="yw-h"><b>모니터링 학과 순위 비교</b><div class="sp">${(D.lists[YC.v]||D.all).length?addBtn:''}</div></div><div class="yw-e">아래 표에서 학과의 <b>모니터링</b> 버튼을 누르면, 고른 학과끼리만 순위를 매겨 연도별로 보여 줘요.<br>학교 전체 누백이 같이 올라도 그 안에서 어느 학과가 더 올랐는지 알 수 있어요. (학과 검색에 “컴퓨터, 전기”처럼 쉼표로 여러 개를 쓰고 ‘보이는 학과 모두 모니터링’을 눌러도 돼요)</div></div>`;
   const E=ids.map(i=>({i,u:U[i],s:ycSeries(i,YC.m)}));
   /* 연도마다 모니터링한 학과끼리 순위: 입결이 높은 학과가 1위(같은 값은 같은 순위) */
   const rk=YRS.map((y,q)=>{const a=E.filter(e=>e.s[q]!=null).map(e=>M.d*e.s[q]);return {n:a.length,of:e=>e.s[q]==null?null:1+a.filter(x=>x>M.d*e.s[q]).length}});
@@ -5563,7 +5563,7 @@ function rYear(){
     else if(b.dataset.ycw||b.dataset.ycwdel||b.dataset.ycwall||b.dataset.ycwclr){const sc=window.scrollY;
       if(b.dataset.ycw)ywToggle(+b.dataset.ycw);
       else if(b.dataset.ycwdel)ywToggle(+b.dataset.ycwdel);
-      else if(b.dataset.ycwall){ycData().all.forEach(e=>{if(!ywHas(e.i))YW.push(keyOf(e.i))});ywSave()}
+      else if(b.dataset.ycwall){const D=ycData();(D.lists[YC.v]||D.all).slice(0,YC.lim).forEach(e=>{if(!ywHas(e.i))YW.push(keyOf(e.i))});ywSave()}
       else if(YW.length&&confirm('모니터링에 담은 학과를 모두 비울까요?')){YW=[];ywSave()}
       const r=$('ycRes');if(r)r.innerHTML=ycResHtml();window.scrollTo(0,sc)}
     else if(b.dataset.ycopen)ufOpen(+b.dataset.ycopen)});
