@@ -5502,7 +5502,7 @@ function ycWatchHtml(D){
   const UM=YC.wm==='uni',uc={};
   /* 대학 전체 기준: 그 대학의 (일반전형 설정을 따른) 모든 학과 중 순위. 모니터링 여부·계열·검색과 상관없다 */
   const uhv=un=>uc[un]||(uc[un]=YRS.map((y,q)=>U.map((u,i)=>{if(u[0]!==un||isPro(u)||(YC.gen&&/\[[^\]]*\]/.test(u[1])))return null;const v=ycSeries(i,YC.m)[q];return v==null?null:M.d*v}).filter(x=>x!=null)));
-  const rk=YRS.map((y,q)=>{const a=E.filter(e=>e.s[q]!=null).map(e=>M.d*e.s[q]);return {n:a.length,of:e=>e.s[q]==null?null:1+(UM?uhv(e.u[0])[q]:a).filter(x=>x>M.d*e.s[q]).length,nOf:e=>UM?uhv(e.u[0])[q].length:a.length}});
+  const rk=YRS.map((y,q)=>{const a=E.filter(e=>e.s[q]!=null).map(e=>M.d*e.s[q]);return {n:a.length,of:e=>e.s[q]==null||(UM&&YC.gen&&/\[[^\]]*\]/.test(e.u[1]))?null:1+(UM?uhv(e.u[0])[q]:a).filter(x=>x>M.d*e.s[q]).length,nOf:e=>UM?uhv(e.u[0])[q].length:a.length}});
   E.forEach(e=>{e.r=YRS.map((y,q)=>rk[q].of(e));e.nn=YRS.map((y,q)=>rk[q].nOf(e))});
   E.sort((a,b)=>(a.r[yi]==null)-(b.r[yi]==null)||(a.r[yi]-b.r[yi])||a.u[1].localeCompare(b.u[1],'ko'));
   const multi=new Set(E.map(e=>e.u[0])).size>1,fx=v=>(+v).toFixed(M.dg)+M.u;
