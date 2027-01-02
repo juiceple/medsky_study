@@ -556,6 +556,12 @@
 ## v127 — 복구용 읽기 전용 보강
 - Codex 지적(P1/P2) 반영: NOSYNC 에서 `idbSet/idbDel`(img:) 무시, `shHydrate` 중단, `AI_ON` 꺼짐, `sendReportToStudent` 차단, 그리고 `window.fetch` 로 `/api/` 요청을 전부 거부.
 
+## v153 — 교대 초등교육과 묶음 + 연도별 석차 비교
+
+- 대학 둘러보기 교대 그룹: 대학별 카드를 없애고 `초등교육과 전체` 카드 하나(`data-open-cat="교대"`). 대학별 접근은 맨 아래 '전체 대학'에서 그대로 가능.
+- 상세(`BR.target={cat:'교대'}`)에 `brEduPanel(t)` 추가: `unitsOf({cat:'교대'})` 중 `[만학]`·`[지역]` 같은 대괄호 단위를 뺀 초등교육과를 해마다(2022~2026) 줄 세운다(1위 = 입결 최고). 기준 토글은 담은 학과 패널과 같은 `BR.pm`/`data-brpm` 을 공유하고 `brPickRefresh()` 가 둘 다 다시 그린다. 열림 상태 `BR.eduOpen`.
+- 교대 카테고리(`★교대`)의 모든 단위가 이미 초등교육과라 별도 필터는 없다.
+
 ## v152 — 표본 분석 탭
 
 - 탭 `표본 분석`(`rSample`, 검토 리스트 옆). 저장은 학생 기록 `S.sample = {cur, units:{[uk]:{uk,gun,univ,major,counts,mine,mock,rows,rowsSrc,timeline,changes,pastKan,snaps}}}`.
