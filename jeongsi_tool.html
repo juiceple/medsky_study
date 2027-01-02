@@ -5674,9 +5674,9 @@ function smCalc(e){
   return {myRank,ahead:ahead.length,auto,fin,adjAuto:myRank==null?null:myRank-auto,adjFin:myRank==null?null:myRank-fin,mustStay};
 }
 /* ---- 올리기: 파일·붙여넣은 캡처를 한 장씩 서버에서 읽는다 ---- */
-function smMerge(data,fname){
+function smMerge(data,fname,uk0){
   const s=smS();let e=null;
-  if(data.pageKind==='competitor'){e=smE();if(!e&&data.unit&&data.unit.univ&&data.unit.major)e=smNewUnit(data.unit)}
+  if(data.pageKind==='competitor'){e=uk0?(s.units[uk0]||null):smE();if(!e&&!uk0&&data.unit&&data.unit.univ&&data.unit.major)e=smNewUnit(data.unit)}
   else if(data.unit&&data.unit.univ&&data.unit.major){e=smNewUnit(data.unit)}
   else e=smE();
   if(!e)return {ok:false,msg:'모집단위를 알 수 없어요. 모집단위 이름이 보이는 화면(모의지원·합격예측·예측변동)부터 올려 주세요.'};
@@ -5689,12 +5689,13 @@ function smMerge(data,fname){
   if(data.timeline&&data.timeline.length)e.timeline=data.timeline;
   if(data.sampleChanges&&data.sampleChanges.length)e.changes=data.sampleChanges;
   if(data.pastKan&&data.pastKan.length)e.pastKan=data.pastKan;
-  const put=(a)=>{let r=e.rows.find(x=>x.rank===a.rank&&!!x.isMe===!!a.isMe);
-    if(!r){r=e.rows.find(x=>x.rank===a.rank&&a.score!=null&&x.score!=null&&Math.abs(x.score-a.score)<0.02&&!x.isMe&&!a.isMe)}
-    if(!r){r={rank:a.rank,score:a.score,isMe:!!a.isMe,state:null,kan:null,ch:[],j:'auto',memo:''};e.rows.push(r)}
+  const used=new Set();
+  const put=(a)=>{let r=e.rows.find(x=>!used.has(x)&&x.rank===a.rank&&!!x.isMe===!!a.isMe&&(a.score==null||x.score==null||Math.abs(x.score-a.score)<0.02));
+    if(r)used.add(r);
+    if(!r){r={rank:a.rank,score:a.score,isMe:!!a.isMe,state:null,kan:null,ch:[],j:'auto',memo:''};e.rows.push(r);used.add(r)}
     if(a.score!=null)r.score=a.score;if(a.state)r.state=a.state;if(a.kan!=null)r.kan=a.kan;if(a.isMe)r.isMe=true;return r};
   if(isMock){if(!e.rows.length||e.rowsSrc==='mock'){(data.applicants||[]).forEach(put);e.rowsSrc='mock'}}
-  else{if(e.rowsSrc==='mock'&&!e.rows.some(r=>r.ch&&r.ch.length)&&(data.applicants||[]).length){e.rows=[];e.rowsSrc=''}(data.applicants||[]).forEach(put)}
+  else{if(e.rowsSrc==='mock'&&(data.applicants||[]).length){e.rows=[]}if((data.applicants||[]).length)e.rowsSrc='pred';(data.applicants||[]).forEach(put)}
   if(data.pageKind==='competitor'&&data.competitor&&data.competitor.rank!=null){
     const c=data.competitor;let r=e.rows.find(x=>!x.isMe&&x.rank===c.rank&&(c.score==null||x.score==null||Math.abs(x.score-c.score)<0.02))||e.rows.find(x=>!x.isMe&&c.score!=null&&x.score!=null&&Math.abs(x.score-c.score)<0.005&&!(x.ch&&x.ch.length));
     if(!r){r={rank:c.rank,score:c.score,isMe:false,state:null,kan:null,ch:[],j:'auto',memo:''};e.rows.push(r)}
@@ -5722,10 +5723,12 @@ function smParseText(t){
 function smImportText(txt){
   const e=smE();if(!e){toast('먼저 모집단위를 만드세요 (＋ 모집단위 직접 만들기)');return}
   const L=smParseText(txt);if(!L.length){toast('읽을 수 있는 표가 없어요. 진학사 표본 표를 그대로 복사해 붙여넣어 주세요');return}
-  if(e.rowsSrc==='mock'){e.rows=[];e.rowsSrc=''}
-  for(const a of L){let r=e.rows.find(x=>x.rank===a.rank&&!!x.isMe===a.isMe);
-    if(!r){r={rank:a.rank,score:null,isMe:a.isMe,state:null,kan:null,ch:[],j:'auto',memo:''};e.rows.push(r)}
-    r.score=a.score;r.state=a.state;r.kan=a.kan;r.ch=a.ch;if(a.isMe)r.isMe=true}
+  const old=e.rows.slice(),usedOld=new Set(),fresh=[];
+  if(e.rowsSrc==='mock')old.length=0;
+  for(const a of L){const o=old.find(x=>!usedOld.has(x)&&x.rank===a.rank&&!!x.isMe===a.isMe&&x.score!=null&&Math.abs(x.score-a.score)<0.005);
+    if(o)usedOld.add(o);
+    fresh.push({rank:a.rank,score:a.score,isMe:a.isMe,state:a.state,kan:a.kan,ch:a.ch,j:o?o.j:'auto',memo:o?o.memo:''})}
+  e.rows=fresh;e.rowsSrc='pred';
   e.rows.sort((a,b)=>a.rank-b.rank||(a.isMe?1:0)-(b.isMe?1:0));
   const me=L.find(x=>x.isMe);e.mine=e.mine||{};
   if(me){e.mine.rank=me.rank;e.mine.score=me.score;e.mine.kan=me.kan}
@@ -5740,6 +5743,7 @@ async function smUpload(files){
   files=files.filter(f=>/^image\//.test(f.type)||/\.pdf$/i.test(f.name)||f.type==='application/pdf');
   if(!files.length){toast('PDF 또는 이미지 파일을 올려 주세요');return}
   if(files.length>30){toast('한 번에 30개까지 올릴 수 있어요. 30개만 읽어요');files=files.slice(0,30)}
+  const S0=S,uk0=smS().cur;
   const items=files.map((f,k)=>({id:Date.now()+'-'+k,name:f.name||'붙여넣은 캡처',st:'wait',f}));
   SM.busy=SM.busy.concat(items);if(tab==='sample')rSample();
   const results=[];let next=0;
@@ -5754,7 +5758,8 @@ async function smUpload(files){
   await Promise.all([worker(),worker(),worker()]);
   /* 기본 자료를 먼저, 경쟁자 상세정보는 나중에 합친다(경쟁자는 지금 고른 모집단위에 붙는다) */
   results.sort((a,b)=>(a.data.pageKind==='competitor'?1:0)-(b.data.pageKind==='competitor'?1:0));
-  let okN=0;for(const it of results){const r=smMerge(it.data,it.name);if(r.ok){it.st='done';okN++}else{it.st='err';it.msg=r.msg}}
+  if(S!==S0){toast('읽는 동안 다른 학생으로 바뀌어서 결과를 넣지 않았어요. 다시 올려 주세요');SM.busy=[];return}
+  let okN=0;for(const it of results){const r=smMerge(it.data,it.name,uk0);if(r.ok){it.st='done';okN++}else{it.st='err';it.msg=r.msg}}
   if(okN)autosave();
   setTimeout(()=>{SM.busy=SM.busy.filter(x=>x.st==='err'||x.st==='run'||x.st==='wait'||Date.now()-(+x.id.split('-')[0])<1500)},0);
   if(tab==='sample')rSample();
