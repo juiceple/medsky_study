@@ -556,6 +556,11 @@
 ## v127 — 복구용 읽기 전용 보강
 - Codex 지적(P1/P2) 반영: NOSYNC 에서 `idbSet/idbDel`(img:) 무시, `shHydrate` 중단, `AI_ON` 꺼짐, `sendReportToStudent` 차단, 그리고 `window.fetch` 로 `/api/` 요청을 전부 거부.
 
+## v151 — 대학 상세 ‘담은 학과 순위 비교’ + 전체 대학 기본 펼침
+
+- `brPickPanel(t)`: 대학 상세(`rUnivDetail`, 대학 단위만)에서 `S.picks` 중 그 대학 모집단위끼리 연도(22~26)별 순위와 그 대학 전체(일반전형, 전문대학원 제외) 중 순위. 기준 `BR.pm`(cut/c70/sc), 접힘 `BR.pkOpen`. `togglePick` 끝에서 `brPickRefresh()` 로 즉시 갱신.
+- `BR.all` 기본 true: 대학 둘러보기의 ‘전체 대학’(227개교)이 처음부터 펼쳐진다.
+
 ## v150 — 모니터링 순위: 대학 전체 기준
 
 - `YC.wm`: `grp`(모니터링한 학과끼리, 기본) / `uni`(그 학과가 자기 대학의 모든 학과 중 몇 위). `uni` 는 `일반전형만` 설정을 따르고 계열·검색 필터와는 무관하게 대학 전체(전문대학원 제외)로 센다.
